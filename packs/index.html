@@ -19,7 +19,7 @@ h1{font-family:"Tenor Sans",sans-serif;font-weight:400;font-size:27px;letter-spa
 .sub2{text-align:center;font-size:14.5px;color:var(--wine);margin:3px 0 22px}
 .card{display:block;border:1.5px solid var(--line);background:#fff9f0;margin-top:14px;text-decoration:none;color:inherit;position:relative}
 .card.free{border-color:var(--green);background:#EEF6F0}
-.card.dim{border-color:#C45F3A;background:#FDF0E8}.dim .n{color:#C45F3A}.dim .tag{background:#C45F3A;color:#fff}
+.card.dim{border-color:#C45F3A;background:#FDF0E8}.dim .n{color:#C45F3A}.dim .tag{background:#C45F3A;color:#fff;border-color:#C45F3A}.dim .in li:before{color:#C45F3A}.dim .res{color:#B5512E}details.dim[open] .tag{background:#B5512E}
 .card.hit{border-color:var(--wine)}
 summary,.row{list-style:none;cursor:pointer;padding:18px 18px 16px;display:flex;align-items:center;gap:14px}
 summary::-webkit-details-marker{display:none}
@@ -65,11 +65,22 @@ details[open] .tag{background:var(--wine);color:#fff}
 <p class="sub">Filmlərlə ingiliscə danışmağa başla</p>
 <p class="sub2">Начни говорить по-английски с фильмами</p>
 
-<a class="card dim" href="../dim/"><div class="row">
+<details class="card more dim" id="dim"><div class="badge" style="background:#C45F3A">YENİ · НОВОЕ</div><summary>
   <div class="n">8</div>
   <div class="t"><b>DİM</b><span>Paraqraf şablonu · 100 söz</span><i>Шаблон абзаца · 100 слов</i></div>
-  <div class="tag">Məlumat<br>Подробнее →</div>
-</div></a>
+  <div class="tag">Məlumat<br>Подробнее</div></summary>
+  <div class="in"><ul>
+    <li>8 hazır cümlə başlanğıcı — 45 söz artıq hazırdır<small>8 готовых начал предложений — 45 слов уже готовы</small></li>
+    <li>Hazır səbəblər: 5 mövzu (+ və −)<small>Готовые причины: 5 тем (+ и −)</small></li>
+    <li>Hazır nümunə (DİM tapşırığı)<small>Готовый пример (задание DİM)</small></li>
+    <li>Boş şablon — doldur və məşq et<small>Пустой шаблон для тренировки</small></li>
+    <li>DİM meyarları üzrə yoxlama siyahısı<small>Чек-лист по критериям DİM</small></li>
+    <li>Əzbər paraqraf = 0 bal: necə qorunmalı<small>Заученный абзац = 0 баллов: как этого избежать</small></li>
+  </ul>
+  <div class="res">100 söz yazmaq artıq çətin deyil</div>
+  <div class="btns"><a class="wa" style="background:#C45F3A" href="../dim/">Al · Купить →</a></div>
+  <div class="note">Kartla ödə, çeki yüklə — giriş açılır. · Оплати картой, загрузи чек — и доступ откроется.</div></div>
+</details>
 
 <a class="card free" href="../7days/"><div class="row">
   <div class="n">7</div>
@@ -132,4 +143,5 @@ details[open] .tag{background:var(--wine);color:#fff}
 <div class="note" style="text-align:center;margin-top:18px">Sualın var? · Есть вопрос? <a style="color:var(--wine);font-weight:600" target="_blank" rel="noopener" href="https://wa.me/994109996236">WhatsApp</a></div>
 <div class="les">Ən sürətli yol isə — dərslər ✦ Самый быстрый путь — уроки</div>
 <div class="foot"><a href="https://minaraverse.com/">MINARAVERSE.COM</a> · <a href="https://www.instagram.com/minaraverse/">@MINARAVERSE</a></div>
-</div></body></html>
+</div><script>(()=>{const go=()=>{if(location.hash==='#dim'){const d=document.getElementById('dim');d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),150)}};go();addEventListener('hashchange',go)})()</script>
+</body></html>
