@@ -28,6 +28,19 @@
       const wrap = root.querySelector(".h-wrap"), hero = root.querySelector(".h-hero"); if (!wrap || !hero) return r;
       const bg = document.createElement("div"); bg.className = "lab-herobg lvc"; bg.dataset.lv = "sea"; bg.setAttribute("aria-hidden", "true"); bg.innerHTML = livePoster("sea") + liveVideo("sea") + `<i class="lab-moon"></i><i class="lab-glow"></i><i class="lab-beam"></i>`;
       root.insertBefore(bg, root.firstChild); root.classList.add("lab-home");
+      const hb = root.querySelector(".h-bg");
+      if (hb) { const sky = document.createElement("div"); sky.className = "lab-sky";
+        let h = ""; for (let q = 0; q < 46; q++) { const x = (q * 61.8 + 7) % 100, y = (q * 37.3 + 11) % 100, z = 1 + (q % 3) * .6;
+          h += `<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${z}px;height:${z}px;animation-delay:${(q % 9) * -.7}s;animation-duration:${3.4 + (q % 5)}s"></i>`; }
+        sky.innerHTML = h; hb.appendChild(sky);
+        let lastY = scrollY, lastT = 0, n = 0;
+        const fire = () => { const W = innerWidth, left = n % 2 === 0, e = document.createElement("b"); n++;
+          if (n % 3 === 0) { e.className = "lab-glint"; e.style.left = (left ? 3 + Math.random() * 9 : 88 + Math.random() * 8) + "%"; e.style.top = (18 + Math.random() * 60) + "%"; }
+          else { e.className = "lab-star" + (left ? " l" : ""); e.style.left = (left ? 58 + Math.random() * 30 : 8 + Math.random() * 30) + "%"; e.style.top = (6 + Math.random() * 34) + "%"; e.style.setProperty("--d", (W < 700 ? 260 : 460) + "px"); }
+          sky.appendChild(e); setTimeout(() => e.remove(), 2600); };
+        const onS = () => { if (!sky.isConnected) { removeEventListener("scroll", onS); return; }
+          const now = Date.now(); if (Math.abs(scrollY - lastY) > 620 && now - lastT > 2200) { lastY = scrollY; lastT = now; fire(); } };
+        addEventListener("scroll", onS, { passive: true }); }
       const k = pick(), S = STORIES[k], n = S.units.length, d = doneCount(k), i = Math.min(nextIndex(k), n - 1), u = S.units[i] || {};
       const a = document.createElement("a"); a.className = "lab-cont"; a.href = "#" + (SPECIAL.includes(k) ? k : k + "-" + (i + 1));
       a.innerHTML = `<span class="lab-cont-art">${art(k)}</span><span class="lab-cont-t"><small>${d ? t("cont") : t("first")}</small><b>${esc(S.title)}</b><em>${esc(S.unit || t("ch"))} ${i + 1}/${n}${u.name ? " · " + esc(u.name) : ""}</em><span class="lab-cont-bar"><i style="width:${Math.max(4, d / n * 100)}%"></i></span></span><span class="lab-cont-go">${d ? L("cont") : L("start")} →</span>`;
