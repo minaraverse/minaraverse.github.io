@@ -3163,6 +3163,8 @@ img.kw-pop{transform-origin:50% 100%}
 .mini-sea .mini-ship img:first-child{-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 98.5%);mask-image:linear-gradient(180deg,#000 90%,transparent 98.5%)}
 .mini-sea .mini-ship-r{position:absolute;left:0;top:96%;transform:scaleY(-.42);transform-origin:50% 0;opacity:.3;filter:blur(2.5px) brightness(.6);-webkit-mask-image:linear-gradient(0deg,#000 0,transparent 70%);mask-image:linear-gradient(0deg,#000 0,transparent 70%);pointer-events:none}
 
+.gw-ph-podcast svg{filter:saturate(.42) brightness(.66) contrast(1.06) sepia(.14)}
+
 </style>
 <div id="view"></div>
 <script>
@@ -17639,10 +17641,10 @@ welcomeScreen = function (root) {
 };
 
 /* ===== live-footage covers: real video loops (free stock, graded to one warm dark palette). One file, each cover plays its own segment. ===== */
-const LIVE_VIDEO = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/8f7f3cd0-29ff-4e73-8e83-74147ad37a6e.mp4";
-const LIVE_POSTERS = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/2e792678-8fbb-4679-b4e7-cb1ce5938dc9.jpg";
+const LIVE_VIDEO = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/25a35fb0-152c-4275-9361-f31e01a404b8.mp4";
+const LIVE_POSTERS = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/18a955f7-4c5b-44e5-ac86-36f1136e8230.jpg";
 const LIVE_KEYS = ["cafe", "tapes", "palace", "movie", "business", "ielts", "camp", "firstweek", "roommates", "trial", "editor", "interview", "client", "contract", "call", "travel"];
-const LIVE_SEG = { cafe: [0, 6], tapes: [6, 12], palace: [12, 18], movie: [18, 24], business: [24, 30], ielts: [30, 36], camp: [36, 42], firstweek: [42, 48], roommates: [48, 51.167], trial: [51.167, 57.167], editor: [57.167, 62.084], interview: [62.084, 68.084], client: [68.084, 74.084], contract: [74.084, 80.084], call: [80.084, 86.084], travel: [86.084, 92.084], sea: [92.084, 98.084] };
+const LIVE_SEG = { cafe:[0,6], tapes:[6,12], palace:[12,18], movie:[18,24], business:[24,30], ielts:[30,36], camp:[36,42], firstweek:[42,48], roommates:[48,54], trial:[54,60], editor:[60,64.917], interview:[64.917,70.917], client:[70.917,76.917], contract:[76.917,82.917], call:[82.917,88.917], travel:[88.917,94.917], sea:[94.917,100.917] };
 function liveVideo(k) { return `<video muted playsinline webkit-playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>`; }
 function livePoster(k) { const P = LIVE_KEYS.concat("sea"), i = P.indexOf(k), x = (i % 4) * 480, y = Math.floor(i / 4) * 270;
   return `<svg viewBox="${x} ${y} 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${LIVE_POSTERS}" xlink:href="${LIVE_POSTERS}" x="0" y="0" width="1920" height="1350"/></svg>`; }
