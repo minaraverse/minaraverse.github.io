@@ -26,7 +26,7 @@
   VIEWS.home = root => { const r = home0(root);
     try {
       const wrap = root.querySelector(".h-wrap"), hero = root.querySelector(".h-hero"); if (!wrap || !hero) return r;
-      const bg = document.createElement("div"); bg.className = "lab-herobg lvc"; bg.dataset.lv = "sea"; bg.setAttribute("aria-hidden", "true"); bg.innerHTML = livePoster("sea") + liveVideo("sea");
+      const bg = document.createElement("div"); bg.className = "lab-herobg lvc"; bg.dataset.lv = "sea"; bg.setAttribute("aria-hidden", "true"); bg.innerHTML = livePoster("sea") + liveVideo("sea") + `<i class="lab-moon"></i><i class="lab-glow"></i><i class="lab-beam"></i>`;
       root.insertBefore(bg, root.firstChild); root.classList.add("lab-home");
       const k = pick(), S = STORIES[k], n = S.units.length, d = doneCount(k), i = Math.min(nextIndex(k), n - 1), u = S.units[i] || {};
       const a = document.createElement("a"); a.className = "lab-cont"; a.href = "#" + (SPECIAL.includes(k) ? k : k + "-" + (i + 1));
