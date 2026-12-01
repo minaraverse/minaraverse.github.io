@@ -22,9 +22,9 @@
       <g filter="url(#${id}f)"><path d="${d}Z" fill="url(#${id}g)"/><circle cx="110" cy="110" r="80" fill="none" stroke="#7a5320" stroke-opacity=".55" stroke-width="2.2"/><circle cx="110" cy="110" r="52" fill="none" stroke="#7a5320" stroke-opacity=".5" stroke-width="1.6"/>
       <text font-family="Bricolage Grotesque,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.1" fill="#5c3d12" fill-opacity=".9"><textPath href="#${id}p" textLength="404" lengthAdjust="spacing">${ring}</textPath></text>
       <text x="110" y="${mid.length > 3 ? 119 : 126}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="${mid.length > 3 ? 30 : 46}" fill="#5c3d12" fill-opacity=".92">${mid}</text></g></svg>`; };
-  const ringText = s => { const b = (String(s).toUpperCase() + " ✦ MINARAVERSE ✦ "); let o = b; while (o.length < 40) o += b; return o.slice(0, 38); };
+  const ringText = s => ({ done: "MINARAVERSE ✦ CHAPTER COMPLETE ✦ ", full: "MINARAVERSE ✦ STORY COMPLETE ✦ ", part: "MINARAVERSE ✦ IN PROGRESS ✦ ✦ " })[s];
   const stamp = (key, ci) => { const S = STORIES[key]; if (!S) return; const ov = document.createElement("div"); ov.className = "lab-stamp";
-    ov.innerHTML = `<div class="lab-stamp-s">${sealSVG(String(ci + 1), ringText(S.title))}</div><p>${t("done")}</p>`;
+    ov.innerHTML = `<div class="lab-stamp-s">${sealSVG(String(ci + 1), ringText("done"))}</div><p>${t("done")}</p><b>${esc(S.title)}</b>`;
     document.body.appendChild(ov); setTimeout(() => ov.classList.add("out"), 2500); setTimeout(() => ov.remove(), 3300); };
   let watch = null;
   const arm = () => { clearInterval(watch); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)$/); if (!m || !STORIES[m[1]] || !STORIES[m[1]].units[+m[2] - 1]) return;
@@ -74,7 +74,7 @@
       const bgv = root.querySelector(".lab-herobg"); if (bgv) { const s = document.createElement("i"); s.className = "lab-sun"; bgv.appendChild(s); }
       root.querySelectorAll("a.h-card").forEach(c => { const art = c.querySelector(".h-card-art"); if (!art) return; const sh = document.createElement("i"); sh.className = "lab-sheen"; art.appendChild(sh);
         const k = (c.getAttribute("href") || "").slice(1), S = STORIES[k]; if (!S) return; const d = doneCount(k), n = S.units.length; if (!d) return;
-        const m = document.createElement("span"); m.className = "lab-seal-mini" + (d === n ? " full" : ""); m.innerHTML = sealSVG(d === n ? "✓" : d + "/" + n, ringText(d === n ? "COMPLETE" : "IN PROGRESS")); art.appendChild(m); });
+        const m = document.createElement("span"); m.className = "lab-seal-mini" + (d === n ? " full" : ""); m.innerHTML = sealSVG(d === n ? "✓" : d + "/" + n, ringText(d === n ? "full" : "part")); art.appendChild(m); });
     } catch (e) {}
     return r; };
   const mount1 = Router.mount;
