@@ -3147,3 +3147,7 @@ img.kw-pop{transform-origin:50% 100%}
 .hx-art{position:relative}
 .mini-seav{position:absolute;left:0;right:0;bottom:0;height:40%;overflow:hidden;background:#1b2a36;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
 .mini-seav::after{display:none}
+/* pirate ship on a real dark-blue sea */
+.mini-sea{background:linear-gradient(180deg,#070d1a 0%,#0e1c33 45%,#17304f 70%,#0e2038 100%)!important;border-color:#0a0f18!important}
+.mini-sea .mini-ship{bottom:27%;z-index:1;filter:brightness(.82) saturate(.8) contrast(1.05);-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent 99%);mask-image:linear-gradient(180deg,#000 86%,transparent 99%)}
+.mini-seav{height:44%;background:#0c1c33;z-index:2;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 14%,#000 34%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 14%,#000 34%)}

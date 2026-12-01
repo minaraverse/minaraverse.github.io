@@ -1,8 +1,8 @@
 /* ===== live-footage covers: real video loops (free stock, graded to one warm dark palette). One file, each cover plays its own segment. ===== */
-const LIVE_VIDEO = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/8171f3e5-7ad1-4f46-af56-324d43fc3968.mp4";
-const LIVE_POSTERS = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/58e00c6c-b234-4406-b39d-06bc67837a58.jpg";
+const LIVE_VIDEO = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/61b0ad52-be7a-4ca4-854c-f9b0a8c34580.mp4";
+const LIVE_POSTERS = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/c73e07e8-9c44-4eaf-8f37-11844a3888f4.jpg";
 const LIVE_KEYS = ["cafe", "tapes", "palace", "movie", "business", "ielts", "camp", "firstweek", "roommates", "trial", "editor", "interview", "client", "contract", "call", "travel"];
-const LIVE_SEG = { cafe: [0, 4], tapes: [4, 10], palace: [10, 16], movie: [16, 22], business: [22, 28], ielts: [28, 30.084], camp: [30.084, 36.084], firstweek: [36.084, 42.084], roommates: [42.084, 48.084], trial: [48.084, 54.084], editor: [54.084, 60.084], interview: [60.084, 66.084], client: [66.084, 72.084], contract: [72.084, 77.043], call: [77.043, 83.043], travel: [83.043, 89.043], sea: [89.043, 95.043] };
+const LIVE_SEG = { cafe: [0, 6], tapes: [6, 12], palace: [12, 18], movie: [18, 24], business: [24, 30], ielts: [30, 36], camp: [36, 42], firstweek: [42, 48], roommates: [48, 54], trial: [54, 60], editor: [60, 64.917], interview: [64.917, 70.917], client: [70.917, 76.917], contract: [76.917, 81.876], call: [81.876, 87.876], travel: [87.876, 91.751], sea: [91.751, 97.751] };
 function liveVideo(k) { return `<video muted playsinline webkit-playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>`; }
 function liveArt(k) {
   const i = LIVE_KEYS.indexOf(k), x = (i % 4) * 480, y = Math.floor(i / 4) * 270;
