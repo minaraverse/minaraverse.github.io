@@ -34,12 +34,15 @@
           h += `<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${z}px;height:${z}px;animation-delay:${(q % 9) * -.7}s;animation-duration:${3.4 + (q % 5)}s"></i>`; }
         sky.innerHTML = h; hb.appendChild(sky);
         let lastY = scrollY, lastT = 0, n = 0;
-        const fire = () => { const W = innerWidth, left = n % 2 === 0, e = document.createElement("b"); n++;
-          if (n % 3 === 0) { e.className = "lab-glint"; e.style.left = (left ? 3 + Math.random() * 9 : 88 + Math.random() * 8) + "%"; e.style.top = (18 + Math.random() * 60) + "%"; }
-          else { e.className = "lab-star" + (left ? " l" : ""); e.style.left = (left ? 58 + Math.random() * 30 : 8 + Math.random() * 30) + "%"; e.style.top = (6 + Math.random() * 34) + "%"; e.style.setProperty("--d", (W < 700 ? 260 : 460) + "px"); }
-          sky.appendChild(e); setTimeout(() => e.remove(), 2600); };
+        const add = (cls, css) => { const e = document.createElement("b"); e.className = cls; Object.keys(css).forEach(k => k[0] === "-" ? e.style.setProperty(k, css[k]) : e.style[k] = css[k]); sky.appendChild(e); setTimeout(() => e.remove(), 2600); };
+        /* a real meteor: thin, far away, gone in under a second; about once every two minutes */
+        const meteor = () => { if (!sky.isConnected) return; if (!document.hidden) { const l = Math.random() < .5, len = 70 + Math.random() * 90;
+          add("lab-star", { left: (12 + Math.random() * 70) + "%", top: (5 + Math.random() * 38) + "%", width: len + "px", "--r": (l ? 180 - (16 + Math.random() * 22) : 16 + Math.random() * 22) + "deg", "--d": (len * 2.3) + "px", animationDuration: (.55 + Math.random() * .3) + "s", opacity: String(.55 + Math.random() * .4) }); }
+          setTimeout(meteor, 105000 + Math.random() * 40000); };
+        setTimeout(meteor, 18000);
+        const glint = () => { const l = n++ % 2 === 0; add("lab-glint", { left: (l ? 3 + Math.random() * 9 : 88 + Math.random() * 8) + "%", top: (18 + Math.random() * 60) + "%" }); };
         const onS = () => { if (!sky.isConnected) { removeEventListener("scroll", onS); return; }
-          const now = Date.now(); if (Math.abs(scrollY - lastY) > 620 && now - lastT > 2200) { lastY = scrollY; lastT = now; fire(); } };
+          const now = Date.now(); if (Math.abs(scrollY - lastY) > 1500 && now - lastT > 9000) { lastY = scrollY; lastT = now; glint(); } };
         addEventListener("scroll", onS, { passive: true }); }
       const k = pick(), S = STORIES[k], n = S.units.length, d = doneCount(k), i = Math.min(nextIndex(k), n - 1), u = S.units[i] || {};
       const a = document.createElement("a"); a.className = "lab-cont"; a.href = "#" + (SPECIAL.includes(k) ? k : k + "-" + (i + 1));
