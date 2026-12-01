@@ -3165,6 +3165,45 @@ img.kw-pop{transform-origin:50% 100%}
 
 .gw-ph-podcast svg{filter:saturate(.42) brightness(.66) contrast(1.06) sepia(.14)}
 
+/* ===== LAB (test-only, html.mv-lab) ===== */
+.lab-home{position:relative}
+.lab-herobg{position:absolute;left:0;right:0;top:0;height:min(92vh,780px);z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent);mask-image:linear-gradient(180deg,#000 52%,transparent)}
+.lab-herobg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lab-herobg video{filter:saturate(.9)}
+.lab-herobg.lvc::after{background:linear-gradient(90deg,rgba(9,13,28,.86) 0%,rgba(9,13,28,.62) 46%,rgba(9,13,28,.34) 100%),linear-gradient(180deg,rgba(9,13,28,.55),rgba(9,13,28,.1) 30%,rgba(9,13,28,.5))}
+.lab-home .h-wrap{position:relative;z-index:1}
+.lab-home .h-hero::before{display:none}
+.lab-cont{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;margin:22px 0 0;padding:12px 18px 12px 12px;border-radius:20px;background:rgba(18,20,34,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f3efe6;text-decoration:none;box-shadow:0 18px 50px rgba(0,0,0,.28);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.lab-cont:hover{transform:translateY(-2px);border-color:rgba(232,201,138,.55)}
+.lab-cont-art{position:relative;width:176px;aspect-ratio:16/9;border-radius:13px;overflow:hidden;background:#15131c;flex:none}
+.lab-cont-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lab-cont-art .gw-svg{position:absolute;inset:0;width:100%;height:100%}
+.lab-cont-t{display:grid;gap:3px;min-width:0}
+.lab-cont-t small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e8c98a;font-weight:600}
+.lab-cont-t b{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(20px,2.4vw,27px);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab-cont-t em{font-style:normal;font-size:13.5px;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab-cont-bar{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:7px;max-width:340px;overflow:hidden}
+.lab-cont-bar i{display:block;height:100%;background:linear-gradient(90deg,#e8c98a,#f4e3bd);border-radius:3px}
+.lab-cont-go{font-weight:600;font-size:14.5px;padding:11px 18px;border-radius:999px;background:#f3efe6;color:#14162a;white-space:nowrap}
+@media(max-width:640px){.lab-cont{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px}.lab-cont-art{width:112px}.lab-cont-go{grid-column:1/-1;text-align:center}.lab-herobg{height:min(100vh,700px)}}
+.lab-in{position:fixed;inset:0;z-index:99990;background:#07080f;display:grid;place-items:center;cursor:pointer;animation:labIn .5s ease both;overflow:hidden}
+.lab-in.out{opacity:0;transition:opacity .55s ease}
+.lab-in-bg{position:absolute;inset:-8%;filter:blur(38px) saturate(.85) brightness(.5);transform:scale(1.1)}
+.lab-in-bg svg{width:100%;height:100%;display:block}
+.lab-in-c{position:relative;display:grid;justify-items:center;gap:14px;width:min(720px,88vw);text-align:center;color:#f3efe6}
+.lab-in-k{font-size:13px;letter-spacing:.34em;text-transform:uppercase;opacity:.8;margin:0;animation:labUp .7s .1s both}.lab-in-k i{font-style:italic;font-family:Fraunces,Georgia,serif;letter-spacing:.2em;color:#e8c98a}
+.lab-in-v{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 40px 110px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);animation:labZoom 4.4s cubic-bezier(.2,.7,.2,1) both}
+.lab-in-v svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lab-in-s{margin:8px 0 0;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:#e8c98a;animation:labUp .7s .35s both}
+.lab-in-h{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(28px,5.2vw,50px);line-height:1.1;animation:labUp .8s .5s both}
+.lab-in-h small{display:block;font-family:inherit;font-style:normal;font-size:.36em;letter-spacing:.22em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.lab-in-line{width:150px;height:2px;background:rgba(255,255,255,.16);border-radius:2px;overflow:hidden;margin-top:6px}.lab-in-line i{display:block;height:100%;background:#e8c98a;animation:labLine 4.2s linear both}
+.lab-in-skip{font-size:11.5px;letter-spacing:.12em;opacity:.5}
+@keyframes labIn{from{opacity:0}to{opacity:1}}@keyframes labUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes labZoom{from{transform:scale(.94);opacity:0}14%{opacity:1}to{transform:scale(1.02)}}@keyframes labLine{from{width:0}to{width:100%}}
+.lab-badge{position:fixed;left:10px;bottom:10px;z-index:99999;font-size:11px;letter-spacing:.12em;padding:6px 10px;border-radius:999px;background:rgba(232,201,138,.92);color:#14162a;text-decoration:none;font-weight:700}
+@media(prefers-reduced-motion:reduce){.lab-in-v,.lab-in-h,.lab-in-s,.lab-in-k{animation:none}}
+
 </style>
 <div id="view"></div>
 <script>
@@ -17663,6 +17702,59 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
     const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) start(e.target); else { const v = e.target.querySelector("video"); if (v && !v.paused) v.pause(); } }), { rootMargin: "80px" });
   setInterval(() => document.querySelectorAll(".lvc:not([data-io])").forEach(el => { el.dataset.io = "1"; io.observe(el); }), 700);
+})();
+
+/* ===== LAB: test-only previews (open with ?lab=1, close with ?lab=0) ===== */
+(() => {
+  try { const q = new URLSearchParams(location.search).get("lab"); if (q === "1") localStorage.setItem("mv-lab", "1"); else if (q === "0") localStorage.removeItem("mv-lab"); } catch (e) {}
+  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
+  if (!ON || typeof VIEWS === "undefined" || typeof LIVE_SEG === "undefined") return;
+  document.documentElement.classList.add("mv-lab");
+  const T = { en: { cont: "Continue where you left off", first: "Your first story is waiting", skip: "Tap to skip", ch: "Chapter" },
+    az: { cont: "Qaldığın yerdən davam et", first: "İlk hekayən səni gözləyir", skip: "Keçmək üçün toxun", ch: "Fəsil" },
+    ru: { cont: "Продолжить с того места", first: "Ваша первая история ждёт", skip: "Нажмите, чтобы пропустить", ch: "Глава" } };
+  const t = k => (T[LANG] || T.en)[k];
+  const lk = k => k === "voyage" ? "sea" : k;
+  const SPECIAL = ["tapes", "voyage", "wild", "travel", "mystery"];
+  const art = k => k === "voyage" ? `<div class="gw-svg gw-ph lvc" data-lv="sea">${livePoster("sea")}${liveVideo("sea")}</div>`
+    : k === "wild" ? `<img src="img/elephant-hero.jpg" alt="">` : k === "mystery" ? `<img src="img/m-library.jpg" alt="">`
+    : (typeof WART !== "undefined" && WART[k] ? WART[k]() : "");
+  /* remember the story the learner opened last */
+  const note = () => { const k = (location.hash.slice(1) || "").split("-")[0]; if (k && STORIES[k] && WORLD_ORDER.includes(k)) { try { localStorage.setItem("mv-lab-last", k); } catch (e) {} } };
+  const pick = () => { let k = null; try { k = localStorage.getItem("mv-lab-last"); } catch (e) {}
+    const part = WORLD_ORDER.filter(s => { const d = doneCount(s); return d > 0 && d < STORIES[s].units.length; });
+    if (k && STORIES[k] && doneCount(k) < STORIES[k].units.length) return k;
+    if (part.length) return part.sort((a, b) => doneCount(b) - doneCount(a))[0];
+    const lv = typeof myLevel === "function" ? myLevel() : null;
+    return WORLD_ORDER.find(s => s !== "kids" && lv && typeof fitsLevel === "function" && fitsLevel(STORIES[s].level, lv)) || (STORIES.cafe ? "cafe" : WORLD_ORDER[0]); };
+  /* 6 + 9: home */
+  const home0 = VIEWS.home;
+  VIEWS.home = root => { const r = home0(root);
+    try {
+      const wrap = root.querySelector(".h-wrap"), hero = root.querySelector(".h-hero"); if (!wrap || !hero) return r;
+      const bg = document.createElement("div"); bg.className = "lab-herobg lvc"; bg.dataset.lv = "sea"; bg.setAttribute("aria-hidden", "true"); bg.innerHTML = livePoster("sea") + liveVideo("sea");
+      root.insertBefore(bg, root.firstChild); root.classList.add("lab-home");
+      const k = pick(), S = STORIES[k], n = S.units.length, d = doneCount(k), i = Math.min(nextIndex(k), n - 1), u = S.units[i] || {};
+      const a = document.createElement("a"); a.className = "lab-cont"; a.href = "#" + (SPECIAL.includes(k) ? k : k + "-" + (i + 1));
+      a.innerHTML = `<span class="lab-cont-art">${art(k)}</span><span class="lab-cont-t"><small>${d ? t("cont") : t("first")}</small><b>${esc(S.title)}</b><em>${esc(S.unit || t("ch"))} ${i + 1}/${n}${u.name ? " · " + esc(u.name) : ""}</em><span class="lab-cont-bar"><i style="width:${Math.max(4, d / n * 100)}%"></i></span></span><span class="lab-cont-go">${d ? L("cont") : L("start")} →</span>`;
+      hero.parentNode.insertBefore(a, hero);
+    } catch (e) {}
+    return r; };
+  /* 3: live title card when a chapter opens */
+  let shown = "";
+  const intro = () => { const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)$/); if (!m) { shown = ""; return; }
+    const k = m[1], ci = +m[2] - 1, S = STORIES[k]; if (!S || !S.units[ci] || !LIVE_SEG[lk(k)] || shown === location.hash) return;
+    if (document.body.dataset.view !== k) return; shown = location.hash;
+    const u = S.units[ci], ov = document.createElement("div"); ov.className = "lab-in"; ov.setAttribute("role", "presentation");
+    ov.innerHTML = `<div class="lab-in-bg">${livePoster(lk(k))}</div><div class="lab-in-c"><p class="lab-in-k">minara<i>verse</i></p><div class="lab-in-v lvc" data-lv="${lk(k)}">${livePoster(lk(k))}${liveVideo(lk(k))}</div><p class="lab-in-s">${esc(S.title)}</p><h2 class="lab-in-h"><small>${esc(S.unit || t("ch"))} ${ci + 1}</small>${esc(u.name || "")}</h2><span class="lab-in-line"><i></i></span><span class="lab-in-skip">${t("skip")}</span></div>`;
+    const close = () => { if (ov.dataset.x) return; ov.dataset.x = "1"; ov.classList.add("out"); setTimeout(() => ov.remove(), 600); };
+    ov.addEventListener("click", close); document.body.appendChild(ov); setTimeout(close, 4200);
+    addEventListener("hashchange", () => ov.remove(), { once: true }); };
+  const mount0 = Router.mount;
+  Router.mount = function () { mount0.call(this); try { note(); intro(); } catch (e) {} };
+  /* small badge so it is clear this is the test view */
+  const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · ✕";
+  (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => document.body.appendChild(b));
 })();
 
 document.documentElement.lang = LANG;

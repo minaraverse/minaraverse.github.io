@@ -1,0 +1,52 @@
+/* ===== LAB: test-only previews (open with ?lab=1, close with ?lab=0) ===== */
+(() => {
+  try { const q = new URLSearchParams(location.search).get("lab"); if (q === "1") localStorage.setItem("mv-lab", "1"); else if (q === "0") localStorage.removeItem("mv-lab"); } catch (e) {}
+  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
+  if (!ON || typeof VIEWS === "undefined" || typeof LIVE_SEG === "undefined") return;
+  document.documentElement.classList.add("mv-lab");
+  const T = { en: { cont: "Continue where you left off", first: "Your first story is waiting", skip: "Tap to skip", ch: "Chapter" },
+    az: { cont: "Qaldığın yerdən davam et", first: "İlk hekayən səni gözləyir", skip: "Keçmək üçün toxun", ch: "Fəsil" },
+    ru: { cont: "Продолжить с того места", first: "Ваша первая история ждёт", skip: "Нажмите, чтобы пропустить", ch: "Глава" } };
+  const t = k => (T[LANG] || T.en)[k];
+  const lk = k => k === "voyage" ? "sea" : k;
+  const SPECIAL = ["tapes", "voyage", "wild", "travel", "mystery"];
+  const art = k => k === "voyage" ? `<div class="gw-svg gw-ph lvc" data-lv="sea">${livePoster("sea")}${liveVideo("sea")}</div>`
+    : k === "wild" ? `<img src="img/elephant-hero.jpg" alt="">` : k === "mystery" ? `<img src="img/m-library.jpg" alt="">`
+    : (typeof WART !== "undefined" && WART[k] ? WART[k]() : "");
+  /* remember the story the learner opened last */
+  const note = () => { const k = (location.hash.slice(1) || "").split("-")[0]; if (k && STORIES[k] && WORLD_ORDER.includes(k)) { try { localStorage.setItem("mv-lab-last", k); } catch (e) {} } };
+  const pick = () => { let k = null; try { k = localStorage.getItem("mv-lab-last"); } catch (e) {}
+    const part = WORLD_ORDER.filter(s => { const d = doneCount(s); return d > 0 && d < STORIES[s].units.length; });
+    if (k && STORIES[k] && doneCount(k) < STORIES[k].units.length) return k;
+    if (part.length) return part.sort((a, b) => doneCount(b) - doneCount(a))[0];
+    const lv = typeof myLevel === "function" ? myLevel() : null;
+    return WORLD_ORDER.find(s => s !== "kids" && lv && typeof fitsLevel === "function" && fitsLevel(STORIES[s].level, lv)) || (STORIES.cafe ? "cafe" : WORLD_ORDER[0]); };
+  /* 6 + 9: home */
+  const home0 = VIEWS.home;
+  VIEWS.home = root => { const r = home0(root);
+    try {
+      const wrap = root.querySelector(".h-wrap"), hero = root.querySelector(".h-hero"); if (!wrap || !hero) return r;
+      const bg = document.createElement("div"); bg.className = "lab-herobg lvc"; bg.dataset.lv = "sea"; bg.setAttribute("aria-hidden", "true"); bg.innerHTML = livePoster("sea") + liveVideo("sea");
+      root.insertBefore(bg, root.firstChild); root.classList.add("lab-home");
+      const k = pick(), S = STORIES[k], n = S.units.length, d = doneCount(k), i = Math.min(nextIndex(k), n - 1), u = S.units[i] || {};
+      const a = document.createElement("a"); a.className = "lab-cont"; a.href = "#" + (SPECIAL.includes(k) ? k : k + "-" + (i + 1));
+      a.innerHTML = `<span class="lab-cont-art">${art(k)}</span><span class="lab-cont-t"><small>${d ? t("cont") : t("first")}</small><b>${esc(S.title)}</b><em>${esc(S.unit || t("ch"))} ${i + 1}/${n}${u.name ? " · " + esc(u.name) : ""}</em><span class="lab-cont-bar"><i style="width:${Math.max(4, d / n * 100)}%"></i></span></span><span class="lab-cont-go">${d ? L("cont") : L("start")} →</span>`;
+      hero.parentNode.insertBefore(a, hero);
+    } catch (e) {}
+    return r; };
+  /* 3: live title card when a chapter opens */
+  let shown = "";
+  const intro = () => { const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)$/); if (!m) { shown = ""; return; }
+    const k = m[1], ci = +m[2] - 1, S = STORIES[k]; if (!S || !S.units[ci] || !LIVE_SEG[lk(k)] || shown === location.hash) return;
+    if (document.body.dataset.view !== k) return; shown = location.hash;
+    const u = S.units[ci], ov = document.createElement("div"); ov.className = "lab-in"; ov.setAttribute("role", "presentation");
+    ov.innerHTML = `<div class="lab-in-bg">${livePoster(lk(k))}</div><div class="lab-in-c"><p class="lab-in-k">minara<i>verse</i></p><div class="lab-in-v lvc" data-lv="${lk(k)}">${livePoster(lk(k))}${liveVideo(lk(k))}</div><p class="lab-in-s">${esc(S.title)}</p><h2 class="lab-in-h"><small>${esc(S.unit || t("ch"))} ${ci + 1}</small>${esc(u.name || "")}</h2><span class="lab-in-line"><i></i></span><span class="lab-in-skip">${t("skip")}</span></div>`;
+    const close = () => { if (ov.dataset.x) return; ov.dataset.x = "1"; ov.classList.add("out"); setTimeout(() => ov.remove(), 600); };
+    ov.addEventListener("click", close); document.body.appendChild(ov); setTimeout(close, 4200);
+    addEventListener("hashchange", () => ov.remove(), { once: true }); };
+  const mount0 = Router.mount;
+  Router.mount = function () { mount0.call(this); try { note(); intro(); } catch (e) {} };
+  /* small badge so it is clear this is the test view */
+  const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · ✕";
+  (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => document.body.appendChild(b));
+})();
