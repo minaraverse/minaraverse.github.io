@@ -3147,9 +3147,9 @@ img.kw-pop{transform-origin:50% 100%}
 .sv-fix{display:block;width:100%;margin:2px 0 8px;padding:10px 14px;border-radius:14px;border:1.5px solid #ffb27a;background:rgba(255,178,122,.12);color:inherit;font:700 14px/1.4 var(--bf,inherit);cursor:pointer}
 .sv-spam{margin:2px 0 10px;padding:11px 14px;border-radius:14px;background:rgba(255,201,77,.16);border:1.5px solid rgba(255,201,77,.55);font:700 14px/1.45 var(--bf,inherit);text-align:left}
 /* ===== live-footage covers ===== */
-.lv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s ease;pointer-events:none;background:transparent}
-.lv.lv-play video{opacity:1}.lv.lv-play.lv-dip video{opacity:0;transition-duration:.25s}
-.lv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,0) 55%,rgba(10,8,6,.38));pointer-events:none}
+.lvc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s ease;pointer-events:none;background:transparent}
+.lvc.lv-play video{opacity:1}.lvc.lv-play.lv-dip video{opacity:0;transition-duration:.25s}
+.lvc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,0) 55%,rgba(10,8,6,.38));pointer-events:none}
 .hx-art{position:relative}
 .mini-seav{position:absolute;left:0;right:0;bottom:0;height:40%;overflow:hidden;background:#1b2a36;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
 .mini-seav::after{display:none}
@@ -7839,7 +7839,7 @@ ART.route = () => {
 VIEWS.home = root => {
   const cards = [
     { id: "tapes", art: () => `<div class="mini-gw">${WART.tapes()}</div>` },
-    { id: "voyage", art: () => `<div class="mini-sea"><div class="mini-ship"><img src="img/p-ship.webp" alt=""></div><div class="mini-seav lv" data-lv="sea">${liveVideo("sea")}</div></div>` },
+    { id: "voyage", art: () => `<div class="mini-sea"><div class="mini-ship"><img src="img/p-ship.webp" alt=""></div><div class="mini-seav lvc" data-lv="sea">${liveVideo("sea")}</div></div>` },
     { id: "wild", art: () => `<div class="mini-wild"><span class="mw-photo" style="background-image:url(img/elephant-hero.jpg)"></span><div class="mw-title">WILD</div></div>` },
     { id: "mystery", art: () => `<div class="mini-myst"><img src="img/m-library.jpg" alt=""><i class="mm-light"></i><span class="mm-stamp">CASE № 7</span><b class="mm-t">THE SECRET OF ICHERISHEHER</b></div>` },
     { id: "movie", art: () => `<div class="mini-gw">${WART.movie()}<b class="mg-t mg-movie">NOW SHOWING</b></div>` },
@@ -17637,7 +17637,7 @@ const LIVE_SEG = { cafe: [0, 4], tapes: [4, 10], palace: [10, 16], movie: [16, 2
 function liveVideo(k) { return `<video muted playsinline webkit-playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>`; }
 function liveArt(k) {
   const i = LIVE_KEYS.indexOf(k), x = (i % 4) * 480, y = Math.floor(i / 4) * 270;
-  return `<div class="gw-svg gw-ph lv" data-lv="${k}"><svg viewBox="${x} ${y} 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${LIVE_POSTERS}" xlink:href="${LIVE_POSTERS}" x="0" y="0" width="1920" height="1080"/></svg>${liveVideo(k)}</div>`;
+  return `<div class="gw-svg gw-ph lvc" data-lv="${k}"><svg viewBox="${x} ${y} 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${LIVE_POSTERS}" xlink:href="${LIVE_POSTERS}" x="0" y="0" width="1920" height="1080"/></svg>${liveVideo(k)}</div>`;
 }
 if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveArt(k); });
 (() => {
@@ -17652,7 +17652,7 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
         else if (v.currentTime < seg[0] - .5) { try { v.currentTime = seg[0]; } catch (e) {} } }); }
     const p = v.play(); if (p && p.catch) p.catch(() => {}); };
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) start(e.target); else { const v = e.target.querySelector("video"); if (v && !v.paused) v.pause(); } }), { rootMargin: "80px" });
-  setInterval(() => document.querySelectorAll(".lv:not([data-io])").forEach(el => { el.dataset.io = "1"; io.observe(el); }), 700);
+  setInterval(() => document.querySelectorAll(".lvc:not([data-io])").forEach(el => { el.dataset.io = "1"; io.observe(el); }), 700);
 })();
 
 document.documentElement.lang = LANG;
