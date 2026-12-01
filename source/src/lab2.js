@@ -79,6 +79,6 @@
     return r; };
   const mount1 = Router.mount;
   Router.mount = function () { mount1.call(this); try { arm(); seaPaint(); } catch (e) {} };
-  (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => { seaPaint(); document.body.appendChild(seaBtn); });
+  (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => {});
   window.labStamp = stamp;
 })();
