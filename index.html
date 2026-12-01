@@ -3225,6 +3225,48 @@ img.kw-pop{transform-origin:50% 100%}
 @keyframes labGlint{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1.15) rotate(40deg)}100%{opacity:0;transform:scale(.4) rotate(90deg)}}
 @media(prefers-reduced-motion:reduce){.lab-sky i{animation:none}.lab-star,.lab-glint{display:none}}
 
+/* ===== LAB 2 ===== */
+.mv-lab .h-card-art>*:not(.lab-sheen):not(.lab-seal-mini){transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.mv-lab .h-card:hover .h-card-art>*:not(.lab-sheen):not(.lab-seal-mini),.mv-lab .h-card.lab-touch .h-card-art>*:not(.lab-sheen):not(.lab-seal-mini){transform:scale(1.07)}
+.mv-lab .h-card:hover,.mv-lab .h-card.lab-touch{border-color:rgba(232,201,138,.75);box-shadow:0 0 0 1px rgba(232,201,138,.35),0 34px 60px -30px rgba(0,0,0,.9),0 0 46px -12px rgba(232,201,138,.3)}
+.lab-sheen{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(226,232,255,.2),rgba(226,232,255,0) 46%)}
+.h-card:hover .lab-sheen{opacity:1}
+.h-card.lab-touch .lab-sheen{opacity:1;background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(244,227,189,.26) 50%,rgba(255,255,255,0) 70%);background-size:260% 100%;animation:labSweep 1.1s ease both}
+@keyframes labSweep{from{background-position:130% 0}to{background-position:-30% 0}}
+.lab-cursor{position:absolute;left:0;top:0;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(196,208,255,.13),rgba(196,208,255,.05) 38%,rgba(196,208,255,0) 66%);mix-blend-mode:screen;opacity:0;transition:opacity 1.2s;will-change:transform;pointer-events:none}
+.lab-seal-mini{position:absolute;right:10px;top:10px;width:54px;height:54px;z-index:4;transform:rotate(-9deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));pointer-events:none}
+.lab-seal-mini svg{width:100%;height:100%;display:block}.lab-seal-mini:not(.full){opacity:.94}
+.lab-stamp{position:fixed;inset:0;z-index:99980;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none;background:radial-gradient(circle,rgba(7,8,15,.5),rgba(7,8,15,0) 60%);animation:labIn .3s ease both;transition:opacity .7s}
+.lab-stamp.out{opacity:0}
+.lab-stamp-s{width:min(230px,52vw);filter:drop-shadow(0 22px 34px rgba(0,0,0,.55));animation:labStamp .75s cubic-bezier(.2,1.3,.3,1) both}
+.lab-stamp-s svg{width:100%;height:auto;display:block}
+.lab-stamp p{margin:0;font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:#f4e3bd;animation:labUp .6s .55s both}
+@keyframes labStamp{0%{transform:scale(2.5) rotate(-26deg);opacity:0}55%{transform:scale(.94) rotate(-8deg);opacity:1}72%{transform:scale(1.03) rotate(-8deg)}100%{transform:scale(1) rotate(-8deg)}}
+.lab-sea{position:fixed;left:12px;bottom:46px;z-index:99970;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(18,20,34,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f3efe6;display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .3s,color .3s,box-shadow .3s}
+.lab-sea svg{width:22px;height:22px}.lab-sea i{position:absolute;width:26px;height:1.6px;background:currentColor;transform:rotate(-45deg);border-radius:2px;opacity:.9}
+.lab-sea[aria-pressed="true"]{color:#e8c98a;border-color:rgba(232,201,138,.7);box-shadow:0 0 22px -4px rgba(232,201,138,.55)}
+.lab-sea[aria-pressed="true"] svg{animation:labBob 3.2s ease-in-out infinite}@keyframes labBob{50%{transform:translateY(-2px)}}
+.lab-fly{position:fixed;z-index:99985;overflow:hidden;background:#07080f;transition:left .6s cubic-bezier(.6,0,.2,1),top .6s cubic-bezier(.6,0,.2,1),width .6s cubic-bezier(.6,0,.2,1),height .6s cubic-bezier(.6,0,.2,1),border-radius .6s,opacity .5s;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.lab-fly-in{position:absolute;inset:0;width:100%;height:100%;display:block}.lab-fly-in>*{position:absolute;inset:0;width:100%;height:100%}
+.lab-fly-in>img,.lab-fly-in img{object-fit:cover}.lab-fly-in .lab-sheen,.lab-fly-in .lab-seal-mini{display:none}
+.lab-fly.go .lab-fly-in{animation:labFlyDim .62s ease both}@keyframes labFlyDim{to{filter:brightness(.55) blur(6px)}}
+.lab-fly.out{opacity:0}
+/* sky by Baku time */
+.lab-sun{position:absolute;display:none;pointer-events:none;z-index:2}
+.lab-dawn .lab-herobg video,.lab-dawn .lab-herobg svg{filter:brightness(1.75) saturate(.9) sepia(.28) hue-rotate(-18deg)}
+.lab-dawn .lab-herobg.lvc::after{background:linear-gradient(90deg,rgba(14,14,34,.58) 0%,rgba(20,16,36,.3) 50%,rgba(40,22,30,.06) 100%),linear-gradient(180deg,rgba(18,18,44,.5),rgba(120,70,80,.1) 34%,rgba(232,150,110,.2) 62%,rgba(9,13,28,.2))}
+.lab-dawn .lab-moon{opacity:.28!important;animation:none}.lab-dawn .lab-glow,.lab-dawn .lab-beam{display:none}.lab-dawn .lab-sky{opacity:.35}
+.lab-dawn .lab-sun,.lab-dusk .lab-sun{display:block;right:6%;top:36%;width:46%;height:46%;background:radial-gradient(ellipse 50% 32% at 60% 50%,rgba(255,196,150,.42),rgba(255,170,130,.14) 46%,rgba(255,170,130,0) 72%);mix-blend-mode:screen;animation:labMoon 18s ease-in-out infinite}
+.lab-dusk .lab-herobg video,.lab-dusk .lab-herobg svg{filter:brightness(1.6) saturate(.95) sepia(.4) hue-rotate(-28deg)}
+.lab-dusk .lab-herobg.lvc::after{background:linear-gradient(90deg,rgba(16,12,30,.6) 0%,rgba(26,14,30,.32) 50%,rgba(50,22,24,.08) 100%),linear-gradient(180deg,rgba(20,14,40,.5),rgba(150,70,60,.12) 34%,rgba(240,140,80,.22) 60%,rgba(9,13,28,.25))}
+.lab-dusk .lab-moon,.lab-dusk .lab-glow,.lab-dusk .lab-beam{display:none}.lab-dusk .lab-sky{opacity:.5}
+.lab-day .lab-herobg video,.lab-day .lab-herobg svg{filter:brightness(2.25) saturate(1.1)}
+.lab-day .lab-herobg.lvc::after{background:linear-gradient(90deg,rgba(9,16,40,.56) 0%,rgba(9,18,44,.26) 50%,rgba(20,40,80,.02) 100%),linear-gradient(180deg,rgba(9,16,40,.4),rgba(9,13,28,0) 30%,rgba(9,13,28,.16))}
+.lab-day .lab-moon,.lab-day .lab-glow,.lab-day .lab-beam,.lab-day .lab-sky{display:none}
+.lab-day .lab-sun{display:block;right:0;top:0;width:52%;height:70%;background:radial-gradient(ellipse 46% 40% at 72% 22%,rgba(255,250,232,.3),rgba(220,232,255,.1) 48%,rgba(220,232,255,0) 74%);mix-blend-mode:screen;animation:labMoon 20s ease-in-out infinite}
+@media(max-width:640px){.lab-seal-mini{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.lab-stamp-s{animation:none}}
+
 </style>
 <div id="view"></div>
 <script>
@@ -17792,6 +17834,91 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   /* small badge so it is clear this is the test view */
   const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · ✕";
   (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => document.body.appendChild(b));
+})();
+
+/* ===== LAB 2 (test-only): living cards, cursor light, seals, sky by Baku time, sea sound, fly-in transition ===== */
+(() => {
+  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
+  if (!ON || typeof VIEWS === "undefined" || typeof LIVE_SEG === "undefined" || !VIEWS.home) return;
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  let calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  const T = { en: { done: "Chapter complete", sea: "Sea sound" }, az: { done: "Fəsil tamamlandı", sea: "Dəniz səsi" }, ru: { done: "Глава пройдена", sea: "Звук моря" } };
+  const t = k => (T[LANG] || T.en)[k];
+  /* ---- 4: sky follows the hour in Baku (preview any with ?sky=night|dawn|day|dusk) ---- */
+  const phase = () => { let f = null; try { f = new URLSearchParams(location.search).get("sky"); } catch (e) {}
+    if (["night", "dawn", "day", "dusk"].includes(f)) return f;
+    let h = new Date().getHours(); try { h = +new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Baku" }).format(new Date()) % 24; } catch (e) {}
+    return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 17 ? "day" : h >= 17 && h < 20 ? "dusk" : "night"; };
+  /* ---- 3: seal ---- */
+  let sealN = 0;
+  const sealSVG = (mid, ring) => { const id = "ls" + (++sealN); let d = ""; const N = 28;
+    for (let i = 0; i <= N * 2; i++) { const a = i / (N * 2) * Math.PI * 2, r = i % 2 ? 94 : 100, x = 110 + Math.cos(a) * r, y = 110 + Math.sin(a) * r; d += (i ? "Q" + (110 + Math.cos(a - Math.PI / (N * 2)) * (i % 2 ? 101 : 93)).toFixed(1) + " " + (110 + Math.sin(a - Math.PI / (N * 2)) * (i % 2 ? 101 : 93)).toFixed(1) + " " : "M") + x.toFixed(1) + " " + y.toFixed(1) + " "; }
+    return `<svg viewBox="0 0 220 220" aria-hidden="true"><defs>
+      <radialGradient id="${id}g" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".42" stop-color="#cfa456"/><stop offset=".8" stop-color="#96692a"/><stop offset="1" stop-color="#6b4718"/></radialGradient>
+      <filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant=".85" specularExponent="22" lighting-color="#fff3cf" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".75" k4="0"/></filter>
+      <path id="${id}p" d="M110 110 m-66 0 a66 66 0 1 1 132 0 a66 66 0 1 1 -132 0"/></defs>
+      <g filter="url(#${id}f)"><path d="${d}Z" fill="url(#${id}g)"/><circle cx="110" cy="110" r="80" fill="none" stroke="#7a5320" stroke-opacity=".55" stroke-width="2.2"/><circle cx="110" cy="110" r="52" fill="none" stroke="#7a5320" stroke-opacity=".5" stroke-width="1.6"/>
+      <text font-family="Bricolage Grotesque,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.1" fill="#5c3d12" fill-opacity=".9"><textPath href="#${id}p">${ring}</textPath></text>
+      <text x="110" y="${mid.length > 3 ? 119 : 126}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="${mid.length > 3 ? 30 : 46}" fill="#5c3d12" fill-opacity=".92">${mid}</text></g></svg>`; };
+  const ringText = s => { const b = (String(s).toUpperCase() + " ✦ MINARAVERSE ✦ "); let o = b; while (o.length < 46) o += b; return o.slice(0, 50); };
+  const stamp = (key, ci) => { const S = STORIES[key]; if (!S) return; const ov = document.createElement("div"); ov.className = "lab-stamp";
+    ov.innerHTML = `<div class="lab-stamp-s">${sealSVG(String(ci + 1), ringText(S.title))}</div><p>${t("done")}</p>`;
+    document.body.appendChild(ov); setTimeout(() => ov.classList.add("out"), 2500); setTimeout(() => ov.remove(), 3300); };
+  let watch = null;
+  const arm = () => { clearInterval(watch); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)$/); if (!m || !STORIES[m[1]] || !STORIES[m[1]].units[+m[2] - 1]) return;
+    const k = m[1], ci = +m[2] - 1; if (solved(k, ci)) return; const h = location.hash;
+    watch = setInterval(() => { if (location.hash !== h) { clearInterval(watch); return; } if (solved(k, ci)) { clearInterval(watch); setTimeout(() => stamp(k, ci), 500); } }, 700); };
+  /* ---- 5: sea sound, made in the browser (no file) ---- */
+  let AC = null, master = null, seaOn = false;
+  const sea = on => { seaOn = on;
+    if (on && !AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination);
+      const len = AC.sampleRate * 6, buf = AC.createBuffer(2, len, AC.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + .02 * w) / 1.02; d[i] = last * 3.4; }
+        for (let i = 0; i < 4000; i++) { const f = i / 4000; d[i] = d[i] * f + d[len - 4000 + i] * (1 - f); } }
+      const mk = (freq, q, lfoHz, depth, base, type) => { const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; src.playbackRate.value = .85 + Math.random() * .3;
+        const f = AC.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q; const g = AC.createGain(); g.gain.value = base;
+        const l = AC.createOscillator(); l.frequency.value = lfoHz; const lg = AC.createGain(); lg.gain.value = depth; l.connect(lg); lg.connect(g.gain); l.start();
+        src.connect(f); f.connect(g); g.connect(master); src.start(0, Math.random() * 4); };
+      mk(380, .4, .085, .5, .62, "lowpass"); mk(900, .5, .061, .3, .32, "bandpass"); mk(2600, .7, .12, .07, .08, "bandpass"); }
+    if (!AC) return; if (on && AC.state === "suspended") AC.resume();
+    master.gain.cancelScheduledValues(AC.currentTime); master.gain.setTargetAtTime(on ? .5 : 0, AC.currentTime, on ? 1.1 : .35); };
+  const seaBtn = document.createElement("button"); seaBtn.type = "button"; seaBtn.className = "lab-sea"; seaBtn.setAttribute("aria-pressed", "false");
+  const seaPaint = () => { seaBtn.setAttribute("aria-pressed", String(seaOn)); seaBtn.setAttribute("aria-label", t("sea")); seaBtn.title = t("sea");
+    seaBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2M2 14c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2M2 19c2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2 2.2 2 4.4 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>${seaOn ? "" : `<i></i>`}`; };
+  seaBtn.addEventListener("click", () => { sea(!seaOn); seaPaint(); });
+  document.addEventListener("visibilitychange", () => { if (AC && master) master.gain.setTargetAtTime(document.hidden || !seaOn ? 0 : .5, AC.currentTime, .4); });
+  /* ---- 2: light that follows the cursor ---- */
+  let glow = null, gx = 0, gy = 0, tx = 0, ty = 0, raf = 0;
+  const tick = () => { gx += (tx - gx) * .09; gy += (ty - gy) * .09; if (glow) glow.style.transform = `translate3d(${gx - 300}px,${gy - 300}px,0)`; raf = Math.abs(tx - gx) + Math.abs(ty - gy) > .4 ? requestAnimationFrame(tick) : 0; };
+  if (fine && !calm) addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; if (glow && glow.isConnected) { glow.style.opacity = "1"; if (!raf) raf = requestAnimationFrame(tick); }
+    const c = e.target.closest && e.target.closest(".h-card,.lab-cont"); if (c) { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%"); c.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%"); } }, { passive: true });
+  /* ---- 1: cards wake up under a finger ---- */
+  addEventListener("touchstart", e => { const c = e.target.closest && e.target.closest(".h-card"); if (!c) return; c.classList.add("lab-touch"); setTimeout(() => c.classList.remove("lab-touch"), 1300); }, { passive: true });
+  /* ---- 6: the cover opens into the story ---- */
+  let flying = false;
+  addEventListener("click", e => { if (calm || flying || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest(".lab-home a.h-card, .lab-home a.lab-cont"); if (!a || e.target.closest("[data-cert]")) return;
+    const art = a.querySelector(".h-card-art, .lab-cont-art"), href = a.getAttribute("href"); if (!art || !href || href[0] !== "#") return;
+    e.preventDefault(); flying = true; const r = art.getBoundingClientRect(), f = document.createElement("div"); f.className = "lab-fly";
+    const cl = art.cloneNode(true); cl.querySelectorAll("video").forEach(v => v.remove()); cl.className = "lab-fly-in"; f.appendChild(cl);
+    f.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:14px`; document.body.appendChild(f);
+    requestAnimationFrame(() => requestAnimationFrame(() => { f.style.cssText = "left:0;top:0;width:100vw;height:100vh;border-radius:0"; f.classList.add("go"); }));
+    setTimeout(() => { location.hash = href; setTimeout(() => { f.classList.add("out"); setTimeout(() => { f.remove(); flying = false; }, 520); }, 160); }, 620); }, true);
+  /* ---- home ---- */
+  const home1 = VIEWS.home;
+  VIEWS.home = root => { const r = home1(root);
+    try { root.classList.add("lab-" + phase());
+      const hb = root.querySelector(".h-bg"); if (hb && fine && !calm) { glow = document.createElement("div"); glow.className = "lab-cursor"; hb.appendChild(glow); }
+      const bgv = root.querySelector(".lab-herobg"); if (bgv) { const s = document.createElement("i"); s.className = "lab-sun"; bgv.appendChild(s); }
+      root.querySelectorAll("a.h-card").forEach(c => { const art = c.querySelector(".h-card-art"); if (!art) return; const sh = document.createElement("i"); sh.className = "lab-sheen"; art.appendChild(sh);
+        const k = (c.getAttribute("href") || "").slice(1), S = STORIES[k]; if (!S) return; const d = doneCount(k), n = S.units.length; if (!d) return;
+        const m = document.createElement("span"); m.className = "lab-seal-mini" + (d === n ? " full" : ""); m.innerHTML = sealSVG(d === n ? "✓" : d + "/" + n, ringText(d === n ? "COMPLETE" : "IN PROGRESS")); art.appendChild(m); });
+    } catch (e) {}
+    return r; };
+  const mount1 = Router.mount;
+  Router.mount = function () { mount1.call(this); try { arm(); seaPaint(); } catch (e) {} };
+  (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => { seaPaint(); document.body.appendChild(seaBtn); });
+  window.labStamp = stamp;
 })();
 
 document.documentElement.lang = LANG;
