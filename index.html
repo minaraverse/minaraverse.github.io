@@ -3153,10 +3153,15 @@ img.kw-pop{transform-origin:50% 100%}
 .hx-art{position:relative}
 .mini-seav{position:absolute;left:0;right:0;bottom:0;height:40%;overflow:hidden;background:#1b2a36;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
 .mini-seav::after{display:none}
-/* pirate ship on a real dark-blue sea */
-.mini-sea{background:linear-gradient(180deg,#070d1a 0%,#0e1c33 45%,#17304f 70%,#0e2038 100%)!important;border-color:#0a0f18!important}
-.mini-sea .mini-ship{bottom:27%;z-index:1;filter:brightness(.82) saturate(.8) contrast(1.05);-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent 99%);mask-image:linear-gradient(180deg,#000 86%,transparent 99%)}
-.mini-seav{height:44%;background:#0c1c33;z-index:2;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 14%,#000 34%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 14%,#000 34%)}
+/* pirate ship on a real, calm dark-blue sea: horizon, waterline and reflection */
+.mini-sea{background:linear-gradient(180deg,#060b16 0%,#0b1629 38%,#132641 54%)!important;border-color:#0a0f18!important}
+.mini-seav{left:0;right:0;bottom:0;height:46%;background:#0a1626;z-index:1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%);mask-image:linear-gradient(180deg,transparent 0,#000 9%)}
+.mini-seav svg{position:absolute;inset:0;width:100%;height:100%}
+.mini-seav::before{content:"";position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,rgba(120,150,190,.22),transparent);z-index:2;pointer-events:none}
+.mini-sea .mini-ship{bottom:24%;z-index:3;filter:brightness(.74) saturate(.62) contrast(1.04);animation:rockCalm 8s ease-in-out infinite}
+@keyframes rockCalm{0%,100%{transform:rotate(-1deg) translateY(0)}50%{transform:rotate(1deg) translateY(-1.2%)}}
+.mini-sea .mini-ship img:first-child{-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent 98.5%);mask-image:linear-gradient(180deg,#000 90%,transparent 98.5%)}
+.mini-sea .mini-ship-r{position:absolute;left:0;top:96%;transform:scaleY(-.42);transform-origin:50% 0;opacity:.3;filter:blur(2.5px) brightness(.6);-webkit-mask-image:linear-gradient(0deg,#000 0,transparent 70%);mask-image:linear-gradient(0deg,#000 0,transparent 70%);pointer-events:none}
 
 </style>
 <div id="view"></div>
@@ -7843,7 +7848,7 @@ ART.route = () => {
 VIEWS.home = root => {
   const cards = [
     { id: "tapes", art: () => `<div class="mini-gw">${WART.tapes()}</div>` },
-    { id: "voyage", art: () => `<div class="mini-sea"><div class="mini-ship"><img src="img/p-ship.webp" alt=""></div><div class="mini-seav lvc" data-lv="sea">${liveVideo("sea")}</div></div>` },
+    { id: "voyage", art: () => `<div class="mini-sea"><div class="mini-seav lvc" data-lv="sea">${livePoster("sea")}${liveVideo("sea")}</div><div class="mini-ship"><img src="img/p-ship.webp" alt=""><img class="mini-ship-r" src="img/p-ship.webp" alt=""></div></div>` },
     { id: "wild", art: () => `<div class="mini-wild"><span class="mw-photo" style="background-image:url(img/elephant-hero.jpg)"></span><div class="mw-title">WILD</div></div>` },
     { id: "mystery", art: () => `<div class="mini-myst"><img src="img/m-library.jpg" alt=""><i class="mm-light"></i><span class="mm-stamp">CASE № 7</span><b class="mm-t">THE SECRET OF ICHERISHEHER</b></div>` },
     { id: "movie", art: () => `<div class="mini-gw">${WART.movie()}<b class="mg-t mg-movie">NOW SHOWING</b></div>` },
@@ -17634,15 +17639,14 @@ welcomeScreen = function (root) {
 };
 
 /* ===== live-footage covers: real video loops (free stock, graded to one warm dark palette). One file, each cover plays its own segment. ===== */
-const LIVE_VIDEO = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/61b0ad52-be7a-4ca4-854c-f9b0a8c34580.mp4";
-const LIVE_POSTERS = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/c73e07e8-9c44-4eaf-8f37-11844a3888f4.jpg";
+const LIVE_VIDEO = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/8f7f3cd0-29ff-4e73-8e83-74147ad37a6e.mp4";
+const LIVE_POSTERS = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LU1bTNxf2Kpq8N85or2hRXYLmA/2e792678-8fbb-4679-b4e7-cb1ce5938dc9.jpg";
 const LIVE_KEYS = ["cafe", "tapes", "palace", "movie", "business", "ielts", "camp", "firstweek", "roommates", "trial", "editor", "interview", "client", "contract", "call", "travel"];
-const LIVE_SEG = { cafe: [0, 6], tapes: [6, 12], palace: [12, 18], movie: [18, 24], business: [24, 30], ielts: [30, 36], camp: [36, 42], firstweek: [42, 48], roommates: [48, 54], trial: [54, 60], editor: [60, 64.917], interview: [64.917, 70.917], client: [70.917, 76.917], contract: [76.917, 81.876], call: [81.876, 87.876], travel: [87.876, 91.751], sea: [91.751, 97.751] };
+const LIVE_SEG = { cafe: [0, 6], tapes: [6, 12], palace: [12, 18], movie: [18, 24], business: [24, 30], ielts: [30, 36], camp: [36, 42], firstweek: [42, 48], roommates: [48, 51.167], trial: [51.167, 57.167], editor: [57.167, 62.084], interview: [62.084, 68.084], client: [68.084, 74.084], contract: [74.084, 80.084], call: [80.084, 86.084], travel: [86.084, 92.084], sea: [92.084, 98.084] };
 function liveVideo(k) { return `<video muted playsinline webkit-playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>`; }
-function liveArt(k) {
-  const i = LIVE_KEYS.indexOf(k), x = (i % 4) * 480, y = Math.floor(i / 4) * 270;
-  return `<div class="gw-svg gw-ph lvc" data-lv="${k}"><svg viewBox="${x} ${y} 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${LIVE_POSTERS}" xlink:href="${LIVE_POSTERS}" x="0" y="0" width="1920" height="1080"/></svg>${liveVideo(k)}</div>`;
-}
+function livePoster(k) { const P = LIVE_KEYS.concat("sea"), i = P.indexOf(k), x = (i % 4) * 480, y = Math.floor(i / 4) * 270;
+  return `<svg viewBox="${x} ${y} 480 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${LIVE_POSTERS}" xlink:href="${LIVE_POSTERS}" x="0" y="0" width="1920" height="1350"/></svg>`; }
+function liveArt(k) { return `<div class="gw-svg gw-ph lvc" data-lv="${k}">${livePoster(k)}${liveVideo(k)}</div>`; }
 if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveArt(k); });
 (() => {
   let calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData); } catch (e) {}

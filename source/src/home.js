@@ -2,7 +2,7 @@
 VIEWS.home = root => {
   const cards = [
     { id: "tapes", art: () => `<div class="mini-gw">${WART.tapes()}</div>` },
-    { id: "voyage", art: () => `<div class="mini-sea"><div class="mini-ship"><img src="img/p-ship.webp" alt=""></div><div class="mini-seav lvc" data-lv="sea">${liveVideo("sea")}</div></div>` },
+    { id: "voyage", art: () => `<div class="mini-sea"><div class="mini-seav lvc" data-lv="sea">${livePoster("sea")}${liveVideo("sea")}</div><div class="mini-ship"><img src="img/p-ship.webp" alt=""><img class="mini-ship-r" src="img/p-ship.webp" alt=""></div></div>` },
     { id: "wild", art: () => `<div class="mini-wild"><span class="mw-photo" style="background-image:url(img/elephant-hero.jpg)"></span><div class="mw-title">WILD</div></div>` },
     { id: "mystery", art: () => `<div class="mini-myst"><img src="img/m-library.jpg" alt=""><i class="mm-light"></i><span class="mm-stamp">CASE № 7</span><b class="mm-t">THE SECRET OF ICHERISHEHER</b></div>` },
     { id: "movie", art: () => `<div class="mini-gw">${WART.movie()}<b class="mg-t mg-movie">NOW SHOWING</b></div>` },
