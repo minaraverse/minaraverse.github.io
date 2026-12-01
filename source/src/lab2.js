@@ -20,9 +20,9 @@
       <filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant=".85" specularExponent="22" lighting-color="#fff3cf" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".75" k4="0"/></filter>
       <path id="${id}p" d="M110 110 m-66 0 a66 66 0 1 1 132 0 a66 66 0 1 1 -132 0"/></defs>
       <g filter="url(#${id}f)"><path d="${d}Z" fill="url(#${id}g)"/><circle cx="110" cy="110" r="80" fill="none" stroke="#7a5320" stroke-opacity=".55" stroke-width="2.2"/><circle cx="110" cy="110" r="52" fill="none" stroke="#7a5320" stroke-opacity=".5" stroke-width="1.6"/>
-      <text font-family="Bricolage Grotesque,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.1" fill="#5c3d12" fill-opacity=".9"><textPath href="#${id}p">${ring}</textPath></text>
+      <text font-family="Bricolage Grotesque,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.1" fill="#5c3d12" fill-opacity=".9"><textPath href="#${id}p" textLength="404" lengthAdjust="spacing">${ring}</textPath></text>
       <text x="110" y="${mid.length > 3 ? 119 : 126}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="${mid.length > 3 ? 30 : 46}" fill="#5c3d12" fill-opacity=".92">${mid}</text></g></svg>`; };
-  const ringText = s => { const b = (String(s).toUpperCase() + " ✦ MINARAVERSE ✦ "); let o = b; while (o.length < 46) o += b; return o.slice(0, 50); };
+  const ringText = s => { const b = (String(s).toUpperCase() + " ✦ MINARAVERSE ✦ "); let o = b; while (o.length < 40) o += b; return o.slice(0, 38); };
   const stamp = (key, ci) => { const S = STORIES[key]; if (!S) return; const ov = document.createElement("div"); ov.className = "lab-stamp";
     ov.innerHTML = `<div class="lab-stamp-s">${sealSVG(String(ci + 1), ringText(S.title))}</div><p>${t("done")}</p>`;
     document.body.appendChild(ov); setTimeout(() => ov.classList.add("out"), 2500); setTimeout(() => ov.remove(), 3300); };
