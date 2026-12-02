@@ -14,7 +14,7 @@
     ["experience", "interview", "təcrübə", "опыт"], ["guard", "palace", "gözətçi", "страж, охранник"], ["describe", "ielts", "təsvir etmək", "описывать"], ["solution", "client", "həll", "решение"],
     ["tent", "camp", "çadır", "палатка"], ["headline", "editor", "başlıq", "заголовок"], ["connection", "call", "bağlantı", "связь, соединение"], ["witness", "trial", "şahid", "свидетель"],
     ["menu", "cafe", "menyu", "меню"], ["sign", "contract", "imzalamaq", "подписывать"], ["fridge", "roommates", "soyuducu", "холодильник"], ["audience", "movie", "tamaşaçılar", "зрители"],
-    ["salary", "interview", "maaş", "зарплата"], ["examiner", "ielts", "imtahan götürən", "экзаменатор"], ["torch", "camp", "fənər", "фонарик"], ["article", "editor", "məqalə", "статья"],
+    ["salary", "interview", "maaş", "зарплата"], ["examiner", "ielts", "imtahan aparan", "экзаменатор"], ["torch", "camp", "fənər", "фонарик"], ["article", "editor", "məqalə", "статья"],
     ["mute", "call", "səssiz rejim", "без звука"], ["judge", "trial", "hakim", "судья"], ["director", "movie", "rejissor", "режиссёр"], ["plot", "movie", "süjet", "сюжет"],
     ["whistle", "camp", "fit", "свисток"], ["ending", "movie", "sonluq", "концовка, финал"]].filter(w => STORIES[w[1]]);
   const dayNo = () => { let d = new Date(); try { const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Baku", year: "numeric", month: "2-digit", day: "2-digit" }).format(d); d = new Date(p + "T00:00:00Z"); } catch (e) {} return Math.floor(d.getTime() / 864e5); };
