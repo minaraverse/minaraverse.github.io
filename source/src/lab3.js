@@ -77,10 +77,10 @@
     const latin = /^[\u0000-ɏ\s'’.-]+$/.test(name); let fs = latin ? 132 : 96; const nf = s => latin ? `400 ${s}px 'Great Vibes', Fraunces, Georgia, serif` : `italic 500 ${s}px Fraunces, Georgia, serif`;
     g.font = nf(fs); while (g.measureText(name).width > 940 && fs > 54) { fs -= 4; g.font = nf(fs); } g.fillStyle = navy; g.fillText(name, cx, 838);
     g.strokeStyle = gold; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx - 400, 880); g.lineTo(cx + 400, 880); g.stroke();
-    g.font = "italic 400 30px Fraunces, Georgia, serif"; g.fillStyle = soft; g.fillText("for successfully completing the English story", cx, 962);
-    let ts = 66; const tf = s => `italic 500 ${s}px Fraunces, Georgia, serif`; g.font = tf(ts); const title = "“" + S.title + "”"; while (g.measureText(title).width > 980 && ts > 36) { ts -= 3; g.font = tf(ts); } g.fillStyle = ink; g.fillText(title, cx, 1056);
+    const LC = S.levelCert || null; g.font = "italic 400 30px Fraunces, Georgia, serif"; g.fillStyle = soft; g.fillText(LC ? `for completing ${LC.pct}% of the Minaraverse programme` : "for successfully completing the English story", cx, 962);
+    let ts = 66; const tf = s => `italic 500 ${s}px Fraunces, Georgia, serif`; g.font = tf(ts); const title = LC ? `Level ${LC.lv} · ${LC.name}` : "“" + S.title + "”"; while (g.measureText(title).width > 980 && ts > 36) { ts -= 3; g.font = tf(ts); } g.fillStyle = ink; g.fillText(title, cx, 1056);
     g.font = "500 21px 'Bricolage Grotesque', Arial, sans-serif"; g.letterSpacing = "3px"; g.fillStyle = soft;
-    g.fillText(`LEVEL ${S.level}  ·  ${n} CHAPTERS  ·  ${S.units.reduce((a, u) => a + u.qs.length, 0)} QUESTIONS  ·  SCORE ${total}/${max}`.toUpperCase(), cx, 1124); g.letterSpacing = "0px";
+    g.fillText((LC ? `${LC.done} OF ${LC.total} STORIES  ·  ${LC.ch} CHAPTERS  ·  ${LC.pct}% COMPLETE` : `LEVEL ${S.level}  ·  ${n} CHAPTERS  ·  ${S.units.reduce((a, u) => a + u.qs.length, 0)} QUESTIONS  ·  SCORE ${total}/${max}`).toUpperCase(), cx, 1124); g.letterSpacing = "0px";
     /* seal */
     const sy = 1316; if (sealImg) { g.save(); g.shadowColor = "rgba(60,40,10,.34)"; g.shadowBlur = 26; g.shadowOffsetY = 12; g.translate(cx, sy); g.rotate(-.1); g.drawImage(sealImg, -118, -118, 236, 236); g.restore(); }
     else { const sg = g.createRadialGradient(cx - 26, sy - 30, 8, cx, sy, 104); sg.addColorStop(0, "#f6e2a8"); sg.addColorStop(.5, "#cfa456"); sg.addColorStop(1, "#8a5f24"); g.fillStyle = sg; g.beginPath(); g.arc(cx, sy, 100, 0, 7); g.fill();
