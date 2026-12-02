@@ -2,11 +2,11 @@ import base64, pathlib
 R = pathlib.Path("/home/claude/mv")
 band = ""
 css = (R / "src/style.css").read_text()
-MODS = ["words", "data", "data2", "tr", "tr2", "data3", "data4", "data5", "data6", "data7", "data8", "data9", "data11", "tasks0", "data12", "data13", "data14", "tasks", "audmap", "core", "series", "art", "home", "share", "tapes", "voyage", "wild", "travel", "views2", "mystery", "v2", "v3", "ladder", "deep", "deepdata", "admin", "app", "worlds2", "palace", "photos", "kidsworld", "escape", "course", "course2", "vocab1", "vocab2", "vocab3", "vocab4", "vocab5", "vocab6", "a1plan", "drill", "people", "skills", "safi", "friends", "social", "learn2", "uisound", "lesson", "level", "place", "teacher", "mascot", "kids", "track", "peek", "extras", "ex2", "a1x", "fleet", "sso", "live", "lab", "lab2"]
+MODS = ["words", "data", "data2", "tr", "tr2", "data3", "data4", "data5", "data6", "data7", "data8", "data9", "data11", "tasks0", "data12", "data13", "data14", "tasks", "audmap", "core", "series", "art", "home", "share", "tapes", "voyage", "wild", "travel", "views2", "mystery", "v2", "v3", "ladder", "deep", "deepdata", "admin", "app", "worlds2", "palace", "photos", "kidsworld", "escape", "course", "course2", "vocab1", "vocab2", "vocab3", "vocab4", "vocab5", "vocab6", "a1plan", "drill", "people", "skills", "safi", "friends", "social", "learn2", "uisound", "lesson", "level", "place", "teacher", "mascot", "kids", "track", "peek", "extras", "ex2", "a1x", "fleet", "sso", "live", "lab", "lab2", "lab3"]
 # per-story extra tasks live in src/tasks/<story>.js and are joined into src/tasks.js
 _tk = sorted(f for f in (R / "src/tasks").glob("*.js") if f.stem not in ("check",))
 (R / "src/tasks.js").write_text("/* generated from src/tasks/*.js by build.py */\n" + "\n".join(f.read_text() for f in _tk) + "\nmergeTasks();\n")
-SV_DROP = {"lab", "lab2", "data14", "palace", "kidsworld", "peek", "home", "tapes", "voyage", "wild", "travel", "mystery", "art"}  # Minaraverse-site-only pages: not part of the Safiverse app
+SV_DROP = {"lab", "lab2", "lab3", "data14", "palace", "kidsworld", "peek", "home", "tapes", "voyage", "wild", "travel", "mystery", "art"}  # Minaraverse-site-only pages: not part of the Safiverse app
 js = "\n".join((R / f"src/{n}.js").read_text() for n in MODS if (R / f"src/{n}.js").exists())
 js_sv = "\n".join((R / f"src/{n}.js").read_text() for n in MODS if n not in SV_DROP and (R / f"src/{n}.js").exists())
 js = js.replace("__BAND__", band); js_sv = js_sv.replace("__BAND__", band)

@@ -15,7 +15,7 @@
   let sealN = 0;
   const sealSVG = (mid, ring) => { const id = "ls" + (++sealN); let d = ""; const N = 28;
     for (let i = 0; i <= N * 2; i++) { const a = i / (N * 2) * Math.PI * 2, r = i % 2 ? 94 : 100, x = 110 + Math.cos(a) * r, y = 110 + Math.sin(a) * r; d += (i ? "Q" + (110 + Math.cos(a - Math.PI / (N * 2)) * (i % 2 ? 101 : 93)).toFixed(1) + " " + (110 + Math.sin(a - Math.PI / (N * 2)) * (i % 2 ? 101 : 93)).toFixed(1) + " " : "M") + x.toFixed(1) + " " + y.toFixed(1) + " "; }
-    return `<svg viewBox="0 0 220 220" aria-hidden="true"><defs>
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" aria-hidden="true"><defs>
       <radialGradient id="${id}g" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".42" stop-color="#cfa456"/><stop offset=".8" stop-color="#96692a"/><stop offset="1" stop-color="#6b4718"/></radialGradient>
       <filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant=".85" specularExponent="22" lighting-color="#fff3cf" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".75" k4="0"/></filter>
       <path id="${id}p" d="M110 110 m-66 0 a66 66 0 1 1 132 0 a66 66 0 1 1 -132 0"/></defs>
@@ -80,5 +80,5 @@
   const mount1 = Router.mount;
   Router.mount = function () { mount1.call(this); try { arm(); seaPaint(); } catch (e) {} };
   (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => {});
-  window.labStamp = stamp;
+  window.labStamp = stamp; window.labSeal = sealSVG;
 })();
