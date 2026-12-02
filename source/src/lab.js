@@ -1,9 +1,9 @@
-/* ===== LAB: test-only previews (open with ?lab=1, close with ?lab=0) ===== */
+/* ===== LIVE HOME: sea hero, continue card, chapter title card (approved 2 Dec 2026). ?lab=1 switches on the test-only extras in lab4 ===== */
 (() => {
   try { const q = new URLSearchParams(location.search).get("lab"); if (q === "1") localStorage.setItem("mv-lab", "1"); else if (q === "0") localStorage.removeItem("mv-lab"); } catch (e) {}
-  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!ON || typeof VIEWS === "undefined" || typeof LIVE_SEG === "undefined") return;
-  document.documentElement.classList.add("mv-lab");
+  let TEST = false; try { TEST = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
+  if (typeof VIEWS === "undefined" || typeof LIVE_SEG === "undefined" || !VIEWS.home) return;
+  document.documentElement.classList.add("mv-lab"); if (TEST) document.documentElement.classList.add("mv-test");
   const T = { en: { cont: "Continue where you left off", first: "Your first story is waiting", skip: "Tap to skip", ch: "Chapter" },
     az: { cont: "Qaldığın yerdən davam et", first: "İlk hekayən səni gözləyir", skip: "Keçmək üçün toxun", ch: "Fəsil" },
     ru: { cont: "Продолжить с того места", first: "Ваша первая история ждёт", skip: "Нажмите, чтобы пропустить", ch: "Глава" } };
@@ -63,6 +63,7 @@
   const mount0 = Router.mount;
   Router.mount = function () { mount0.call(this); try { note(); intro(); } catch (e) {} };
   /* small badge so it is clear this is the test view */
+  if (!TEST) return;
   const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · ✕";
   (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => document.body.appendChild(b));
 })();

@@ -1,7 +1,6 @@
-/* ===== LAB 3 (test-only): word of the day on a live frame, next-chapter teaser, certificate as a real document ===== */
+/* ===== LAB 3 (live since 2 Dec 2026): word of the day on a live frame, next-chapter teaser, certificate as a real document ===== */
 (() => {
-  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!ON || typeof VIEWS === "undefined" || typeof LIVE_SEG === "undefined" || !VIEWS.home) return;
+  if (typeof VIEWS === "undefined" || typeof LIVE_SEG === "undefined" || !VIEWS.home) return;
   const T = { en: { wod: "Word of the day", from: "From the story", next: "Next chapter", last: "Final chapter done" },
     az: { wod: "Günün sözü", from: "Hekayədən", next: "Növbəti fəsil", last: "Son fəsil tamamlandı" },
     ru: { wod: "Слово дня", from: "Из истории", next: "Следующая глава", last: "Последняя глава пройдена" } };

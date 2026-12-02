@@ -1,7 +1,6 @@
-/* ===== LAB 2 (test-only): living cards, cursor light, seals, sky by Baku time, sea sound, fly-in transition ===== */
+/* ===== LAB 2 (live since 2 Dec 2026): living cards, cursor light, seals, sky by Baku time, sea sound, fly-in transition ===== */
 (() => {
-  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!ON || typeof VIEWS === "undefined" || typeof LIVE_SEG === "undefined" || !VIEWS.home) return;
+  if (typeof VIEWS === "undefined" || typeof LIVE_SEG === "undefined" || !VIEWS.home) return;
   const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
   let calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   const T = { en: { done: "Chapter complete", sea: "Sea sound" }, az: { done: "Fəsil tamamlandı", sea: "Dəniz səsi" }, ru: { done: "Глава пройдена", sea: "Звук моря" } };
