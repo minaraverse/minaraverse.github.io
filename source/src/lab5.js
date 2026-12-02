@@ -25,7 +25,7 @@
       hint.querySelector(".lv-all").onclick = () => ws.forEach((li, i) => setTimeout(() => li.classList.add("open"), i * 70)); }
     /* story: sentence by sentence, speech set apart, appears as you read down */
     const note = body.querySelector(".dp-note > p");
-    if (note && note.firstChild && note.firstChild.nodeType === 3) { const say = note.querySelector(".say"), ss = sents(note.firstChild.textContent), blocks = []; let cur = null;
+    if (note && note.firstChild && note.firstChild.nodeType === 3) { const say = note.querySelector(".say"), ss = sents(note.firstChild.textContent).reduce((o, x) => { if (o.length && /^[a-z]/.test(x)) o[o.length - 1] += " " + x; else o.push(x); return o; }, []), blocks = []; let cur = null;
       let open = false; const nq = x => (x.match(/["“”]/g) || []).length;
       ss.forEach(s => { if (open) { blocks[blocks.length - 1].s.push(s); if (nq(s) % 2) open = false; return; }
         if (/^["“]/.test(s)) { blocks.push({ q: 1, s: [s] }); cur = null; open = nq(s) % 2 === 1; }
