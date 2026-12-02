@@ -35,7 +35,7 @@
   const hook = note => { const ss = sentences(note), q = ss.find(s => /[?][”"]?$/.test(s) && s.length > 14 && s.length < 110) || ss.find(s => /[!…][”"]?$/.test(s) && s.length > 20 && s.length < 110) || ss[0] || "";
     return q.length > 118 ? q.slice(0, 112).replace(/\s+\S*$/, "") + "…" : q; };
   let tw = null;
-  const teaser = () => { clearInterval(tw); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)$/); if (!m || !STORIES[m[1]]) return;
+  const teaser = () => { clearInterval(tw); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)(?:\/.*)?$/); if (!m || !STORIES[m[1]]) return;
     const k = m[1], ci = +m[2] - 1, S = STORIES[k], nx = S.units[ci + 1], h = location.hash; if (!S.units[ci] || !nx) return;
     tw = setInterval(() => { if (location.hash !== h) { clearInterval(tw); return; }
       const q = document.querySelector(".qz-done"); if (!q || !solved(k, ci)) { const o = document.querySelector(".lab-next"); if (o && !q) o.remove(); return; }

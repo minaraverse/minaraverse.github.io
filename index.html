@@ -17849,9 +17849,9 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
     return r; };
   /* 3: live title card when a chapter opens */
   let shown = "";
-  const intro = () => { const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)$/); if (!m) { shown = ""; return; }
-    const k = m[1], ci = +m[2] - 1, S = STORIES[k]; if (!S || !S.units[ci] || !LIVE_SEG[lk(k)] || shown === location.hash) return;
-    if (document.body.dataset.view !== k) return; shown = location.hash;
+  const intro = () => { const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)(?:\/.*)?$/); if (!m) { shown = ""; return; }
+    const k = m[1], ci = +m[2] - 1, S = STORIES[k]; if (!S || !S.units[ci] || !LIVE_SEG[lk(k)] || shown === k + "-" + ci) return;
+    if (document.body.dataset.view !== k) return; shown = k + "-" + ci;
     const u = S.units[ci], ov = document.createElement("div"); ov.className = "lab-in"; ov.setAttribute("role", "presentation");
     ov.innerHTML = `<div class="lab-in-bg">${livePoster(lk(k))}</div><div class="lab-in-c"><p class="lab-in-k">minara<i>verse</i></p><div class="lab-in-v lvc" data-lv="${lk(k)}">${livePoster(lk(k))}${liveVideo(lk(k))}</div><p class="lab-in-s">${esc(S.title)}</p><h2 class="lab-in-h"><small>${esc(S.unit || t("ch"))} ${ci + 1}</small>${esc(u.name || "")}</h2><span class="lab-in-line"><i></i></span><span class="lab-in-skip">${t("skip")}</span></div>`;
     const close = () => { if (ov.dataset.x) return; ov.dataset.x = "1"; ov.classList.add("out"); setTimeout(() => ov.remove(), 600); };
@@ -17893,7 +17893,7 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
     ov.innerHTML = `<div class="lab-stamp-s">${sealSVG(String(ci + 1), ringText("done"))}</div><p>${t("done")}</p><b>${esc(S.title)}</b>`;
     document.body.appendChild(ov); setTimeout(() => ov.classList.add("out"), 2500); setTimeout(() => ov.remove(), 3300); };
   let watch = null;
-  const arm = () => { clearInterval(watch); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)$/); if (!m || !STORIES[m[1]] || !STORIES[m[1]].units[+m[2] - 1]) return;
+  const arm = () => { clearInterval(watch); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)(?:\/.*)?$/); if (!m || !STORIES[m[1]] || !STORIES[m[1]].units[+m[2] - 1]) return;
     const k = m[1], ci = +m[2] - 1; if (solved(k, ci)) return; const h = location.hash;
     watch = setInterval(() => { if (location.hash !== h) { clearInterval(watch); return; } if (solved(k, ci)) { clearInterval(watch); setTimeout(() => stamp(k, ci), 500); } }, 700); };
   /* ---- 5: sea sound, made in the browser (no file) ---- */
@@ -17986,7 +17986,7 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   const hook = note => { const ss = sentences(note), q = ss.find(s => /[?][”"]?$/.test(s) && s.length > 14 && s.length < 110) || ss.find(s => /[!…][”"]?$/.test(s) && s.length > 20 && s.length < 110) || ss[0] || "";
     return q.length > 118 ? q.slice(0, 112).replace(/\s+\S*$/, "") + "…" : q; };
   let tw = null;
-  const teaser = () => { clearInterval(tw); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)$/); if (!m || !STORIES[m[1]]) return;
+  const teaser = () => { clearInterval(tw); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)(?:\/.*)?$/); if (!m || !STORIES[m[1]]) return;
     const k = m[1], ci = +m[2] - 1, S = STORIES[k], nx = S.units[ci + 1], h = location.hash; if (!S.units[ci] || !nx) return;
     tw = setInterval(() => { if (location.hash !== h) { clearInterval(tw); return; }
       const q = document.querySelector(".qz-done"); if (!q || !solved(k, ci)) { const o = document.querySelector(".lab-next"); if (o && !q) o.remove(); return; }

@@ -27,7 +27,7 @@
     ov.innerHTML = `<div class="lab-stamp-s">${sealSVG(String(ci + 1), ringText("done"))}</div><p>${t("done")}</p><b>${esc(S.title)}</b>`;
     document.body.appendChild(ov); setTimeout(() => ov.classList.add("out"), 2500); setTimeout(() => ov.remove(), 3300); };
   let watch = null;
-  const arm = () => { clearInterval(watch); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)$/); if (!m || !STORIES[m[1]] || !STORIES[m[1]].units[+m[2] - 1]) return;
+  const arm = () => { clearInterval(watch); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)(?:\/.*)?$/); if (!m || !STORIES[m[1]] || !STORIES[m[1]].units[+m[2] - 1]) return;
     const k = m[1], ci = +m[2] - 1; if (solved(k, ci)) return; const h = location.hash;
     watch = setInterval(() => { if (location.hash !== h) { clearInterval(watch); return; } if (solved(k, ci)) { clearInterval(watch); setTimeout(() => stamp(k, ci), 500); } }, 700); };
   /* ---- 5: sea sound, made in the browser (no file) ---- */
