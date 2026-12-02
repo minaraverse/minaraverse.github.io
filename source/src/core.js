@@ -80,7 +80,7 @@ const rec = (s, i) => (PROG[s] && PROG[s][i]) || null;
 const best = (s, i) => rec(s, i) ? rec(s, i).b : undefined;
 const isDone = (s, i) => rec(s, i) != null;
 const solved = (s, i) => !!(rec(s, i) && rec(s, i).r);
-const isOpen = (s, i) => i === 0 || solved(s, i - 1);
+const isOpen = (s, i) => i === 0 || solved(s, i - 1) || window.MV_OPEN_ALL === true; /* MV_OPEN_ALL: test mode (?lab=1) walks every chapter without passing tests */
 const doneCount = s => STORIES[s].units.filter((_, i) => solved(s, i)).length;
 const record = (s, i, score, r) => { PROG[s] = PROG[s] || {}; const o = PROG[s][i] || { b: 0, r: false }; PROG[s][i] = { b: Math.max(o.b, score), r: o.r || r }; saveProg();  if (typeof track === "function" && !(STORIES[s] && STORIES[s].virtual)) track("done", { story: s, ch: String(i), score: score + "/" + ((STORIES[s] && STORIES[s].units[i] && STORIES[s].units[i].qs || []).length || "?") }); };
 const nextIndex = s => { const n = STORIES[s].units.length; for (let i = 0; i < n; i++) if (!solved(s, i)) return i; return n - 1; };
