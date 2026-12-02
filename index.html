@@ -3486,7 +3486,43 @@ img.kw-pop{transform-origin:50% 100%}
 .lab-mp-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}.lab-mp-l li{display:flex;gap:10px;align-items:center}.lab-mp-l i{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(232,201,138,.5)}.lab-mp-l li.on i{background:#e8c98a;box-shadow:0 0 10px rgba(232,201,138,.8)}
 .lab-mp-l a{color:inherit;text-decoration:none;font:400 16px Fraunces,Georgia,serif;flex:1}.lab-mp-l a:hover{color:#f4e3bd}
 .lab-acc-lv{font:500 13.5px/1.4 "Bricolage Grotesque",sans-serif;color:#f4e3bd;padding:9px 16px;border-radius:999px;border:1px solid rgba(232,201,138,.4);background:rgba(232,201,138,.08);animation:labUp .7s 1.5s both}
-@media(max-width:820px){.lab-medals{top:auto;bottom:74px;left:8px;transform:none}.lab-md-b{grid-auto-flow:column;padding:6px 9px;gap:5px}.lab-md,.lab-md-c{width:28px;height:28px}.lab-md:nth-child(n+3){display:none}}
+@media(max-width:1340px){.lab-medals{top:auto;bottom:74px;left:8px;transform:none}.lab-md-b{grid-auto-flow:column;padding:6px 9px;gap:5px}.lab-md,.lab-md-c{width:28px;height:28px}.lab-md:nth-child(n+3){display:none}}
+
+/* ===== LAB 6b (test-only): formats for every step ===== */
+.lg-streak{display:flex;gap:10px;margin-bottom:14px}.lg-streak i{width:34px;height:5px;border-radius:5px;background:rgba(232,201,138,.2);transition:all .5s}.lg-streak i.on{background:#e8c98a;box-shadow:0 0 14px rgba(232,201,138,.8)}.lg-streak i.now{background:rgba(232,201,138,.55)}
+.lg-cards.two{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.lg-card.flat{aspect-ratio:auto;min-height:92px}.lg-card.flat .lg-cf{position:relative;font-size:clamp(17px,2.1vw,21px);font-style:normal;padding:16px;min-height:92px;box-sizing:border-box}
+.lg-card.flat.hit .lg-cf{background:linear-gradient(150deg,#f6e8c6,#e3c98f);color:#2a1a14;box-shadow:0 0 44px -10px rgba(232,201,138,.8)}
+.lg-chip.tap{cursor:pointer;touch-action:manipulation}.lg-chip.hit{background:linear-gradient(180deg,#f4e3bd,#e8c98a);box-shadow:0 0 0 2px #fff,0 0 28px rgba(232,201,138,.9);pointer-events:none}
+.lg-text{margin:0;font:400 clamp(18px,2.2vw,22px)/1.9 Fraunces,Georgia,serif;padding:18px 20px;border-radius:16px;background:rgba(0,0,0,.2)}
+.lg-win s{text-decoration-color:#b0553c;text-decoration-thickness:2px;opacity:.85}
+.lg-lis{margin-top:4px}.lg-spk .lg{margin-top:8px}
+/* words: one card at a time */
+.lw-deck{display:grid;justify-items:center;gap:18px;margin:6px 0 20px;perspective:1300px}
+.lw-card{position:relative;width:min(460px,100%);aspect-ratio:5/3.2;border:0;padding:0;background:none;cursor:pointer;color:inherit;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1),opacity .22s,filter .22s}
+.lw-card.up{transform:rotateY(180deg)}.lw-card.swap{opacity:0;filter:blur(8px);transform:translateX(26px)}
+.lw-f,.lw-b{position:absolute;inset:0;border-radius:24px;display:grid;place-content:center;justify-items:center;gap:14px;padding:22px;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.lw-f{background:linear-gradient(150deg,#2c2118,#1b1410);border:1px solid rgba(244,227,189,.3);box-shadow:0 40px 80px -40px #000}.lw-f b{font:italic 400 clamp(40px,7vw,64px)/1 Fraunces,Georgia,serif;color:#fbf6ea}
+.lw-b{transform:rotateY(180deg);background:linear-gradient(150deg,#f9f1e1,#e9d7b0);color:#2a1a14;box-shadow:0 0 60px -10px rgba(232,201,138,.7)}.lw-b b{font:500 clamp(22px,3.4vw,30px) "Bricolage Grotesque",sans-serif}.lw-b i{font:italic 400 clamp(17px,2.2vw,20px)/1.4 Fraunces,Georgia,serif}
+.lw-nav{display:flex;align-items:center;gap:18px}.lw-nav span{font:600 12px "Bricolage Grotesque",sans-serif;letter-spacing:.2em;color:#e8c98a;min-width:54px;text-align:center}.lw-nav .lv-all{font-size:16px;padding:9px 18px}
+/* words: listen first */
+.lw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.lw-t{display:grid;justify-items:center;gap:12px;padding:20px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(255,244,226,.07),rgba(255,244,226,.03));border:1px solid rgba(244,227,189,.16);cursor:pointer;animation:lvRise .8s calc(var(--i)*70ms + .2s) both;transition:border-color .5s,box-shadow .5s}
+.lw-t .say{width:52px;height:52px;border-radius:50%;background:#e8c98a;color:#1b1410;display:grid;place-items:center}
+.lw-tw{text-align:center;filter:blur(9px);opacity:.5;transition:filter .9s,opacity .9s}.lw-tw b{display:block;font:italic 400 24px Fraunces,Georgia,serif;color:#fbf6ea}.lw-tw small{font:400 14px "Bricolage Grotesque",sans-serif;color:#f4e3bd}
+.lw-t.open{border-color:rgba(232,201,138,.55);box-shadow:0 0 36px -14px rgba(232,201,138,.6)}.lw-t.open .lw-tw{filter:none;opacity:1}
+/* story: line by line, hidden words */
+.lv-hint.dark{display:flex;justify-content:space-between;gap:12px;color:#5a3a16;opacity:1;margin:0 0 16px;font-size:15px}.lv-hint.dark b{font:600 11px "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#8a5f24;white-space:nowrap}
+.lv-lines{cursor:pointer}.lv-lines p{display:none}.lv-lines p.show{display:block}
+.lv-nextl{font:600 12px "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f9f1e1;background:#3a2a1e;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;margin:4px 0 14px;animation:lgBob 2.2s ease-in-out infinite}@keyframes lgBob{50%{transform:translateY(4px)}}
+.lv-hid{font:inherit;color:transparent;text-shadow:0 0 12px rgba(90,58,22,.9);background:rgba(138,95,36,.16);border:0;border-radius:8px;padding:0 6px;cursor:pointer;transition:color .9s,text-shadow .9s,background .9s}
+.lv-hid.open{color:#8a5f24;text-shadow:none;background:rgba(232,201,138,.4);font-style:italic}
+/* speaking: conversation */
+.lg-talk{display:grid;gap:12px}.lg-b{max-width:82%;padding:14px 18px;border-radius:20px 20px 20px 6px;background:rgba(0,0,0,.26);border:1px solid rgba(244,227,189,.16);animation:lvRise .7s calc(var(--i)*110ms + .15s) both}
+.lg-b p{margin:0;display:flex;gap:10px;align-items:center;font:400 clamp(18px,2.2vw,21px)/1.4 Fraunces,Georgia,serif}
+.lg-b.me{justify-self:end;border-radius:20px 20px 6px 20px;background:rgba(232,201,138,.12);border-color:rgba(232,201,138,.45)}.lg-b.me small{display:block;font:600 10.5px "Bricolage Grotesque",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e8c98a;margin-bottom:6px}
+.lg-b.me .lv-all{margin-top:10px}.lg-b.me.done{background:rgba(232,201,138,.24);box-shadow:0 0 34px -12px rgba(232,201,138,.7)}
+
+.lg-b{justify-self:start;width:fit-content}.lg-b .say{margin:0!important;flex:none}.lg-play .say{margin-left:0!important}
 
 </style>
 <div id="view"></div>
@@ -18330,7 +18366,7 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   Router.mount = function () { mount5.call(this); try { dress(); } catch (e) {} };
 })();
 
-/* ===== LAB 6 (test-only, ?lab=1): Baku Café — a different game in every chapter, longer listening and speaking, writing at the end ===== */
+/* ===== LAB 6 (test-only, ?lab=1): Baku Café — every step of every chapter has its own format; scene listening, longer speaking, writing at the end ===== */
 (() => {
   let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
   if (!ON || typeof VIEWS === "undefined" || typeof DEEP === "undefined" || !DEEP.cafe) return;
@@ -18338,16 +18374,26 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   const KEY = "cafe", $ = (h, c) => { const d = document.createElement("div"); if (c) d.className = c; d.innerHTML = h; return d; };
   const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const sents = s => (String(s || "").match(/[^.!?…]+[.!?…]+["”’']*|[^.!?…]+$/g) || []).map(x => x.trim()).filter(Boolean);
-  const TX = { en: { g: ["Find the card", "Drag the word into its place", "Wipe the window", "Build the sentence", "Find the pairs", "Today or yesterday?", "True or false?"],
-      r: ["Read the meaning and pull the right card. One wrong card — and all your cards go back.", "Drag each word into the right sentence. You can also tap a word, then tap the gap.", "The window is steamed up. Wipe it with your finger, read the sentence and choose the missing word. Wrong word — the mist comes back.", "Tap the words in the right order. If the sentence is wrong, the words fall back.", "Turn two cards. A word and its meaning stay open.", "Move each verb to the right tray. Three mistakes — start again.", "Read the card. Swipe right for true, left for false — or use the buttons."],
-      won: "Done — beautifully.", again: "Play again", reset: "All the cards go back. Try again!", next: "Next step", lis: "Listen to the scene", lisP: "Listen to the whole scene first — as many times as you like. Then put the cards in the order you heard them.", ord: "Wrong order — listen once more.", lisOk: "Yes — that is the order.", wr: "Writing", wrMin: "sentences", wrWords: "words from this chapter", wrCap: "capital letters and full stops", wrGr: "grammar of this chapter", wrSample: "Show a sample answer", wrCopy: "Copy my text", wrSend: "Send to Minara", wrPh: "Write here…", t: "True", f: "False", moves: "moves", left: "mistakes left" },
-    az: { g: ["Kartı tap", "Sözü yerinə sürüklə", "Pəncərəni sil", "Cümləni qur", "Cütləri tap", "Bu gün, yoxsa dünən?", "Doğru, yoxsa yanlış?"],
-      r: ["Mənanı oxu və düzgün kartı çək. Bir səhv kart — bütün kartların geri qayıdır.", "Hər sözü düzgün cümləyə sürüklə. Sözə, sonra boşluğa toxuna da bilərsən.", "Pəncərə buxarlanıb. Barmağınla sil, cümləni oxu və çatışmayan sözü seç. Səhv söz — duman geri qayıdır.", "Sözlərə düzgün ardıcıllıqla toxun. Cümlə səhvdirsə, sözlər geri düşür.", "İki kartı çevir. Söz və mənası açıq qalır.", "Hər feli düzgün qaba apar. Üç səhv — yenidən başla.", "Kartı oxu. Doğrudursa sağa, yanlışdırsa sola çək — və ya düymələrdən istifadə et."],
-      won: "Hazırdır — əla.", again: "Yenidən oyna", reset: "Bütün kartlar geri qayıtdı. Yenidən cəhd et!", next: "Növbəti addım", lis: "Səhnəni dinlə", lisP: "Əvvəlcə bütün səhnəni dinlə — istədiyin qədər. Sonra kartları eşitdiyin ardıcıllıqla düz.", ord: "Ardıcıllıq səhvdir — bir də dinlə.", lisOk: "Bəli — ardıcıllıq düzdür.", wr: "Yazı", wrMin: "cümlə", wrWords: "bu fəslin sözləri", wrCap: "böyük hərflər və nöqtələr", wrGr: "bu fəslin qrammatikası", wrSample: "Nümunə cavabı göstər", wrCopy: "Mətnimi kopyala", wrSend: "Minaraya göndər", wrPh: "Bura yaz…", t: "Doğru", f: "Yanlış", moves: "gediş", left: "səhv haqqı" },
-    ru: { g: ["Найди карту", "Перетащи слово на место", "Протри окно", "Собери предложение", "Найди пары", "Сегодня или вчера?", "Правда или нет?"],
-      r: ["Прочитай значение и вытяни нужную карту. Одна неверная карта — и все твои карты возвращаются.", "Перетащи каждое слово в нужное предложение. Можно коснуться слова, потом пропуска.", "Окно запотело. Протри его пальцем, прочитай предложение и выбери пропущенное слово. Ошибся — туман возвращается.", "Нажимай слова в правильном порядке. Если предложение неверное, слова падают обратно.", "Открой две карты. Слово и его значение остаются открытыми.", "Перенеси каждый глагол на нужный поднос. Три ошибки — начинай заново.", "Прочитай карту. Правда — смахни вправо, неправда — влево. Или нажми кнопку."],
-      won: "Готово — красиво.", again: "Сыграть ещё", reset: "Все карты вернулись. Попробуй ещё раз!", next: "Следующий шаг", lis: "Послушай сцену", lisP: "Сначала послушай всю сцену — сколько угодно раз. Потом расставь карты в том порядке, в каком услышал(а).", ord: "Порядок неверный — послушай ещё раз.", lisOk: "Да, порядок верный.", wr: "Письмо", wrMin: "предложений", wrWords: "слова этой главы", wrCap: "заглавные буквы и точки", wrGr: "грамматика этой главы", wrSample: "Показать пример ответа", wrCopy: "Скопировать мой текст", wrSend: "Отправить Минаре", wrPh: "Пиши здесь…", t: "Правда", f: "Неправда", moves: "ходов", left: "ошибок осталось" } };
-  const t = k => (TX[LANG] || TX.en)[k];
+  const rx = w => new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\w*", "i");
+  const X = { en: { won: "Done — beautifully.", again: "Play again", reset: "Everything goes back. Try again!", next: "Next step", moves: "moves", left: "mistakes left", t: "True", f: "False", yes: "Correct", no: "Wrong", nextLine: "Next line", found: "words found", said: "I said it", you: "You", wr: "Writing", wrMin: "sentences", wrWords: "words from this chapter", wrCap: "capital letters and full stops", wrGr: "grammar of this chapter", wrSample: "Show a sample answer", wrCopy: "Copy my text", wrSend: "Send to Minara", wrPh: "Write here…", ord: "Wrong order — listen once more.", lisOk: "Yes — that is right.",
+      pick: ["Find the card", "Read the meaning and pull the right card. One wrong card — and all your cards go back."], drag: ["Drag the word into its place", "Drag each word into the right sentence. You can also tap a word, then tap the gap."], wipe: ["Wipe the window", "The window is steamed up. Wipe it with your finger, read, then choose. Wrong — the mist comes back."], build: ["Build the sentence", "Tap the words in the right order. If the sentence is wrong, the words fall back."], memory: ["Find the pairs", "Turn two cards. A word and its meaning stay open."], sort: ["Today or yesterday?", "Move each verb to the right tray. Three mistakes — start again."], swipe: ["True or false?", "Read the card. Swipe right for true, left for false — or use the buttons."],
+      gSwipe: ["Correct or wrong?", "Is the sentence correct? Swipe right for correct, left for wrong."], gBuild: ["Put the grammar in order", "Build each sentence from the rule above."], gStreak: ["Three in a row", "Choose the right card three times in a row. One mistake — back to the first card."], gWipe: ["Behind the glass", "Wipe the glass, read the task and choose the right answer."],
+      deck: "One card at a time. Tap the card to turn it over.", wl: "Listen first. Do you know the word? Tap the card to check.", lines: "Read line by line. Tap to bring in the next line.", hid: "Some words are hidden in the mist. Tap each one to read it.",
+      lOrder: ["Listen to the scene", "Listen to the whole scene first — as many times as you like. Then put the cards in the order you heard them."], lHeard: ["Which words did you hear?", "Listen to the scene. Tap only the words you heard. One wrong word — start again."], lGaps: ["Listen and fill the gaps", "Listen to the scene and drag the missing words into the text."],
+      role: ["Role-play", "It is a real conversation. Listen to the other person, then say your line aloud."], ans: ["Answer aloud", "Listen to the question and answer about yourself — aloud, with a full sentence."] },
+    az: { won: "Hazırdır — əla.", again: "Yenidən oyna", reset: "Hər şey geri qayıtdı. Yenidən cəhd et!", next: "Növbəti addım", moves: "gediş", left: "səhv haqqı", t: "Doğru", f: "Yanlış", yes: "Düzdür", no: "Səhvdir", nextLine: "Növbəti sətir", found: "söz tapıldı", said: "Dedim", you: "Sən", wr: "Yazı", wrMin: "cümlə", wrWords: "bu fəslin sözləri", wrCap: "böyük hərflər və nöqtələr", wrGr: "bu fəslin qrammatikası", wrSample: "Nümunə cavabı göstər", wrCopy: "Mətnimi kopyala", wrSend: "Minaraya göndər", wrPh: "Bura yaz…", ord: "Ardıcıllıq səhvdir — bir də dinlə.", lisOk: "Bəli — düzdür.",
+      pick: ["Kartı tap", "Mənanı oxu və düzgün kartı çək. Bir səhv kart — bütün kartların geri qayıdır."], drag: ["Sözü yerinə sürüklə", "Hər sözü düzgün cümləyə sürüklə. Sözə, sonra boşluğa toxuna da bilərsən."], wipe: ["Pəncərəni sil", "Pəncərə buxarlanıb. Barmağınla sil, oxu, sonra seç. Səhv — duman geri qayıdır."], build: ["Cümləni qur", "Sözlərə düzgün ardıcıllıqla toxun. Cümlə səhvdirsə, sözlər geri düşür."], memory: ["Cütləri tap", "İki kartı çevir. Söz və mənası açıq qalır."], sort: ["Bu gün, yoxsa dünən?", "Hər feli düzgün qaba apar. Üç səhv — yenidən başla."], swipe: ["Doğru, yoxsa yanlış?", "Kartı oxu. Doğrudursa sağa, yanlışdırsa sola çək — və ya düymələrdən istifadə et."],
+      gSwipe: ["Düzdür, yoxsa səhv?", "Cümlə düzdürmü? Düzdürsə sağa, səhvdirsə sola çək."], gBuild: ["Qrammatikanı sırala", "Yuxarıdakı qaydaya görə hər cümləni qur."], gStreak: ["Ardıcıl üç dəfə", "Ardıcıl üç dəfə düzgün kartı seç. Bir səhv — birinci karta qayıdırsan."], gWipe: ["Şüşənin arxasında", "Şüşəni sil, tapşırığı oxu və düzgün cavabı seç."],
+      deck: "Hər dəfə bir kart. Kartı çevirmək üçün ona toxun.", wl: "Əvvəlcə dinlə. Sözü bilirsən? Yoxlamaq üçün karta toxun.", lines: "Sətir-sətir oxu. Növbəti sətir üçün toxun.", hid: "Bəzi sözlər dumanda gizlənib. Oxumaq üçün hər birinə toxun.",
+      lOrder: ["Səhnəni dinlə", "Əvvəlcə bütün səhnəni dinlə — istədiyin qədər. Sonra kartları eşitdiyin ardıcıllıqla düz."], lHeard: ["Hansı sözləri eşitdin?", "Səhnəni dinlə. Yalnız eşitdiyin sözlərə toxun. Bir səhv söz — yenidən başla."], lGaps: ["Dinlə və boşluqları doldur", "Səhnəni dinlə və çatışmayan sözləri mətnə sürüklə."],
+      role: ["Rollu oyun", "Bu, əsl söhbətdir. Qarşı tərəfi dinlə, sonra öz replikanı ucadan de."], ans: ["Ucadan cavab ver", "Sualı dinlə və özün haqqında cavab ver — ucadan, tam cümlə ilə."] },
+    ru: { won: "Готово — красиво.", again: "Сыграть ещё", reset: "Всё вернулось. Попробуй ещё раз!", next: "Следующий шаг", moves: "ходов", left: "ошибок осталось", t: "Правда", f: "Неправда", yes: "Верно", no: "Ошибка", nextLine: "Следующая строка", found: "слов найдено", said: "Я сказал(а)", you: "Вы", wr: "Письмо", wrMin: "предложений", wrWords: "слова этой главы", wrCap: "заглавные буквы и точки", wrGr: "грамматика этой главы", wrSample: "Показать пример ответа", wrCopy: "Скопировать мой текст", wrSend: "Отправить Минаре", wrPh: "Пиши здесь…", ord: "Порядок неверный — послушай ещё раз.", lisOk: "Да, верно.",
+      pick: ["Найди карту", "Прочитай значение и вытяни нужную карту. Одна неверная карта — и все твои карты возвращаются."], drag: ["Перетащи слово на место", "Перетащи каждое слово в нужное предложение. Можно коснуться слова, потом пропуска."], wipe: ["Протри окно", "Окно запотело. Протри его пальцем, прочитай и выбери. Ошибся — туман возвращается."], build: ["Собери предложение", "Нажимай слова в правильном порядке. Если предложение неверное, слова падают обратно."], memory: ["Найди пары", "Открой две карты. Слово и его значение остаются открытыми."], sort: ["Сегодня или вчера?", "Перенеси каждый глагол на нужный поднос. Три ошибки — начинай заново."], swipe: ["Правда или нет?", "Прочитай карту. Правда — смахни вправо, неправда — влево. Или нажми кнопку."],
+      gSwipe: ["Верно или ошибка?", "Предложение правильное? Верно — смахни вправо, ошибка — влево."], gBuild: ["Собери по правилу", "Собери каждое предложение по правилу выше."], gStreak: ["Три подряд", "Выбери верную карту три раза подряд. Одна ошибка — и ты снова на первой карте."], gWipe: ["За стеклом", "Протри стекло, прочитай задание и выбери верный ответ."],
+      deck: "По одной карте. Коснись карты, чтобы перевернуть.", wl: "Сначала послушай. Знаешь это слово? Коснись карты, чтобы проверить.", lines: "Читай по строчке. Коснись, чтобы появилась следующая.", hid: "Некоторые слова спрятаны в тумане. Коснись каждого, чтобы прочитать.",
+      lOrder: ["Послушай сцену", "Сначала послушай всю сцену — сколько угодно раз. Потом расставь карты в том порядке, в каком услышал(а)."], lHeard: ["Какие слова ты услышал(а)?", "Послушай сцену. Нажимай только те слова, которые прозвучали. Одно лишнее слово — начинай заново."], lGaps: ["Слушай и заполняй пропуски", "Послушай сцену и перетащи пропущенные слова в текст."],
+      role: ["Диалог по ролям", "Это настоящий разговор. Послушай собеседника, потом произнеси свою реплику вслух."], ans: ["Ответь вслух", "Послушай вопрос и ответь о себе — вслух, полным предложением."] } };
+  const t = k => (X[LANG] || X.en)[k];
   /* writing tasks: prompt, hint in the learner's language, minimum sentences, grammar pattern, sample */
   const WR = [
     { p: "Write 3 sentences about you: your name, your age and your city.", az: "Özün haqqında 3 cümlə yaz: adın, yaşın və şəhərin.", ru: "Напиши 3 предложения о себе: имя, возраст и город.", n: 3, g: /\b(am|is|are|'m|'s|'re)\b/i, s: "I am Aysel. I am twenty years old. I am from Ganja, but now I live in Baku." },
@@ -18357,15 +18403,19 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
     { p: "Look around you now. What are people doing? Write 4 sentences with am / is / are + -ing.", az: "İndi ətrafına bax. İnsanlar nə edir? am / is / are + -ing ilə 4 cümlə yaz.", ru: "Посмотри вокруг. Что люди делают сейчас? Напиши 4 предложения с am / is / are + -ing.", n: 4, g: /\b(am|is|are|'m|'s|'re)\s+\w+ing\b/i, s: "I am sitting at my desk. My mother is making tea. My brother is playing a game. Two birds are singing outside." },
     { p: "What did you do yesterday? Write 4 sentences in the past. Use was / were and verbs with -ed.", az: "Dünən nə etdin? Keçmiş zamanda 4 cümlə yaz. was / were və -ed feillərini işlət.", ru: "Что ты делал(а) вчера? Напиши 4 предложения в прошедшем времени: was / were и глаголы на -ed.", n: 4, g: /\b(was|were)\b|\b\w+ed\b/i, s: "Yesterday I was at home. I cooked dinner with my sister. We watched a film. It was a good day, and I was happy." },
     { p: "Mini-essay. What are your plans for next year? Write 4–5 sentences with be going to. Last sentence: is Leyla's idea good? Why?", az: "Mini-esse. Gələn il üçün planların nədir? be going to ilə 4–5 cümlə yaz. Son cümlə: Leylanın ideyası yaxşıdır? Niyə?", ru: "Мини-сочинение. Какие у тебя планы на следующий год? Напиши 4–5 предложений с be going to. Последнее предложение: хорошая ли идея у Лейлы? Почему?", n: 4, g: /\bgoing to\b/i, s: "Next year I am going to study English every day. I am going to visit Sheki in spring. My friend is going to help me. We are going to try Sheki halva. I think Leyla's idea is good, because people love sweet things." } ];
+  const ASK = { 4: [["What are you doing now?", "I am …ing"], ["Where are you sitting?", "I am sitting …"], ["What is your friend doing now?", "He / She is …ing"], ["Are you drinking tea or coffee?", "I am drinking …"]], 2: [["What would you like to eat?", "I'd like …"], ["Would you like some tea?", "Yes, please. / No, thank you."], ["Have you got any bread at home?", "Yes, I've got some … / No, I haven't got any …"], ["What food do you like?", "I like …"]], 5: [["Where were you yesterday?", "Yesterday I was …"], ["What did you do last weekend?", "I … (cooked / watched / visited)"], ["Was it a good day?", "Yes, it was. / No, it wasn't."], ["Who was with you?", "I was with …"]] };
   const SORT = [["play", 0], ["played", 1], ["is", 0], ["was", 1], ["sing", 0], ["sang", 1], ["dance", 0], ["danced", 1], ["are", 0], ["were", 1], ["bring", 0], ["brought", 1]];
   const TF = [["Leyla is going to open a second café.", 1, ""], ["The new café is going to be in Ganja.", 0, "It is going to be in Sheki, her hometown."], ["She is going to sell Sheki halva there.", 1, ""], ["Kamran is going to help her with the money.", 0, "Orkhan is going to help with the money. Kamran is going to make a website."], ["Leyla is sitting with a notebook today.", 1, ""], ["The second café is going to open next winter.", 0, "Next spring, Baku Café is going to have a little sister."]];
   /* ---------- shared ---------- */
-  const shell = (gi, host, key, ci) => { host.innerHTML = `<div class="lg"><p class="lg-k">${esc(t("g")[gi])}</p><p class="lg-r">${esc(t("r")[gi])}</p><div class="lg-a"></div><p class="lg-s" role="status"></p></div>`;
+  const shell = (host, tr, done) => { host.innerHTML = `<div class="lg"><p class="lg-k">${esc(tr[0])}</p><p class="lg-r">${esc(tr[1])}</p><div class="lg-a"></div><p class="lg-s" role="status"></p></div>`;
     const a = host.querySelector(".lg-a"), s = host.querySelector(".lg-s");
-    return { a, s, say: (m, cls) => { s.textContent = m || ""; s.className = "lg-s " + (cls || ""); },
-      win: () => { try { dpMark(key, ci, 2); } catch (e) {} const st = document.querySelectorAll(".dp-st")[2]; if (st) st.classList.add("done");
-        s.className = "lg-s win"; s.innerHTML = `<b>${esc(t("won"))}</b>`; if (!host.querySelector(".lg-end")) host.querySelector(".lg").appendChild($(`<button type="button" class="lv-all lg-again">${esc(t("again"))}</button><a class="qz-btn" href="#${key}-${ci + 1}/s4">${esc(t("next"))}: ${esc(L("dpGrammar"))} →</a>`, "qz-row lg-end"));
-        host.querySelector(".lg-again").onclick = () => play(host, key, ci); } }; };
+    const ui = { a, s, say: (m, cls) => { s.textContent = m || ""; s.className = "lg-s " + (cls || ""); },
+      win: () => { s.className = "lg-s win"; s.innerHTML = `<b>${esc(t("won"))}</b>`; a.onclick = null; if (done) done(host.querySelector(".lg"), ui); } };
+    return ui; };
+  /* marks a lesson step as done and offers the next one */
+  const finish = (key, ci, step, replay) => (box) => { try { dpMark(key, ci, step); } catch (e) {} const st = document.querySelectorAll(".dp-st")[step]; if (st) st.classList.add("done");
+    if (box.querySelector(".lg-end")) return; box.appendChild($(`${replay ? `<button type="button" class="lv-all lg-again">${esc(t("again"))}</button>` : ""}<a class="qz-btn" href="#${key}-${ci + 1}/s${step + 2}">${esc(t("next"))}: ${esc(L(DP_STEPS[step + 1][1]))} →</a>`, "qz-row lg-end"));
+    const ag = box.querySelector(".lg-again"); if (ag) ag.onclick = replay; };
   const shake = el => { el.classList.remove("lg-shake"); void el.offsetWidth; el.classList.add("lg-shake"); };
   /* drag with a finger or a mouse; a short tap selects instead */
   const draggable = (root, sel, onDrop) => { let picked = null;
@@ -18377,79 +18427,136 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
         else { root.querySelectorAll(sel + ".sel").forEach(x => x.classList.remove("sel")); picked = picked === c ? null : c; if (picked) c.classList.add("sel"); } };
       addEventListener("pointermove", mv); addEventListener("pointerup", up); addEventListener("pointercancel", up); });
     root.addEventListener("click", e => { const d = e.target.closest("[data-drop]"); if (d && picked) { const c = picked; picked = null; c.classList.remove("sel"); onDrop(c, d); } }); };
-  /* ---------- 1: find the card (one wrong card resets everything) ---------- */
-  const G1 = (ui, d) => { const V = sh(d.vocab).slice(0, 6); let order, at;
-    const draw = () => { order = sh(V.map((_, i) => i)); at = 0; ui.a.innerHTML = `<div class="lg-ask"><small></small><b></b></div><div class="lg-cards">${sh(V.map((v, i) => i)).map(i => `<button type="button" class="lg-card" data-i="${i}"><span class="lg-cf">${esc(V[i][0])}</span><span class="lg-cb"><b>${esc(V[i][0])}</b><i>${esc(V[i][3])}</i></span></button>`).join("")}</div>`; ask(); };
-    const ask = () => { ui.a.querySelector(".lg-ask small").textContent = `${at}/${V.length}`; ui.a.querySelector(".lg-ask b").textContent = trWord(V[order[at]]); };
-    ui.a.onclick = e => { const c = e.target.closest(".lg-card"); if (!c || c.classList.contains("got")) return;
-      if (+c.dataset.i === order[at]) { c.classList.add("got"); at++; ui.say(""); if (at === V.length) { ui.a.querySelector(".lg-ask").classList.add("off"); ui.win(); } else ask(); }
-      else { shake(c); ui.say(t("reset"), "bad"); ui.a.querySelectorAll(".lg-card.got").forEach((x, k) => setTimeout(() => x.classList.remove("got"), k * 70)); setTimeout(() => { order = sh(V.map((_, i) => i)); at = 0; ask(); }, 500); } };
-    draw(); };
-  /* ---------- 2: drag the word into its place ---------- */
-  const G2 = (ui, d) => { const rows = sh(d.vocab.filter(v => new RegExp("\\b" + v[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(v[3]))).slice(0, 4), extra = sh(d.vocab.filter(v => !rows.includes(v))).slice(0, 2); let left = rows.length;
-    ui.a.innerHTML = `<div class="lg-chips">${sh(rows.concat(extra)).map(v => `<button type="button" class="lg-chip" data-w="${esc(v[0])}">${esc(v[0])}</button>`).join("")}</div><ol class="lg-lines">${rows.map((v, i) => `<li>${esc(v[3]).replace(new RegExp("\\b" + v[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\w*", "i"), `<span class="lg-gap" data-drop="${i}"></span>`)}</li>`).join("")}</ol>`;
-    draggable(ui.a, ".lg-chip", (c, g) => { if (g.classList.contains("full")) return; const v = rows[+g.dataset.drop];
-      if (c.dataset.w === v[0]) { g.textContent = v[0]; g.classList.add("full"); c.classList.add("used"); if (!--left) ui.win(); } else { shake(c); shake(g); } }); };
-  /* ---------- 3: wipe the steamed window ---------- */
-  const G3 = (ui, d) => { const R = sh(d.vocab.filter(v => new RegExp("\\b" + v[0], "i").test(v[3]))).slice(0, 3); let n = 0;
-    const round = () => { const v = R[n], opts = sh([v[0]].concat(sh(d.vocab.filter(x => x !== v)).slice(0, 2).map(x => x[0])));
-      ui.a.innerHTML = `<p class="lg-count">${n + 1}/${R.length}</p><div class="lg-win"><p>${esc(v[3]).replace(new RegExp("\\b" + v[0] + "\\w*", "i"), "<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>")}</p><small>${esc(trWord(v))}</small><canvas></canvas></div><div class="lg-opts off">${opts.map(o => `<button type="button" class="lg-opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
-      const box = ui.a.querySelector(".lg-win"), cv = box.querySelector("canvas"), op = ui.a.querySelector(".lg-opts"); let g, W, H, cleared = false, k = 0;
-      const fog = () => { const r = box.getBoundingClientRect(); W = cv.width = Math.max(40, Math.round(r.width)); H = cv.height = Math.max(40, Math.round(r.height)); g = cv.getContext("2d"); cleared = false; cv.style.opacity = 1; op.classList.add("off");
-        const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "#cfc3b0"); gr.addColorStop(.5, "#e9e1d2"); gr.addColorStop(1, "#b9ab95"); g.globalCompositeOperation = "source-over"; g.fillStyle = gr; g.fillRect(0, 0, W, H);
-        for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .16})`; g.beginPath(); g.arc(Math.random() * W, Math.random() * H, 1 + Math.random() * 5, 0, 7); g.fill(); }
-        for (let i = 0; i < 9; i++) { const x = Math.random() * W; g.strokeStyle = "rgba(120,104,84,.22)"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, Math.random() * H * .5); g.lineTo(x + (Math.random() - .5) * 8, H); g.stroke(); } };
-      const rub = e => { if (cleared) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height; g.globalCompositeOperation = "destination-out"; const rg = g.createRadialGradient(x, y, 4, x, y, 34); rg.addColorStop(0, "rgba(0,0,0,1)"); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.beginPath(); g.arc(x, y, 34, 0, 7); g.fill();
-        if (++k % 10 === 0) { const im = g.getImageData(0, 0, W, H).data; let c = 0, tot = 0; for (let i = 3; i < im.length; i += 4 * 37) { tot++; if (im[i] < 60) c++; } if (c / tot > .5) { cleared = true; cv.style.opacity = 0; op.classList.remove("off"); } } };
-      let down = false; cv.onpointerdown = e => { down = true; try { cv.setPointerCapture(e.pointerId); } catch (x) {} rub(e); }; cv.onpointermove = e => { if (down || e.pointerType === "mouse" && e.buttons) rub(e); }; cv.onpointerup = cv.onpointercancel = () => { down = false; };
-      op.onclick = e => { const b = e.target.closest(".lg-opt"); if (!b || op.classList.contains("off")) return;
-        if (b.dataset.o === v[0]) { box.querySelector("u").textContent = v[0]; box.classList.add("ok"); op.classList.add("off"); setTimeout(() => { n++; n === R.length ? ui.win() : round(); }, 1100); } else { shake(b); fog(); } };
-      requestAnimationFrame(fog); };
-    round(); };
-  /* ---------- 4: build the sentence ---------- */
-  const G4 = (ui, d) => { const S = sh(d.speak.concat(d.dict).filter(x => x.split(" ").length >= 3)).sort((a, b) => a.split(" ").length - b.split(" ").length).slice(-4); let n = 0;
-    const round = () => { const words = S[n].split(" "); let line = [];
-      const draw = () => { ui.a.innerHTML = `<p class="lg-count">${n + 1}/${S.length}</p><div class="lg-line">${line.map(i => `<button type="button" class="lg-tile in" data-i="${i}">${esc(words[i])}</button>`).join("") || "<i></i>"}</div><div class="lg-pool">${pool.map(i => `<button type="button" class="lg-tile${line.includes(i) ? " used" : ""}" data-i="${i}">${esc(words[i])}</button>`).join("")}</div>`; };
-      const pool = sh(words.map((_, i) => i)); draw();
-      ui.a.onclick = e => { const b = e.target.closest(".lg-tile"); if (!b) return; const i = +b.dataset.i; if (b.classList.contains("in")) line = line.filter(x => x !== i); else if (!line.includes(i)) line.push(i); draw();
-        if (line.length === words.length) { if (line.map(x => words[x]).join(" ") === S[n]) { ui.a.querySelector(".lg-line").classList.add("ok"); ui.a.onclick = null; setTimeout(() => { n++; n === S.length ? ui.win() : round(); }, 1000); }
-          else { const l = ui.a.querySelector(".lg-line"); shake(l); setTimeout(() => { line = []; draw(); }, 650); } } }; };
-    round(); };
-  /* ---------- 5: memory pairs ---------- */
-  const G5 = (ui, d) => { const V = sh(d.vocab).slice(0, 6), cards = sh(V.flatMap((v, i) => [{ p: i, x: v[0], w: 1 }, { p: i, x: trWord(v), w: 0 }])); let open = [], got = 0, moves = 0, lock = false;
-    ui.a.innerHTML = `<p class="lg-count"></p><div class="lg-mem">${cards.map((c, i) => `<button type="button" class="lg-m${c.w ? " w" : ""}" data-i="${i}"><span class="lg-mf"></span><span class="lg-mb">${esc(c.x)}</span></button>`).join("")}</div>`;
-    const cnt = () => { ui.a.querySelector(".lg-count").textContent = `${got}/${V.length} · ${moves} ${t("moves")}`; }; cnt();
-    ui.a.onclick = e => { const b = e.target.closest(".lg-m"); if (!b || lock || b.classList.contains("up")) return; b.classList.add("up"); open.push(b);
-      if (open.length === 2) { moves++; const [a, c] = open.map(x => cards[+x.dataset.i]); if (a.p === c.p && a.w !== c.w) { open.forEach(x => x.classList.add("ok")); open = []; got++; cnt(); if (got === V.length) ui.win(); }
-        else { lock = true; const o = open; open = []; cnt(); setTimeout(() => { o.forEach(x => x.classList.remove("up")); lock = false; }, 950); } } }; };
-  /* ---------- 6: today or yesterday (three mistakes — start again) ---------- */
-  const G6 = (ui) => { let lives, left;
-    const draw = () => { lives = 3; left = SORT.length; ui.a.innerHTML = `<p class="lg-count"></p><div class="lg-chips">${sh(SORT).map(([w, k]) => `<button type="button" class="lg-chip" data-k="${k}">${esc(w)}</button>`).join("")}</div><div class="lg-trays"><div class="lg-tray" data-drop="0"><b>Today</b><small>Present</small><p></p></div><div class="lg-tray" data-drop="1"><b>Yesterday</b><small>Past</small><p></p></div></div>`; cnt(); };
-    const cnt = () => { ui.a.querySelector(".lg-count").textContent = `${t("left")}: ${lives}`; };
-    draggable(ui.a, ".lg-chip", (c, tr) => { if (c.dataset.k === tr.dataset.drop) { c.classList.add("used"); tr.querySelector("p").appendChild($(esc(c.textContent), "lg-in")); tr.classList.add("hit"); setTimeout(() => tr.classList.remove("hit"), 500); if (!--left) ui.win(); }
-      else { shake(c); shake(tr); lives--; cnt(); if (!lives) { ui.say(t("reset"), "bad"); setTimeout(() => { draw(); }, 700); } } });
-    draw(); };
-  /* ---------- 7: true or false (swipe) ---------- */
-  const G7 = (ui) => { let q = sh(TF.slice()), done = 0; const tot = q.length;
-    const draw = () => { const [s] = q[0]; ui.a.innerHTML = `<p class="lg-count">${done}/${tot}</p><div class="lg-stack"><div class="lg-tf"><p>${esc(s)}</p></div></div><div class="lg-tfb"><button type="button" class="lg-opt" data-a="0">← ${esc(t("f"))}</button><button type="button" class="lg-opt" data-a="1">${esc(t("t"))} →</button></div>`;
-      const card = ui.a.querySelector(".lg-tf"); let sx = 0, dx = 0, down = false;
-      card.onpointerdown = e => { down = true; sx = e.clientX; try { card.setPointerCapture(e.pointerId); } catch (x) {} card.style.transition = "none"; };
-      card.onpointermove = e => { if (!down) return; dx = e.clientX - sx; card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`; card.dataset.h = dx > 40 ? "t" : dx < -40 ? "f" : ""; };
-      card.onpointerup = card.onpointercancel = () => { if (!down) return; down = false; card.style.transition = ""; if (Math.abs(dx) > 90) ans(dx > 0 ? 1 : 0); else { card.style.transform = ""; card.dataset.h = ""; } dx = 0; }; };
-    const ans = a => { const [s, ok, why] = q[0], card = ui.a.querySelector(".lg-tf"); card.style.transform = `translateX(${a ? 130 : -130}%) rotate(${a ? 16 : -16}deg)`; card.style.opacity = 0;
-      if (a === ok) { done++; q.shift(); ui.say(""); setTimeout(() => q.length ? draw() : (ui.a.innerHTML = "", ui.win()), 420); }
-      else { q.push(q.shift()); ui.say(why || (ok ? "It is true — read the story again." : "It is false."), "bad"); setTimeout(draw, 520); } };
-    ui.a.onclick = e => { const b = e.target.closest(".lg-tfb .lg-opt"); if (b) ans(+b.dataset.a); };
-    draw(); };
-  const GAMES = [G1, G2, G3, G4, G5, G6, G7];
-  const play = (host, key, ci) => { const ui = shell(ci % 7, host, key, ci); ui.a.onclick = null; GAMES[ci % 7](ui, DEEP[key][ci]); };
-  /* ---------- listening: a whole scene, then put the cards in order ---------- */
-  const listen = (body, key, ci) => { const ss = sents(STORIES[key].units[ci].note).reduce((o, x) => { if (o.length && /^[a-z]/.test(x)) o[o.length - 1] += " " + x; else o.push(x); return o; }, []), n = Math.min(ss.length, 5), part = ss.slice(0, n), pick = [0, Math.floor((n - 1) / 2), n - 1].filter((x, i, a) => a.indexOf(x) === i).map(i => part[i]); if (pick.length < 3) return;
-    const box = $(`<p class="lg-k">${esc(t("lis"))}</p><p class="lg-r">${esc(t("lisP"))}</p><div class="lg-play">${sayBtn(part.join(" "), "big")}<i></i><i></i><i></i><i></i><i></i></div><div class="lg-ord"></div><p class="lg-s" role="status"></p>`, "lg lg-lis"); const k = body.querySelector(".dp-k"); k.after(box);
-    const ord = box.querySelector(".lg-ord"), st = box.querySelector(".lg-s"); let order = [], cards = sh(pick.map((_, i) => i)); if (cards.join() === "0,1,2") cards = [1, 2, 0];
-    const draw = () => { ord.innerHTML = cards.map(i => `<button type="button" class="lg-oc${order.includes(i) ? " on" : ""}" data-i="${i}"><b>${order.includes(i) ? order.indexOf(i) + 1 : ""}</b><span>${esc(pick[i])}</span></button>`).join(""); }; draw();
-    ord.onclick = e => { const b = e.target.closest(".lg-oc"); if (!b) return; const i = +b.dataset.i; if (order.includes(i)) order = order.filter(x => x !== i); else order.push(i); draw();
-      if (order.length === pick.length) { if (order.join() === "0,1,2") { ord.classList.add("ok"); st.className = "lg-s win"; st.textContent = t("lisOk"); ord.onclick = null; } else { shake(ord); st.className = "lg-s bad"; st.textContent = t("ord"); setTimeout(() => { order = []; draw(); }, 700); } } }; };
+  /* ---------- engines (all take plain data, so every step can use them) ---------- */
+  const E = {
+    /* pull the right card; one wrong card sends every card back */
+    pick: (ui, items) => { let order, at; const ask = () => { ui.a.querySelector(".lg-ask small").textContent = `${at}/${items.length}`; ui.a.querySelector(".lg-ask b").textContent = items[order[at]].ask; };
+      ui.a.innerHTML = `<div class="lg-ask"><small></small><b></b></div><div class="lg-cards">${sh(items.map((_, i) => i)).map(i => `<button type="button" class="lg-card" data-i="${i}"><span class="lg-cf">${esc(items[i].face)}</span><span class="lg-cb"><b>${esc(items[i].face)}</b><i>${esc(items[i].back)}</i></span></button>`).join("")}</div>`;
+      order = sh(items.map((_, i) => i)); at = 0; ask();
+      ui.a.onclick = e => { const c = e.target.closest(".lg-card"); if (!c || c.classList.contains("got")) return;
+        if (+c.dataset.i === order[at]) { c.classList.add("got"); at++; ui.say(""); if (at === items.length) { ui.a.querySelector(".lg-ask").classList.add("off"); ui.win(); } else ask(); }
+        else { shake(c); ui.say(t("reset"), "bad"); ui.a.querySelectorAll(".lg-card.got").forEach((x, k) => setTimeout(() => x.classList.remove("got"), k * 70)); setTimeout(() => { order = sh(items.map((_, i) => i)); at = 0; ask(); }, 500); } }; },
+    /* drag chips into gaps; rows: [{html with {gap}, ans}] */
+    drag: (ui, rows, extra, top) => { let left = rows.length;
+      ui.a.innerHTML = `${top || ""}<div class="lg-chips">${sh(rows.map(r => r.ans).concat(extra || [])).map(w => `<button type="button" class="lg-chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div><ol class="lg-lines">${rows.map((r, i) => `<li>${r.html.replace("{gap}", `<span class="lg-gap" data-drop="${i}"></span>`)}</li>`).join("")}</ol>`;
+      draggable(ui.a, ".lg-chip", (c, g) => { if (g.classList.contains("full")) return; const r = rows[+g.dataset.drop];
+        if (c.dataset.w === r.ans) { g.textContent = r.ans; g.classList.add("full"); c.classList.add("used"); if (!--left) ui.win(); } else { shake(c); shake(g); } }); },
+    /* wipe the steamed glass, then choose; rounds: [{html, hint, ans, opts, fill}] */
+    wipe: (ui, R) => { let n = 0;
+      const round = () => { const v = R[n];
+        ui.a.innerHTML = `<p class="lg-count">${n + 1}/${R.length}</p><div class="lg-win"><p>${v.html}</p>${v.hint ? `<small>${esc(v.hint)}</small>` : ""}<canvas></canvas></div><div class="lg-opts off">${sh(v.opts).map(o => `<button type="button" class="lg-opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+        const box = ui.a.querySelector(".lg-win"), cv = box.querySelector("canvas"), op = ui.a.querySelector(".lg-opts"); let g, W, H, cleared = false, k = 0;
+        const fog = () => { const r = box.getBoundingClientRect(); W = cv.width = Math.max(40, Math.round(r.width)); H = cv.height = Math.max(40, Math.round(r.height)); g = cv.getContext("2d"); cleared = false; cv.style.opacity = 1; op.classList.add("off");
+          const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, "#cfc3b0"); gr.addColorStop(.5, "#e9e1d2"); gr.addColorStop(1, "#b9ab95"); g.globalCompositeOperation = "source-over"; g.fillStyle = gr; g.fillRect(0, 0, W, H);
+          for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .16})`; g.beginPath(); g.arc(Math.random() * W, Math.random() * H, 1 + Math.random() * 5, 0, 7); g.fill(); }
+          for (let i = 0; i < 9; i++) { const x = Math.random() * W; g.strokeStyle = "rgba(120,104,84,.22)"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, Math.random() * H * .5); g.lineTo(x + (Math.random() - .5) * 8, H); g.stroke(); } };
+        const rub = e => { if (cleared) return; const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height; g.globalCompositeOperation = "destination-out"; const rg = g.createRadialGradient(x, y, 4, x, y, 34); rg.addColorStop(0, "rgba(0,0,0,1)"); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.beginPath(); g.arc(x, y, 34, 0, 7); g.fill();
+          if (++k % 10 === 0) { const im = g.getImageData(0, 0, W, H).data; let c = 0, tot = 0; for (let i = 3; i < im.length; i += 4 * 37) { tot++; if (im[i] < 60) c++; } if (c / tot > .5) { cleared = true; cv.style.opacity = 0; op.classList.remove("off"); } } };
+        let down = false; cv.onpointerdown = e => { down = true; try { cv.setPointerCapture(e.pointerId); } catch (x) {} rub(e); }; cv.onpointermove = e => { if (down || e.pointerType === "mouse" && e.buttons) rub(e); }; cv.onpointerup = cv.onpointercancel = () => { down = false; };
+        op.onclick = e => { const b = e.target.closest(".lg-opt"); if (!b || op.classList.contains("off")) return;
+          if (b.dataset.o === v.ans) { const u = box.querySelector("u"); if (u) u.textContent = v.ans; else box.querySelector("p").innerHTML = esc(v.ans); box.classList.add("ok"); op.classList.add("off"); setTimeout(() => { n++; n === R.length ? ui.win() : round(); }, 1200); } else { shake(b); fog(); } };
+        requestAnimationFrame(fog); };
+      round(); },
+    build: (ui, S) => { let n = 0;
+      const round = () => { const words = S[n].split(" "), pool = sh(words.map((_, i) => i)); let line = [];
+        const draw = () => { ui.a.innerHTML = `<p class="lg-count">${n + 1}/${S.length}</p><div class="lg-line">${line.map(i => `<button type="button" class="lg-tile in" data-i="${i}">${esc(words[i])}</button>`).join("") || "<i></i>"}</div><div class="lg-pool">${pool.map(i => `<button type="button" class="lg-tile${line.includes(i) ? " used" : ""}" data-i="${i}">${esc(words[i])}</button>`).join("")}</div>`; };
+        draw();
+        ui.a.onclick = e => { const b = e.target.closest(".lg-tile"); if (!b) return; const i = +b.dataset.i; if (b.classList.contains("in")) line = line.filter(x => x !== i); else if (!line.includes(i)) line.push(i); draw();
+          if (line.length === words.length) { if (line.map(x => words[x]).join(" ") === S[n]) { ui.a.querySelector(".lg-line").classList.add("ok"); ui.a.onclick = null; setTimeout(() => { n++; n === S.length ? ui.win() : round(); }, 1000); }
+            else { shake(ui.a.querySelector(".lg-line")); setTimeout(() => { line = []; draw(); }, 650); } } }; };
+      round(); },
+    memory: (ui, P) => { const cards = sh(P.flatMap((p, i) => [{ p: i, x: p[0], w: 1 }, { p: i, x: p[1], w: 0 }])); let open = [], got = 0, moves = 0, lock = false;
+      ui.a.innerHTML = `<p class="lg-count"></p><div class="lg-mem">${cards.map((c, i) => `<button type="button" class="lg-m${c.w ? " w" : ""}" data-i="${i}"><span class="lg-mf"></span><span class="lg-mb">${esc(c.x)}</span></button>`).join("")}</div>`;
+      const cnt = () => { ui.a.querySelector(".lg-count").textContent = `${got}/${P.length} · ${moves} ${t("moves")}`; }; cnt();
+      ui.a.onclick = e => { const b = e.target.closest(".lg-m"); if (!b || lock || b.classList.contains("up")) return; b.classList.add("up"); open.push(b);
+        if (open.length === 2) { moves++; const [a, c] = open.map(x => cards[+x.dataset.i]); if (a.p === c.p && a.w !== c.w) { open.forEach(x => x.classList.add("ok")); open = []; got++; cnt(); if (got === P.length) ui.win(); }
+          else { lock = true; const o = open; open = []; cnt(); setTimeout(() => { o.forEach(x => x.classList.remove("up")); lock = false; }, 950); } } }; },
+    sort: (ui, items, trays) => { let lives, left;
+      const cnt = () => { ui.a.querySelector(".lg-count").textContent = `${t("left")}: ${lives}`; };
+      const draw = () => { lives = 3; left = items.length; ui.a.innerHTML = `<p class="lg-count"></p><div class="lg-chips">${sh(items).map(([w, k]) => `<button type="button" class="lg-chip" data-k="${k}">${esc(w)}</button>`).join("")}</div><div class="lg-trays">${trays.map((tr, i) => `<div class="lg-tray" data-drop="${i}"><b>${esc(tr[0])}</b><small>${esc(tr[1])}</small><p></p></div>`).join("")}</div>`; cnt(); };
+      draggable(ui.a, ".lg-chip", (c, tr) => { if (c.dataset.k === tr.dataset.drop) { c.classList.add("used"); tr.querySelector("p").appendChild($(esc(c.textContent), "lg-in")); tr.classList.add("hit"); setTimeout(() => tr.classList.remove("hit"), 500); if (!--left) ui.win(); }
+        else { shake(c); shake(tr); lives--; cnt(); if (!lives) { ui.say(t("reset"), "bad"); setTimeout(draw, 700); } } });
+      draw(); },
+    /* swipe cards right / left; cards: [[text, ok(1|0), why]] */
+    swipe: (ui, C, yes, no) => { let q = sh(C.slice()), done = 0; const tot = q.length;
+      const draw = () => { ui.a.innerHTML = `<p class="lg-count">${done}/${tot}</p><div class="lg-stack"><div class="lg-tf"><p>${esc(q[0][0])}</p></div></div><div class="lg-tfb"><button type="button" class="lg-opt" data-a="0">← ${esc(no)}</button><button type="button" class="lg-opt" data-a="1">${esc(yes)} →</button></div>`;
+        const card = ui.a.querySelector(".lg-tf"); let sx = 0, dx = 0, down = false;
+        card.onpointerdown = e => { down = true; sx = e.clientX; try { card.setPointerCapture(e.pointerId); } catch (x) {} card.style.transition = "none"; };
+        card.onpointermove = e => { if (!down) return; dx = e.clientX - sx; card.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`; card.dataset.h = dx > 40 ? "t" : dx < -40 ? "f" : ""; };
+        card.onpointerup = card.onpointercancel = () => { if (!down) return; down = false; card.style.transition = ""; if (Math.abs(dx) > 90) ans(dx > 0 ? 1 : 0); else { card.style.transform = ""; card.dataset.h = ""; } dx = 0; }; };
+      const ans = a => { const [s, ok, why] = q[0], card = ui.a.querySelector(".lg-tf"); card.style.transform = `translateX(${a ? 130 : -130}%) rotate(${a ? 16 : -16}deg)`; card.style.opacity = 0;
+        if (a === ok) { done++; q.shift(); ui.say(""); setTimeout(() => q.length ? draw() : (ui.a.innerHTML = "", ui.win()), 420); }
+        else { q.push(q.shift()); ui.say(why || "", "bad"); setTimeout(draw, 520); } };
+      ui.a.onclick = e => { const b = e.target.closest(".lg-tfb .lg-opt"); if (b) ans(+b.dataset.a); };
+      draw(); },
+    /* right card several times in a row; one mistake sends you back to the first; rounds: [{ask, opts (correct first)}] */
+    streak: (ui, R) => { let n = 0;
+      const draw = () => { const r = R[n]; ui.a.innerHTML = `<div class="lg-streak">${R.map((_, i) => `<i class="${i < n ? "on" : i === n ? "now" : ""}"></i>`).join("")}</div><div class="lg-ask"><b>${esc(r.ask)}</b></div><div class="lg-cards two">${sh(r.opts.map((o, i) => [o, i])).map(([o, i]) => `<button type="button" class="lg-card flat" data-ok="${i === 0 ? 1 : 0}"><span class="lg-cf">${esc(o)}</span></button>`).join("")}</div>`; };
+      ui.a.onclick = e => { const c = e.target.closest(".lg-card"); if (!c) return; if (c.dataset.ok === "1") { c.classList.add("hit"); ui.say(""); setTimeout(() => { n++; n === R.length ? (ui.a.querySelector(".lg-streak").innerHTML = R.map(() => `<i class="on"></i>`).join(""), ui.win()) : draw(); }, 700); }
+        else { shake(c); ui.say(t("reset"), "bad"); setTimeout(() => { n = 0; draw(); }, 650); } };
+      draw(); },
+    /* tap only the words you heard; words: [{w, in}] */
+    heard: (ui, W, top) => { const need = W.filter(x => x.in).length; let got = 0;
+      const draw = () => { got = 0; ui.a.innerHTML = `${top}<p class="lg-count">0/${need}</p><div class="lg-chips">${sh(W).map(x => `<button type="button" class="lg-chip tap" data-in="${x.in ? 1 : 0}">${esc(x.w)}</button>`).join("")}</div>`; };
+      ui.a.onclick = e => { const c = e.target.closest(".lg-chip"); if (!c || c.classList.contains("hit")) return; if (c.dataset.in === "1") { c.classList.add("hit"); got++; ui.a.querySelector(".lg-count").textContent = `${got}/${need}`; ui.say(""); if (got === need) ui.win(); }
+        else { shake(c); ui.say(t("reset"), "bad"); setTimeout(draw, 650); } };
+      draw(); } };
+  /* ---------- step 3 · practice: seven games ---------- */
+  const practice = (host, key, ci) => { const d = DEEP[key][ci], V = d.vocab, withEx = V.filter(v => rx(v[0]).test(v[3])), k = ["pick", "drag", "wipe", "build", "memory", "sort", "swipe"][ci % 7];
+    const ui = shell(host, t(k), finish(key, ci, 2, () => practice(host, key, ci)));
+    if (k === "pick") E.pick(ui, sh(V).slice(0, 6).map(v => ({ ask: trWord(v), face: v[0], back: v[3] })));
+    if (k === "drag") { const rows = sh(withEx).slice(0, 4); E.drag(ui, rows.map(v => ({ html: esc(v[3]).replace(rx(v[0]), "{gap}"), ans: v[0] })), sh(V.filter(v => !rows.includes(v))).slice(0, 2).map(v => v[0])); }
+    if (k === "wipe") E.wipe(ui, sh(withEx).slice(0, 3).map(v => ({ html: esc(v[3]).replace(rx(v[0]), "<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>"), hint: trWord(v), ans: v[0], opts: [v[0]].concat(sh(V.filter(x => x !== v)).slice(0, 2).map(x => x[0])) })));
+    if (k === "build") E.build(ui, sh(d.speak.concat(d.dict).filter(x => x.split(" ").length >= 3 && x.split(" ").length <= 9)).sort((a, b) => a.split(" ").length - b.split(" ").length).slice(-4));
+    if (k === "memory") E.memory(ui, sh(V).slice(0, 6).map(v => [v[0], trWord(v)]));
+    if (k === "sort") E.sort(ui, SORT, [["Today", "Present"], ["Yesterday", "Past"]]);
+    if (k === "swipe") E.swipe(ui, TF, t("t"), t("f")); };
+  /* ---------- step 4 · grammar: four formats ---------- */
+  const grammar = (host, key, ci) => { const G = DEEP[key][ci].grammar, gap = G.qs.filter(q => q[3] && q[3].t === "gap"), fix = G.qs.filter(q => q[3] && q[3].t === "fix"), mc = G.qs.filter(q => !q[3] || !q[3].t), k = ["gSwipe", "gBuild", "gStreak", "gWipe"][ci % 4];
+    const ui = shell(host, t(k), finish(key, ci, 3, () => grammar(host, key, ci)));
+    const fill = (q, o) => q[0].replace(/_{2,}/, o);
+    if (k === "gSwipe") { const C = []; gap.forEach(q => q[1].forEach((o, i) => C.push([fill(q, o), i === 0 ? 1 : 0, fill(q, q[1][0])]))); fix.forEach(q => { C.push([q[0], 0, q[1][0]]); q[1].forEach((o, i) => C.push([o, i === 0 ? 1 : 0, q[1][0]])); }); G.ex.forEach(x => C.push([x, 1, ""])); E.swipe(ui, sh(C).slice(0, 8), t("yes"), t("no")); }
+    if (k === "gBuild") E.build(ui, G.ex.concat(fix.map(q => q[1][0]), gap.map(q => fill(q, q[1][0]))).filter((x, i, a) => a.indexOf(x) === i && x.split(" ").length >= 3 && x.split(" ").length <= 9).slice(0, 4));
+    if (k === "gStreak") E.streak(ui, gap.map(q => ({ ask: q[0], opts: q[1] })).concat(fix.map(q => ({ ask: "✗ " + q[0], opts: q[1] })), mc.map(q => ({ ask: q[0], opts: q[1] }))));
+    if (k === "gWipe") E.wipe(ui, gap.map(q => ({ html: esc(q[0]).replace(/_{2,}/, "<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>"), ans: q[1][0], opts: q[1] })).concat(fix.map(q => ({ html: "<s>" + esc(q[0]) + "</s>", ans: q[1][0], opts: q[1] })), mc.map(q => ({ html: esc(q[0]), ans: q[1][0], opts: q[1] })))); };
+  /* ---------- step 1 · words: mist / one card at a time / listen first ---------- */
+  const words = (body, key, ci) => { const k = ci % 3, V = DEEP[key][ci].vocab, ul = body.querySelector(".dp-words"), hint = body.querySelector(".lv-hint"); if (!ul || !k) return;
+    if (hint) hint.remove();
+    if (k === 1) { let i = 0; const box = $(`<p class="lv-hint"><span>${esc(t("deck"))}</span></p><div class="lw-deck"><button type="button" class="lw-card"><span class="lw-f"></span><span class="lw-b"></span></button><div class="lw-nav"><button type="button" class="lv-all" data-d="-1">←</button><span></span><button type="button" class="lv-all" data-d="1">→</button></div></div>`);
+      const card = box.querySelector(".lw-card"), draw = () => { const v = V[i]; card.classList.remove("up"); card.querySelector(".lw-f").innerHTML = `<b>${esc(v[0])}</b>${sayBtn(v[0], "big")}`; card.querySelector(".lw-b").innerHTML = `<b>${esc(trWord(v))}</b><i>${esc(v[3])}</i>`; box.querySelector(".lw-nav span").textContent = `${i + 1}/${V.length}`; };
+      box.addEventListener("click", e => { const n = e.target.closest("[data-d]"); if (n) { i = (i + +n.dataset.d + V.length) % V.length; card.classList.add("swap"); setTimeout(() => { draw(); card.classList.remove("swap"); }, 220); return; } if (e.target.closest(".lw-card") && !e.target.closest(".say")) card.classList.toggle("up"); });
+      ul.replaceWith(box); draw(); }
+    if (k === 2) { const box = $(`<p class="lv-hint"><span>${esc(t("wl"))}</span></p><div class="lw-grid">${V.map((v, i) => `<div class="lw-t" style="--i:${i}">${sayBtn(v[0], "big")}<div class="lw-tw"><b>${esc(v[0])}</b><small>${esc(trWord(v))}</small></div></div>`).join("")}</div>`);
+      box.addEventListener("click", e => { const c = e.target.closest(".lw-t"); if (c && !e.target.closest(".say")) c.classList.add("open"); }); ul.replaceWith(box); } };
+  /* ---------- step 2 · story: book / line by line / hidden words ---------- */
+  const story = (body, key, ci) => { const k = ci % 3, st = body.querySelector(".lv-story"); if (!st || !k) return; const ps = [...st.querySelectorAll("p")];
+    if (k === 1) { st.classList.add("lv-lines"); st.before($(`<span>${esc(t("lines"))}</span>`, "lv-hint dark")); let n = 0; const btn = $(`<button type="button" class="lv-nextl">${esc(t("nextLine"))} ↓</button>`, "lv-nl");
+      const show = () => { if (ps[n]) { ps[n].classList.add("show"); setTimeout((p => () => p.classList.add("in"))(ps[n]), 30); n++; } if (n >= ps.length) btn.remove(); }; st.after(btn); btn.onclick = show; st.onclick = show; show(); }
+    if (k === 2) { let tot = 0, got = 0; const V = DEEP[key][ci].vocab, info = $(`<span>${esc(t("hid"))}</span><b></b>`, "lv-hint dark"); st.before(info);
+      V.forEach(v => { const re = new RegExp("\\b(" + v[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\w*)", "i"); for (const p of ps) { if (re.test(p.textContent) && !new RegExp("<[^>]*" + v[0], "i").test(p.innerHTML)) { const h = p.innerHTML.replace(re, `<button type="button" class="lv-hid">$1</button>`); if (h !== p.innerHTML) { p.innerHTML = h; tot++; break; } } } });
+      const cnt = () => { info.querySelector("b").textContent = `${got}/${tot} ${t("found")}`; }; cnt(); st.addEventListener("click", e => { const b = e.target.closest(".lv-hid"); if (b && !b.classList.contains("open")) { b.classList.add("open"); got++; cnt(); } }); } };
+  /* ---------- step 5 · listening: order / which words / fill the gaps ---------- */
+  const listen = (body, key, ci) => { const ss = sents(STORIES[key].units[ci].note).reduce((o, x) => { if (o.length && /^[a-z]/.test(x)) o[o.length - 1] += " " + x; else o.push(x); return o; }, []), n = Math.min(ss.length, 5), part = ss.slice(0, n), text = part.join(" "), k = ci % 3, V = DEEP[key][ci].vocab;
+    const player = `<div class="lg-play">${sayBtn(text, "big")}<i></i><i></i><i></i><i></i><i></i></div>`, host = $("", "lg-lis"); body.querySelector(".dp-k").after(host);
+    if (k === 0) { const pick = [0, Math.floor((n - 1) / 2), n - 1].filter((x, i, a) => a.indexOf(x) === i).map(i => part[i]); if (pick.length < 3) { host.remove(); return; } const ui = shell(host, t("lOrder"));
+      ui.a.innerHTML = player + `<div class="lg-ord"></div>`; const ord = ui.a.querySelector(".lg-ord"); let order = [], cards = sh(pick.map((_, i) => i)); if (cards.join() === "0,1,2") cards = [1, 2, 0];
+      const draw = () => { ord.innerHTML = cards.map(i => `<button type="button" class="lg-oc${order.includes(i) ? " on" : ""}" data-i="${i}"><b>${order.includes(i) ? order.indexOf(i) + 1 : ""}</b><span>${esc(pick[i])}</span></button>`).join(""); }; draw();
+      ord.onclick = e => { const b = e.target.closest(".lg-oc"); if (!b) return; const i = +b.dataset.i; if (order.includes(i)) order = order.filter(x => x !== i); else order.push(i); draw();
+        if (order.length === pick.length) { if (order.join() === "0,1,2") { ord.classList.add("ok"); ui.say(t("lisOk"), "win"); ord.onclick = null; } else { shake(ord); ui.say(t("ord"), "bad"); setTimeout(() => { order = []; draw(); }, 700); } } }; }
+    if (k === 1) { const inn = V.filter(v => rx(v[0]).test(text)).slice(0, 5), other = DEEP[key][(ci + 3) % DEEP[key].length].vocab.filter(v => !rx(v[0]).test(text)).slice(0, 4); if (inn.length < 2) { host.remove(); return; }
+      E.heard(shell(host, t("lHeard")), inn.map(v => ({ w: v[0], in: 1 })).concat(other.map(v => ({ w: v[0], in: 0 }))), player); }
+    if (k === 2) { const used = [], rows = []; part.forEach(s => { const v = V.find(x => !used.includes(x) && rx(x[0]).test(s)); if (v && rows.length < 4) { used.push(v); const m = s.match(rx(v[0])); rows.push({ html: esc(s).replace(esc(m[0]), "{gap}"), ans: m[0] }); } else rows.push({ html: esc(s), ans: null }); });
+      const real = rows.filter(r => r.ans); if (real.length < 2) { host.remove(); return; } const ui = shell(host, t("lGaps")); let left = real.length;
+      ui.a.innerHTML = player + `<div class="lg-chips">${sh(real.map(r => r.ans).concat(sh(V.filter(v => !used.includes(v))).slice(0, 2).map(v => v[0]))).map(w => `<button type="button" class="lg-chip" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div><p class="lg-text">${rows.map((r, i) => r.html.replace("{gap}", `<span class="lg-gap" data-drop="${i}"></span>`)).join(" ")}</p>`;
+      draggable(ui.a, ".lg-chip", (c, g) => { if (g.classList.contains("full")) return; const r = rows[+g.dataset.drop]; if (c.dataset.w === r.ans) { g.textContent = r.ans; g.classList.add("full"); c.classList.add("used"); if (!--left) ui.win(); } else { shake(c); shake(g); } }); } };
+  /* ---------- step 6 · speaking: repeat / role-play / answer about yourself ---------- */
+  const speaking = (body, key, ci) => { const k = ci % 3; if (!k) return; const title = body.querySelector(".dp-k"), host = $("", "lg-spk"); let lines;
+    if (k === 1) { const qs = (STORIES[key].units[ci].note.match(/["“][^"”]+["”]/g) || []).map(x => x.replace(/^["“]|["”]$/g, "").replace(/,$/, ".")); if (qs.length >= 3) lines = qs.slice(0, 6).map((x, i) => ({ me: i % 2 === 1, say: x, show: x })); }
+    if (!lines) { const A = ASK[ci]; if (!A) return; lines = A.flatMap(([q, a]) => [{ me: false, say: q, show: q }, { me: true, say: "", show: a }]); }
+    [...body.children].forEach(c => { if (c !== title) c.remove(); }); body.onclick = null; body.appendChild(host);
+    const ui = shell(host, t(lines[1].say ? "role" : "ans"), finish(key, ci, 5)); let left = lines.filter(l => l.me).length;
+    ui.a.innerHTML = `<div class="lg-talk">${lines.map((l, i) => `<div class="lg-b${l.me ? " me" : ""}" style="--i:${i}">${l.me ? `<small>${esc(t("you"))}</small>` : ""}<p>${l.say ? sayBtn(l.say, "sm") : ""}<span>${esc(l.show)}</span></p>${l.me ? `<button type="button" class="lv-all" data-ok="${i}">✓ ${esc(t("said"))}</button>` : ""}</div>`).join("")}</div>`;
+    ui.a.onclick = e => { const b = e.target.closest("[data-ok]"); if (!b) return; b.closest(".lg-b").classList.add("done"); b.remove(); if (!--left) ui.win(); }; };
   /* ---------- writing at the end ---------- */
   const writing = (body, key, ci) => { const w = WR[ci]; if (!w || body.querySelector(".lg-wr")) return; const d = DEEP[key][ci], dk = "mv-lab-wr-" + key + ci; let draft = ""; try { draft = localStorage.getItem(dk) || ""; } catch (e) {}
     const box = $(`<p class="lg-k">${esc(t("wr"))} · ${esc(STORIES[key].unit)} ${ci + 1}</p><h3 class="lg-wp">${esc(w.p)}</h3>${LANG !== "en" ? `<p class="lg-r">${esc(w[LANG] || "")}</p>` : ""}
@@ -18470,14 +18577,23 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
     const sp = d.speak.slice().sort((a, b) => a.length - b.length); d.speak = sp.concat([sp[0] + " " + sp[1], plain.slice(0, 2).join(" "), plain.slice(2, 4).join(" ")]).filter((x, i, a) => x && a.indexOf(x) === i);
     const long = plain.filter(x => x.length > 34 && x.length < 90 && !d.dict.includes(x)).sort((a, b) => b.length - a.length)[0];
     d.dict = d.dict.slice().sort((a, b) => a.length - b.length).concat(long ? [long] : []); });
+  /* longer speaking and dictation, from short to long (changed in memory only, only in test mode) */
+  DEEP[KEY].forEach((d, ci) => { if (d._lab) return; d._lab = 1; const ns = sents(STORIES[KEY].units[ci].note), plain = ns.filter(x => !/["“”]/.test(x));
+    const sp = d.speak.slice().sort((a, b) => a.length - b.length); d.speak = sp.concat([sp[0] + " " + sp[1], plain.slice(0, 2).join(" "), plain.slice(2, 4).join(" ")]).filter((x, i, a) => x && a.indexOf(x) === i);
+    const long = plain.filter(x => x.length > 34 && x.length < 90 && !d.dict.includes(x)).sort((a, b) => b.length - a.length)[0];
+    d.dict = d.dict.slice().sort((a, b) => a.length - b.length).concat(long ? [long] : []); });
   /* test helper: see the end-of-chapter card without passing the test */
   const pv = document.createElement("button"); pv.type = "button"; pv.className = "lab-pv"; pv.textContent = "▶ accomplishment";
   pv.onclick = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)/); if (m && typeof labStamp === "function") labStamp(KEY, +m[1] - 1, +m[1]); };
   const dress6 = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)(?:\/s(\d))?$/); if (!m) { pv.remove(); return; } if (!pv.isConnected) document.body.appendChild(pv); const ci = +m[1] - 1; if (!DEEP[KEY][ci]) return;
     const body = document.querySelector("#view .dp-body"); if (!body || body.dataset.lab6) return; body.dataset.lab6 = "1";
-    const step = [...document.querySelectorAll("#view .dp-st")].findIndex(a => a.classList.contains("now"));
-    if (step === 2) { const q = body.querySelector(".dp-quiz"); if (q) play(q, KEY, ci); }
+    const step = [...document.querySelectorAll("#view .dp-st")].findIndex(a => a.classList.contains("now")), q = body.querySelector(".dp-quiz");
+    if (step === 0) words(body, KEY, ci);
+    if (step === 1) story(body, KEY, ci);
+    if (step === 2 && q) practice(q, KEY, ci);
+    if (step === 3 && q) grammar(q, KEY, ci);
     if (step === 4) listen(body, KEY, ci);
+    if (step === 5) speaking(body, KEY, ci);
     if (step === 6) writing(body, KEY, ci); };
   const mount6 = Router.mount;
   Router.mount = function () { mount6.call(this); try { dress6(); } catch (e) { console.warn("lab6", e); } };
