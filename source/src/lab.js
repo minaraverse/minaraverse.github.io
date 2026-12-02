@@ -64,6 +64,6 @@
   Router.mount = function () { mount0.call(this); try { note(); intro(); } catch (e) {} };
   /* small badge so it is clear this is the test view */
   if (!TEST) return;
-  const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · ✕";
+  const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · @@LABV@@ · ✕";
   (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => document.body.appendChild(b));
 })();
