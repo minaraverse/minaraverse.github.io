@@ -3317,6 +3317,69 @@ img.kw-pop{transform-origin:50% 100%}
 @media(max-width:720px){.lab-thread{right:5px;width:10px;top:26vh;height:48vh}.lab-thread-l{left:4px}.lab-thread button{left:-2px}.lab-thread button em{display:none}.lab-thread button b{width:6px;height:6px}}
 @media(prefers-reduced-motion:reduce){.lab-arch img,.lab-plight{animation:none}.lab-h{-webkit-mask-image:none;mask-image:none}}
 
+/* ===== LAB 5 (test-only): living chapter pages — Baku Café ===== */
+.lab-live{position:relative;isolation:isolate;background:radial-gradient(ellipse 90% 60% at 50% -10%,#3a2a1e,#1b1410 62%)!important}
+.lv-bokeh{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.lv-bokeh i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.2;background:#f0b96a;animation:lvBok 26s ease-in-out infinite alternate}
+.lv-bokeh i:nth-child(1){width:260px;height:260px;left:6%;top:18%}
+.lv-bokeh i:nth-child(2){width:180px;height:180px;right:10%;top:36%;background:#ffd9a0;animation-duration:32s;animation-delay:-8s}
+.lv-bokeh i:nth-child(3){width:320px;height:320px;left:38%;top:68%;opacity:.12;animation-duration:38s;animation-delay:-14s}
+.lv-bokeh i:nth-child(4){width:140px;height:140px;left:70%;top:8%;background:#9fb67a;opacity:.13;animation-duration:29s;animation-delay:-4s}
+.lv-bokeh i:nth-child(5){width:200px;height:200px;left:-4%;top:74%;background:#e89a5c;opacity:.14;animation-duration:35s;animation-delay:-20s}
+@keyframes lvBok{from{transform:translate3d(-24px,18px,0) scale(.92)}to{transform:translate3d(34px,-26px,0) scale(1.12)}}
+.lv-wipe{position:fixed;inset:0;z-index:99975;pointer-events:none;background:linear-gradient(100deg,rgba(27,20,16,0) 0%,rgba(27,20,16,.96) 30%,rgba(244,227,189,.2) 49%,rgba(27,20,16,.96) 52%,rgba(27,20,16,0) 82%);background-size:260% 100%;animation:lvWipe 1s cubic-bezier(.6,0,.2,1) both}
+@keyframes lvWipe{from{background-position:130% 0}to{background-position:-130% 0}}
+/* band: a slow film frame, title rises out of it */
+.lab-live .gw-band{height:clamp(240px,38vh,360px);border-radius:26px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(244,227,189,.14)}
+.lab-live .gw-band .gw-svg{animation:lvKen 24s ease-in-out infinite alternate}
+@keyframes lvKen{from{transform:scale(1.02)}to{transform:scale(1.12) translate3d(-1.2%,-1%,0)}}
+.lab-live .gw-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.1) 30%,rgba(20,14,10,.86));pointer-events:none;z-index:1}
+.lab-live .gw-bt{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;left:28px;bottom:24px;animation:labUp .9s .15s both}
+.lab-live .gw-em.big{display:none}
+.lab-live .gw-bt .gw-k{letter-spacing:.3em;font-size:11.5px;color:#e8c98a}
+.lab-live .gw-h2{font:italic 400 clamp(34px,6vw,62px)/1.02 Fraunces,Georgia,serif;color:#fbf6ea;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.lab-live .gw-bt small{opacity:.8;font-size:14px}
+/* steps: a thin gold line with seven quiet marks */
+.lab-live .dp-steps{position:relative;gap:0;margin:26px 0 4px;padding-top:2px}
+.lab-live .dp-steps::before{content:"";position:absolute;left:7%;right:7%;top:15px;height:1px;background:linear-gradient(90deg,rgba(232,201,138,.05),rgba(232,201,138,.5),rgba(232,201,138,.05))}
+.lab-live .dp-st{background:none!important;border:0!important;padding:0 2px;gap:9px;position:relative;font:500 10.5px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;transition:opacity .4s}
+.lab-live .dp-st span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:500 11px/1 Fraunces,Georgia,serif;letter-spacing:0;background:#1b1410;border:1px solid rgba(232,201,138,.4);color:#e8c98a;transition:all .5s}
+.lab-live .dp-st.done{opacity:.9}.lab-live .dp-st.done span{background:#e8c98a;color:#1b1410;border-color:#f4e3bd}.lab-live .dp-st.done span::after{content:none}
+.lab-live .dp-st.now{opacity:1}.lab-live .dp-st.now span{box-shadow:0 0 0 5px rgba(232,201,138,.14),0 0 24px rgba(232,201,138,.5);border-color:#f4e3bd;transform:scale(1.12)}
+.lab-live .dp-prog{opacity:.5;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-top:14px}
+.lab-live .dp-k{letter-spacing:.24em;font-size:11.5px;color:#e8c98a;margin-top:22px}
+.lab-live .dp-body{animation:lvBody 1s .12s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lvBody{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* words surface one by one; the meaning sits under mist until you wipe it */
+.lv-hint{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font:italic 400 15.5px Fraunces,Georgia,serif;opacity:.85;margin:6px 0 14px}
+.lv-all{font:600 11px "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c98a;background:none;border:1px solid rgba(232,201,138,.4);border-radius:999px;padding:7px 13px;cursor:pointer}
+.lab-live .dp-words{gap:12px}
+.lv-w{cursor:pointer;background:linear-gradient(180deg,rgba(255,244,226,.07),rgba(255,244,226,.03))!important;border:1px solid rgba(244,227,189,.16)!important;border-radius:18px!important;padding:16px 20px!important;animation:lvRise .9s calc(var(--i)*90ms + .25s) cubic-bezier(.2,.7,.2,1) both;transition:border-color .5s,box-shadow .5s,transform .5s}
+@keyframes lvRise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.lv-w:hover{border-color:rgba(232,201,138,.55)!important;transform:translateY(-2px)}
+.lv-w.open{border-color:rgba(232,201,138,.5)!important;box-shadow:0 0 40px -14px rgba(232,201,138,.5)}
+.lv-w .dp-wh b{font:italic 400 clamp(24px,3.2vw,30px)/1.1 Fraunces,Georgia,serif;color:#fbf6ea}
+.lv-w .dp-wt{position:relative;font-size:17px;opacity:1;color:transparent;text-shadow:0 0 11px rgba(244,227,189,.85);padding:3px 2px;transition:color 1s .15s,text-shadow 1s .15s}.lv-w.open .dp-wt{color:#f4e3bd;text-shadow:0 0 0 rgba(244,227,189,0)}
+.lv-w .dp-wt::after{content:"";position:absolute;inset:-5px -12px;border-radius:10px;background:linear-gradient(100deg,rgba(214,200,178,.3),rgba(255,255,255,.2) 45%,rgba(214,200,178,.34));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);transform-origin:100% 50%;transition:transform 1s cubic-bezier(.7,0,.2,1),opacity 1s}
+.lv-w.open .dp-wt::after{transform:scaleX(0);opacity:0}
+.lv-w .dp-we{font:400 16px/1.5 Fraunces,Georgia,serif;opacity:0;max-height:0;overflow:hidden;margin:0;transition:opacity .8s .3s,max-height .8s,margin .8s}
+.lv-w.open .dp-we{opacity:.86;max-height:120px;margin:10px 0 0}
+/* story: sentence groups appear as you read down; speech is set apart */
+.lab-live .dp-note{position:relative;background:linear-gradient(180deg,#f9f1e1,#f1e5cd);border-radius:22px;padding:clamp(22px,4vw,44px);box-shadow:0 40px 90px -50px rgba(0,0,0,.9);top:auto}
+.lv-story p{margin:0 0 1.05em;font:400 clamp(18px,2.1vw,21px)/1.72 Fraunces,Georgia,serif;color:#2a1a14;opacity:0;transform:translateY(16px);filter:blur(5px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
+.lv-story p.in{opacity:1;transform:none;filter:none}
+.lv-story .lv-first::first-letter{float:left;font:italic 400 3.5em/.82 Fraunces,Georgia,serif;color:#8a5f24;padding:.08em .1em 0 0}
+.lv-story .lv-q{font-style:italic;color:#5a3a16;padding-left:18px;border-left:2px solid #c9a45c;margin-left:4px}
+.lab-live .lv-say{margin:0 0 6px}
+/* answers: light instead of cartoon colours */
+.lab-live .qz-opt{border-radius:14px;transition:border-color .4s,transform .4s,box-shadow .6s,background .6s}
+.lab-live .qz-opt.right{position:relative;overflow:hidden;border-color:#e8c98a;background:rgba(232,201,138,.14);box-shadow:0 0 40px -10px rgba(232,201,138,.6)}
+.lab-live .qz-opt.right::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,246,224,.45) 50%,rgba(255,255,255,0) 65%);background-size:260% 100%;animation:labSweep 1.2s ease both;pointer-events:none}
+.lab-live .qz-opt.wrong{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.03);opacity:.5}
+.lab-live .qz-q{animation:lvBody .8s both}.lab-live .qz-fb{animation:labUp .7s both}
+@media(max-width:640px){.lab-live .dp-st{font-size:8.5px;letter-spacing:.06em}.lab-live .dp-st span{width:24px;height:24px}.lab-live .dp-steps::before{top:13px}.lab-live .gw-bt{left:18px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){.lv-bokeh i,.lab-live .gw-band .gw-svg,.lv-w,.lab-live .dp-body{animation:none}.lv-story p{opacity:1;transform:none;filter:none}.lv-wipe{display:none}}
+
 </style>
 <div id="view"></div>
 <script>
@@ -17980,7 +18043,7 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   const t = k => (T[LANG] || T.en)[k];
   const lk = k => k === "voyage" ? "sea" : k;
   const frame = k => LIVE_SEG[lk(k)] ? `<div class="gw-svg gw-ph lvc" data-lv="${lk(k)}">${livePoster(lk(k))}${liveVideo(lk(k))}</div>` : (typeof WART !== "undefined" && WART[k] ? WART[k]() : "");
-  const sentences = s => String(s || "").split(/(?<=[.!?”"])\s+/).map(x => x.trim()).filter(Boolean);
+  const sentences = s => (String(s || "").match(/[^.!?…]+[.!?…]+["”’']*|[^.!?…]+$/g) || []).map(x => x.trim()).filter(Boolean); window.labSentences = sentences;
   /* ---- 5: word of the day (every word really occurs in that story) ---- */
   const WOD = [["customer", "cafe", "müştəri", "клиент, посетитель"], ["meeting", "business", "görüş, iclas", "встреча, совещание"], ["flat", "firstweek", "mənzil", "квартира"], ["scene", "movie", "səhnə", "сцена"],
     ["experience", "interview", "təcrübə", "опыт"], ["guard", "palace", "gözətçi", "страж, охранник"], ["describe", "ielts", "təsvir etmək", "описывать"], ["solution", "client", "həll", "решение"],
@@ -18071,10 +18134,9 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   window.labCert = k => { loadSeal(); Certificate(k); };
 })();
 
-/* ===== LAB 4 (test-only, ?lab=1): living portrait, headings lit by light, gold thread ===== */
+/* ===== LAB 4 (live since 2 Dec 2026): living portrait, headings lit by light, gold thread ===== */
 (() => {
-  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!ON || typeof VIEWS === "undefined" || !VIEWS.home) return;
+  if (typeof VIEWS === "undefined" || !VIEWS.home) return;
   let off = null;
   const home4 = VIEWS.home;
   VIEWS.home = root => { const r = home4(root);
@@ -18105,6 +18167,48 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
       off = () => { removeEventListener("scroll", onS); removeEventListener("resize", onS); removeEventListener("hashchange", gone); th.remove(); off = null; };
     } catch (e) {}
     return r; };
+})();
+
+/* ===== LAB 5 (test-only, ?lab=1): Baku Café from the inside — living chapter pages ===== */
+(() => {
+  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
+  if (!ON || typeof VIEWS === "undefined" || typeof Router === "undefined") return;
+  const KEYS = ["cafe"];
+  const T = { en: { mist: "Tap a word — wipe the mist and see what it means", all: "Show all" }, az: { mist: "Sözə toxun — dumanı sil və mənasını gör", all: "Hamısını göstər" }, ru: { mist: "Коснитесь слова — сотрите туман и увидите перевод", all: "Показать все" } };
+  const t = k => (T[LANG] || T.en)[k];
+  const sents = s => (String(s || "").match(/[^.!?…]+[.!?…]+["”’']*|[^.!?…]+$/g) || []).map(x => x.trim()).filter(Boolean);
+  const noEmoji = s => s.replace(/[\p{Extended_Pictographic}️‍]/gu, "").replace(/\s{2,}/g, " ").replace(/·\s*·/g, "·").trim();
+  let lastStep = "";
+  const dress = () => { const m = location.hash.slice(1).match(/^([a-z0-9]+)(?:-(\d+))?(?:\/s(\d))?$/); if (!m || !KEYS.includes(m[1])) { lastStep = ""; return; }
+    const gw = document.querySelector("#view .gw-" + m[1]); if (!gw || gw.classList.contains("lab-live")) return; gw.classList.add("lab-live");
+    /* warm lamps drifting far behind the page */
+    const bk = document.createElement("div"); bk.className = "lv-bokeh"; bk.setAttribute("aria-hidden", "true"); bk.innerHTML = "<i></i><i></i><i></i><i></i><i></i>"; gw.insertBefore(bk, gw.firstChild);
+    /* a hand wipes the glass between steps */
+    const here = location.hash; if (m[2] && lastStep && lastStep !== here) { const w = document.createElement("div"); w.className = "lv-wipe"; document.body.appendChild(w); setTimeout(() => w.remove(), 1100); } lastStep = m[2] ? here : "";
+    /* steps: a quiet numbered line, no emoji */
+    gw.querySelectorAll(".dp-st").forEach((a, i) => { const sp = a.querySelector("span"); if (sp) sp.textContent = "0" + (i + 1); });
+    gw.querySelectorAll(".dp-k, .gw-k").forEach(p => { if (!p.children.length) p.textContent = noEmoji(p.textContent); });
+    const body = gw.querySelector(".dp-body"); if (!body) return;
+    /* words: translation under mist until you wipe it */
+    const ws = [...body.querySelectorAll(".dp-w")];
+    if (ws.length) { const hint = document.createElement("p"); hint.className = "lv-hint"; hint.innerHTML = `<span>${t("mist")}</span><button type="button" class="lv-all">${t("all")}</button>`; body.querySelector(".dp-words").before(hint);
+      ws.forEach((li, i) => { li.style.setProperty("--i", i); li.classList.add("lv-w"); li.addEventListener("click", e => { if (e.target.closest(".say")) return; li.classList.add("open"); }); });
+      hint.querySelector(".lv-all").onclick = () => ws.forEach((li, i) => setTimeout(() => li.classList.add("open"), i * 70)); }
+    /* story: sentence by sentence, speech set apart, appears as you read down */
+    const note = body.querySelector(".dp-note > p");
+    if (note && note.firstChild && note.firstChild.nodeType === 3) { const say = note.querySelector(".say"), ss = sents(note.firstChild.textContent), blocks = []; let cur = null;
+      let open = false; const nq = x => (x.match(/["“”]/g) || []).length;
+      ss.forEach(s => { if (open) { blocks[blocks.length - 1].s.push(s); if (nq(s) % 2) open = false; return; }
+        if (/^["“]/.test(s)) { blocks.push({ q: 1, s: [s] }); cur = null; open = nq(s) % 2 === 1; }
+        else { if (!cur || cur.s.length >= 3) { cur = { q: 0, s: [] }; blocks.push(cur); } cur.s.push(s); } });
+      const art = note.parentNode, box = document.createElement("div"); box.className = "lv-story";
+      box.innerHTML = blocks.map((b, i) => `<p class="${b.q ? "lv-q" : "lv-p"}${i === 0 ? " lv-first" : ""}" style="--i:${i}">${b.s.map(x => esc(x)).join(" ")}</p>`).join("");
+      note.firstChild.remove(); art.insertBefore(box, note); if (say) { note.classList.add("lv-say"); }
+      if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2, rootMargin: "0px 0px -8% 0px" }); box.querySelectorAll("p").forEach(p => io.observe(p)); }
+      else box.querySelectorAll("p").forEach(p => p.classList.add("in")); }
+  };
+  const mount5 = Router.mount;
+  Router.mount = function () { mount5.call(this); try { dress(); } catch (e) {} };
 })();
 
 document.documentElement.lang = LANG;

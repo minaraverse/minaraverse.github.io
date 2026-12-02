@@ -1,7 +1,6 @@
-/* ===== LAB 4 (test-only, ?lab=1): living portrait, headings lit by light, gold thread ===== */
+/* ===== LAB 4 (live since 2 Dec 2026): living portrait, headings lit by light, gold thread ===== */
 (() => {
-  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!ON || typeof VIEWS === "undefined" || !VIEWS.home) return;
+  if (typeof VIEWS === "undefined" || !VIEWS.home) return;
   let off = null;
   const home4 = VIEWS.home;
   VIEWS.home = root => { const r = home4(root);

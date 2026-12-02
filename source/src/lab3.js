@@ -7,7 +7,7 @@
   const t = k => (T[LANG] || T.en)[k];
   const lk = k => k === "voyage" ? "sea" : k;
   const frame = k => LIVE_SEG[lk(k)] ? `<div class="gw-svg gw-ph lvc" data-lv="${lk(k)}">${livePoster(lk(k))}${liveVideo(lk(k))}</div>` : (typeof WART !== "undefined" && WART[k] ? WART[k]() : "");
-  const sentences = s => String(s || "").split(/(?<=[.!?”"])\s+/).map(x => x.trim()).filter(Boolean);
+  const sentences = s => (String(s || "").match(/[^.!?…]+[.!?…]+["”’']*|[^.!?…]+$/g) || []).map(x => x.trim()).filter(Boolean); window.labSentences = sentences;
   /* ---- 5: word of the day (every word really occurs in that story) ---- */
   const WOD = [["customer", "cafe", "müştəri", "клиент, посетитель"], ["meeting", "business", "görüş, iclas", "встреча, совещание"], ["flat", "firstweek", "mənzil", "квартира"], ["scene", "movie", "səhnə", "сцена"],
     ["experience", "interview", "təcrübə", "опыт"], ["guard", "palace", "gözətçi", "страж, охранник"], ["describe", "ielts", "təsvir etmək", "описывать"], ["solution", "client", "həll", "решение"],
