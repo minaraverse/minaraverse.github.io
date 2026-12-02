@@ -22,9 +22,21 @@
       <text font-family="Bricolage Grotesque,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.1" fill="#5c3d12" fill-opacity=".9"><textPath href="#${id}p" textLength="404" lengthAdjust="spacing">${ring}</textPath></text>
       <text x="110" y="${mid.length > 3 ? 119 : 126}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="${mid.length > 3 ? 30 : 46}" fill="#5c3d12" fill-opacity=".92">${mid}</text></g></svg>`; };
   const ringText = s => ({ done: "MINARAVERSE ✦ CHAPTER COMPLETE ✦ ", full: "MINARAVERSE ✦ STORY COMPLETE ✦ ", part: "MINARAVERSE ✦ IN PROGRESS ✦ ✦ " })[s];
-  const stamp = (key, ci) => { const S = STORIES[key]; if (!S) return; const ov = document.createElement("div"); ov.className = "lab-stamp";
-    ov.innerHTML = `<div class="lab-stamp-s">${sealSVG(String(ci + 1), ringText("done"))}</div><p>${t("done")}</p><b>${esc(S.title)}</b>`;
-    document.body.appendChild(ov); setTimeout(() => ov.classList.add("out"), 2500); setTimeout(() => ov.remove(), 3300); };
+  const ACC = { en: { more: n => `${n} more ${n === 1 ? "chapter" : "chapters"} — and the Minaraverse certificate is yours`, ready: "Your Minaraverse certificate is ready", open: "Open my certificate", of: "chapters" },
+    az: { more: n => `Daha ${n} fəsil — və Minaraverse sertifikatı sənindir`, ready: "Minaraverse sertifikatın hazırdır", open: "Sertifikatımı aç", of: "fəsil" },
+    ru: { more: n => `До сертификата Minaraverse осталось глав: ${n}`, ready: "Ваш сертификат Minaraverse готов", open: "Открыть мой сертификат", of: "глав" } };
+  const stamp = (key, ci, fake) => { const S = STORIES[key]; if (!S) return; let test = false; try { test = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
+    document.querySelectorAll(".lab-stamp").forEach(o => o.remove()); const ov = document.createElement("div"); ov.className = "lab-stamp";
+    if (!test) { ov.innerHTML = `<div class="lab-stamp-s">${sealSVG(String(ci + 1), ringText("done"))}</div><p>${t("done")}</p><b>${esc(S.title)}</b>`;
+      document.body.appendChild(ov); setTimeout(() => ov.classList.add("out"), 2500); setTimeout(() => ov.remove(), 3300); return; }
+    /* test: an accomplishment card that counts the way to the certificate */
+    const n = S.units.length, d = Math.min(n, fake != null ? fake : doneCount(key)), a = ACC[LANG] || ACC.en, full = d >= n; ov.classList.add("acc");
+    ov.innerHTML = `<div class="lab-acc"><div class="lab-stamp-s">${sealSVG(full ? "mv" : String(ci + 1), ringText(full ? "full" : "done"))}</div><p>${t("done")}</p><b>${esc(S.title)}</b>
+      <div class="lab-acc-path">${S.units.map((_, k) => `<i class="${k < d ? "on" : ""}" style="--i:${k}"></i>`).join("")}<span class="lab-acc-cert${full ? " on" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v13H6zM9 7h6M9 10h6M10 16l-1 5 3-2 3 2-1-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span></div>
+      <small>${d}/${n} ${a.of}</small><em>${esc(full ? a.ready : a.more(n - d))}</em>${full ? `<button type="button" class="lab-acc-btn">${esc(a.open)} →</button>` : ""}</div>`;
+    document.body.appendChild(ov); const close = () => { ov.classList.add("out"); setTimeout(() => ov.remove(), 700); };
+    ov.addEventListener("click", e => { if (e.target.closest(".lab-acc-btn")) { ov.remove(); try { Certificate(key); } catch (x) {} } else close(); });
+    if (!full) setTimeout(close, 6500); };
   let watch = null;
   const arm = () => { clearInterval(watch); const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)(?:\/.*)?$/); if (!m || !STORIES[m[1]] || !STORIES[m[1]].units[+m[2] - 1]) return;
     const k = m[1], ci = +m[2] - 1; if (solved(k, ci)) return; const h = location.hash;

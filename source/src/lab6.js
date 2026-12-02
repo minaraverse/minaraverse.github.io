@@ -138,7 +138,10 @@
     const sp = d.speak.slice().sort((a, b) => a.length - b.length); d.speak = sp.concat([sp[0] + " " + sp[1], plain.slice(0, 2).join(" "), plain.slice(2, 4).join(" ")]).filter((x, i, a) => x && a.indexOf(x) === i);
     const long = plain.filter(x => x.length > 34 && x.length < 90 && !d.dict.includes(x)).sort((a, b) => b.length - a.length)[0];
     d.dict = d.dict.slice().sort((a, b) => a.length - b.length).concat(long ? [long] : []); });
-  const dress6 = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)(?:\/s(\d))?$/); if (!m) return; const ci = +m[1] - 1; if (!DEEP[KEY][ci]) return;
+  /* test helper: see the end-of-chapter card without passing the test */
+  const pv = document.createElement("button"); pv.type = "button"; pv.className = "lab-pv"; pv.textContent = "▶ accomplishment";
+  pv.onclick = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)/); if (m && typeof labStamp === "function") labStamp(KEY, +m[1] - 1, +m[1]); };
+  const dress6 = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)(?:\/s(\d))?$/); if (!m) { pv.remove(); return; } if (!pv.isConnected) document.body.appendChild(pv); const ci = +m[1] - 1; if (!DEEP[KEY][ci]) return;
     const body = document.querySelector("#view .dp-body"); if (!body || body.dataset.lab6) return; body.dataset.lab6 = "1";
     const step = [...document.querySelectorAll("#view .dp-st")].findIndex(a => a.classList.contains("now"));
     if (step === 2) { const q = body.querySelector(".dp-quiz"); if (q) play(q, KEY, ci); }

@@ -3442,3 +3442,20 @@ img.kw-pop{transform-origin:50% 100%}
 .lg-wr .qz-row{gap:10px;flex-wrap:wrap}.lg-wr a.lv-all{text-decoration:none}
 .lg-sample{margin:16px 0 0;padding:14px 18px;border-left:2px solid #c9a45c;font:italic 400 17px/1.55 Fraunces,Georgia,serif;opacity:.9;animation:labUp .6s both}
 @media(max-width:560px){.lg-cards{grid-template-columns:repeat(2,1fr)}.lg-mem{grid-template-columns:repeat(3,1fr)}.lg-trays{gap:8px}.lg-tray{padding:12px;min-height:130px}.lg-chip,.lg-tile{font-size:15.5px;padding:9px 13px}}
+
+/* accomplishment card (test) */
+.lab-stamp.acc{pointer-events:auto;cursor:pointer;background:radial-gradient(circle,rgba(7,8,15,.86),rgba(7,8,15,.62) 70%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lab-acc{display:grid;justify-items:center;gap:12px;text-align:center;padding:20px;max-width:min(560px,92vw)}
+.lab-acc .lab-stamp-s{width:min(190px,44vw)}
+.lab-acc-path{display:flex;align-items:center;gap:0;margin-top:10px;animation:labUp .7s .9s both}
+.lab-acc-path i{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(232,201,138,.5);margin-right:26px;position:relative;background:#14131b}
+.lab-acc-path i::after{content:"";position:absolute;left:12px;top:4px;width:26px;height:1.5px;background:rgba(232,201,138,.3)}
+.lab-acc-path i.on{background:#e8c98a;border-color:#f4e3bd;box-shadow:0 0 14px rgba(232,201,138,.8);animation:lgPop .5s calc(var(--i)*110ms + 1s) both}
+.lab-acc-path i.on::after{background:#e8c98a}
+@keyframes lgPop{from{transform:scale(.2);opacity:0}60%{transform:scale(1.35)}to{transform:scale(1);opacity:1}}
+.lab-acc-cert{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1.5px dashed rgba(232,201,138,.5);color:rgba(232,201,138,.6)}.lab-acc-cert svg{width:24px;height:24px}
+.lab-acc-cert.on{border-style:solid;background:#e8c98a;color:#1b1410;box-shadow:0 0 34px rgba(232,201,138,.8)}
+.lab-acc small{font:600 11px "Bricolage Grotesque",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e8c98a;animation:labUp .7s 1.1s both}
+.lab-acc em{font:italic 400 clamp(19px,3vw,25px)/1.3 Fraunces,Georgia,serif;color:#fbf6ea;animation:labUp .7s 1.25s both}
+.lab-acc-btn{margin-top:8px;font:600 15px "Bricolage Grotesque",sans-serif;padding:13px 24px;border-radius:999px;border:0;background:#e8c98a;color:#1b1410;cursor:pointer;animation:labUp .7s 1.5s both}
+.lab-pv{position:fixed;left:10px;bottom:42px;z-index:99999;font:700 10.5px "Bricolage Grotesque",sans-serif;letter-spacing:.1em;padding:6px 10px;border-radius:999px;border:1px solid rgba(232,201,138,.7);background:rgba(18,20,34,.9);color:#e8c98a;cursor:pointer}
