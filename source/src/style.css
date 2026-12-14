@@ -3480,7 +3480,7 @@ img.kw-pop{transform-origin:50% 100%}
 .lab-mp-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}.lab-mp-l li{display:flex;gap:10px;align-items:center}.lab-mp-l i{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(232,201,138,.5)}.lab-mp-l li.on i{background:#e8c98a;box-shadow:0 0 10px rgba(232,201,138,.8)}
 .lab-mp-l a{color:inherit;text-decoration:none;font:400 16px Fraunces,Georgia,serif;flex:1}.lab-mp-l a:hover{color:#f4e3bd}
 .lab-acc-lv{font:500 13.5px/1.4 "Bricolage Grotesque",sans-serif;color:#f4e3bd;padding:9px 16px;border-radius:999px;border:1px solid rgba(232,201,138,.4);background:rgba(232,201,138,.08);animation:labUp .7s 1.5s both}
-@media(max-width:1340px){.lab-medals{top:auto;bottom:74px;left:8px;transform:none}.lab-md-b{grid-auto-flow:column;padding:6px 9px;gap:5px}.lab-md,.lab-md-c{width:28px;height:28px}.lab-md:nth-child(n+3){display:none}}
+@media(max-width:1340px){.lab-medals{top:auto;bottom:74px;left:auto;right:10px;transform:none}.lab-md-b{grid-auto-flow:column;padding:6px 9px;gap:5px}.lab-md,.lab-md-c{width:28px;height:28px}.lab-md:nth-child(n+3){display:none}}
 
 /* ===== LAB 6b (test-only): formats for every step ===== */
 .lg-streak{display:flex;gap:10px;margin-bottom:14px}.lg-streak i{width:34px;height:5px;border-radius:5px;background:rgba(232,201,138,.2);transition:all .5s}.lg-streak i.on{background:#e8c98a;box-shadow:0 0 14px rgba(232,201,138,.8)}.lg-streak i.now{background:rgba(232,201,138,.55)}
@@ -3533,3 +3533,23 @@ img.kw-pop{transform-origin:50% 100%}
 .lg-res{margin:8px 0 0!important;font:italic 400 15px Fraunces,Georgia,serif!important;color:#f4e3bd;min-height:0}.lg-b.me.soft{box-shadow:none;background:rgba(232,201,138,.1)}
 
 .lab-in-v.still>*,.lab-in-bg>img,.lab-in-bg>.gw-svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lab-in-v.still>*{animation:lvKen 9s ease-out both}
+
+/* ===== LAB 6c: new games (spell, match, find the mistake) and the night theme ===== */
+.lg-word{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}.lg-word i{width:44px;height:54px;border-radius:12px;display:grid;place-items:center;border:1.5px dashed rgba(232,201,138,.45);font:italic 400 28px Fraunces,Georgia,serif;color:#fbf6ea;transition:all .4s}
+.lg-word i.on{border-style:solid;border-color:#e8c98a;background:rgba(232,201,138,.16);animation:lgPop .35s both}.lg-word i.sp{border:0;width:18px}.lg-word.ok i.on{background:linear-gradient(150deg,#f6e8c6,#e3c98f);color:#2a1a14;box-shadow:0 0 26px -6px rgba(232,201,138,.8)}
+.lg-tile.lt{min-width:46px;text-align:center;font:500 20px Fraunces,Georgia,serif}
+.lg-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lg-cols>div{display:flex;flex-direction:column;gap:10px}
+.lg-mc{text-align:left;padding:13px 16px;border-radius:14px;border:1px solid rgba(244,227,189,.22);background:rgba(0,0,0,.24);color:#f3efe6;cursor:pointer;font:400 17px/1.3 "Bricolage Grotesque",sans-serif;transition:all .35s}
+.lg-mc.a{font:italic 400 21px Fraunces,Georgia,serif}.lg-mc.sel{border-color:#e8c98a;box-shadow:0 0 0 2px rgba(232,201,138,.5),0 0 30px -8px rgba(232,201,138,.8);transform:translateX(4px)}
+.lg-mc.ok{background:linear-gradient(150deg,#f6e8c6,#e3c98f);color:#2a1a14;border-color:#f4e3bd;pointer-events:none;order:-1}
+.lg-fix{display:flex;flex-wrap:wrap;gap:8px;padding:20px;border-radius:18px;background:linear-gradient(160deg,#f9f1e1,#ecdcbc);min-height:64px;align-items:center}
+.lg-fw{font:400 clamp(19px,2.6vw,25px) Fraunces,Georgia,serif;color:#2a1a14;background:none;border:0;border-bottom:2px solid transparent;padding:2px 3px;cursor:pointer;transition:all .3s}.lg-fw:hover{border-bottom-color:#c9a45c}
+.lg-fw.bad{color:#a5432c;text-decoration:line-through;text-decoration-thickness:2px;border-bottom-color:transparent}
+.lg-fixed{font:italic 400 clamp(20px,2.7vw,26px) Fraunces,Georgia,serif;color:#5a3a16;animation:labUp .6s both}
+.lg-sub{margin-top:4px}
+/* night theme: Baku after dark */
+.lab-live.lv-night{background:radial-gradient(ellipse 90% 60% at 50% -10%,#232a52,#0f1226 62%)!important}
+.lv-night .lv-bokeh i{background:#8fa2ff;opacity:.16}.lv-night .lv-bokeh i:nth-child(2){background:#f0b96a;opacity:.14}.lv-night .lv-bokeh i:nth-child(4){background:#c58cff;opacity:.12}.lv-night .lv-bokeh i:nth-child(5){background:#f0b96a}
+.lv-night .dp-st span{background:#0f1226}.lv-night .lg-cf,.lv-night .lw-f{background:linear-gradient(150deg,#232a52,#12152c)}.lv-night .lg-mf{background:linear-gradient(150deg,#2a3160,#12152c)}
+.lv-night .lg,.lv-night .lv-w,.lv-night .lw-t{background:linear-gradient(180deg,rgba(226,232,255,.07),rgba(226,232,255,.025))!important}
+@media(max-width:560px){.lg-word i{width:36px;height:46px;font-size:23px}.lg-cols{gap:8px}.lg-mc{padding:11px 12px;font-size:15.5px}.lg-mc.a{font-size:18px}}

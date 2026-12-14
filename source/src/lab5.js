@@ -7,8 +7,8 @@
   const sents = s => (String(s || "").match(/[^.!?…]+[.!?…]+["”’']*|[^.!?…]+$/g) || []).map(x => x.trim()).filter(Boolean);
   const noEmoji = s => s.replace(/[\p{Extended_Pictographic}️‍]/gu, "").replace(/\s{2,}/g, " ").replace(/·\s*·/g, "·").trim();
   let lastStep = "";
-  const dress = () => { const m = location.hash.slice(1).match(/^([a-z0-9]+)(?:-(\d+))?(?:\/s(\d))?$/); if (!m || !KEYS.includes(m[1])) { lastStep = ""; return; }
-    const gw = document.querySelector("#view .gw-" + m[1]); if (!gw || gw.classList.contains("lab-live")) return; gw.classList.add("lab-live");
+  const dress = () => { const m = location.hash.slice(1).match(/^([a-z0-9]+)(?:-(\d+))?(?:\/s(\d))?$/); const XS5 = window.MV_LAB_STORIES || {}; if (!m || !(KEYS.includes(m[1]) || XS5[m[1]])) { lastStep = ""; return; }
+    const gw = document.querySelector("#view .gw-" + m[1]); if (!gw || gw.classList.contains("lab-live")) return; gw.classList.add("lab-live"); if (XS5[m[1]] && XS5[m[1]].theme) gw.classList.add(XS5[m[1]].theme);
     /* warm lamps drifting far behind the page */
     const bk = document.createElement("div"); bk.className = "lv-bokeh"; bk.setAttribute("aria-hidden", "true"); bk.innerHTML = "<i></i><i></i><i></i><i></i><i></i>"; gw.insertBefore(bk, gw.firstChild);
     /* a hand wipes the glass between steps */
