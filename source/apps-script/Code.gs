@@ -110,18 +110,42 @@ function tg_(text) { const chat = P.getProperty("TG_CHAT"); if (!TG_TOKEN || !ch
     payload: JSON.stringify({ chat_id: chat, text: text, parse_mode: "HTML", disable_web_page_preview: true }) }); return true; } catch (e) { return false; } }
 const STORY_NAMES = { kids: "Little Explorers", cafe: "Baku Café", tapes: "English Tape Club", wild: "Wild English", travel: "Travel", voyage: "Voyage", mystery: "Mystery", movie: "Movie Club", business: "Baku Startup", contract: "Missing Contract", interview: "Job Interview", client: "Angry Client", call: "Video Call", debate: "Debate", ielts: "IELTS", heist: "Heist", exam: "Тест уровня (30 вопросов)", escape: "Escape Room", club: "Weekly Club", errors: "Mistake Hunters", camp: "Summer Camp", firstweek: "First Week in Baku", roommates: "Roommates", trial: "The Trial", podcast: "The Podcast", editor: "The Editor" };
 const sname_ = k => STORY_NAMES[k] || k;
-const EVS = ["visit", "view", "chapter", "done", "level", "page", "ui", "reg", "write", "poll"];
+const EVS = ["visit", "view", "chapter", "done", "level", "page", "ui", "reg", "write", "poll", "medal", "sess"];
 const PAGE_NAMES = { level: "Тест уровня", practice: "Тренировка", app: "Safiverse", club: "Клуб недели", word: "Слово дня", errors: "Охотники за ошибками", review: "Повтор ошибок", board: "Доска почёта", lesson: "Заявка на урок", pick: "Выбор курса" };
 const pname_ = k => PAGE_NAMES[k] || sname_(k);
 const who_ = (name, ig) => (name || "Без имени") + (ig ? " (@" + ig + ")" : "");
+/* Telegram message that can be edited later: returns its id */
+function tgId_(text) { const chat = P.getProperty("TG_CHAT"); if (!TG_TOKEN || !chat) return 0;
+  try { const r = UrlFetchApp.fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", { method: "post", contentType: "application/json", muteHttpExceptions: true,
+    payload: JSON.stringify({ chat_id: chat, text: text, parse_mode: "HTML", disable_web_page_preview: true, disable_notification: true }) });
+    return (JSON.parse(r.getContentText()).result || {}).message_id || 0; } catch (e) { return 0; } }
+function tgEdit_(mid, text) { const chat = P.getProperty("TG_CHAT"); if (!TG_TOKEN || !chat || !mid) return;
+  try { UrlFetchApp.fetch("https://api.telegram.org/bot" + TG_TOKEN + "/editMessageText", { method: "post", contentType: "application/json", muteHttpExceptions: true,
+    payload: JSON.stringify({ chat_id: chat, message_id: mid, text: text, parse_mode: "HTML", disable_web_page_preview: true }) }); } catch (e) {} }
+/* one visit = one row in the sheet and one Telegram message; both are updated while the person stays on the site */
+function sess_(p) {
+  const sid = cl_(p.sid, 24); if (!sid) return { ok: false };
+  const name = cl_(p.name, 40), ig = cl_(p.ig, 40).replace(/^@/, ""), uid = cl_(p.uid, 32), mins = Math.max(0, Math.min(999, Number(p.ch) || 0)), text = cl_(p.text, 900);
+  const who = name ? who_(name, ig) : "Гость " + (uid.slice(-4) || "—"), dev = p.dev === "mobile" ? " 📱" : " 💻", src = cl_(p.ref, 60);
+  const row = [new Date(), uid, name, "sess", cl_(p.story, 24), String(mins), cl_(p.score, 90), cl_(p.lang, 4), cl_(p.dev, 8), src, ig, text];
+  const msg = "👣 <b>" + who + "</b>" + dev + (src ? " · из " + src_(src) : "") + "\n⏱ На сайте: <b>" + (mins < 1 ? "меньше минуты" : mins + " мин") + "</b>\n" + text.split(" | ").join("\n");
+  const lock = LockService.getScriptLock(); try { lock.waitLock(8000); } catch (e) { return { ok: false }; }
+  try { const cache = CacheService.getScriptCache(), key = "ss_" + sid, sh = evSheet_(); let st = null; try { st = JSON.parse(cache.get(key) || "null"); } catch (e) {}
+    if (st && st.row) { sh.getRange(st.row, 1, 1, row.length).setValues([row]); tgEdit_(st.mid, msg); }
+    else { sh.appendRow(row); st = { row: sh.getLastRow(), mid: tgId_(msg) }; }
+    cache.put(key, JSON.stringify(st), 21600); } finally { lock.releaseLock(); }
+  return { ok: true };
+}
 function event_(p) {
   const ev = cl_(p.ev, 12); if (EVS.indexOf(ev) < 0) return { ok: false };
+  if (ev === "sess") return sess_(p);
   const sh = evSheet_(), name = cl_(p.name, 40), ig = cl_(p.ig, 40).replace(/^@/, ""), story = cl_(p.story, 24), ch = cl_(p.ch, 6), score = cl_(p.score, 90);
   const text = cl_(p.text, 700);
   sh.appendRow([new Date(), cl_(p.uid, 32), name, ev, story, ch, score, cl_(p.lang, 4), cl_(p.dev, 8), cl_(p.ref, 60), ig, text]);
   const dev = p.dev === "mobile" ? " 📱" : " 💻";
   if (ev === "write") tg_("✍️ <b>" + who_(name, ig) + "</b> написал(а) своё мнение\n📖 " + sname_(story) + " · Глава " + (Number(ch) + 1 || ch) + "\n\n" + text + dev);
   if (ev === "done") tg_("🎉 <b>" + who_(name, ig) + "</b>\n📖 " + sname_(story) + " · Глава " + (Number(ch) + 1 || ch) + "\n⭐ " + score + dev);
+  if (ev === "medal") tg_("🏅 <b>" + who_(name, ig) + "</b> получил(а) медаль\n📖 " + sname_(story) + " — вся история пройдена" + dev);
   if (ev === "level") tg_("🎓 <b>" + who_(name, ig) + "</b> прошёл(а) тест уровня: <b>" + score + "</b>" + dev);
   if (ev === "reg" && score !== "lesson-request") tg_("📝 <b>Новая регистрация:</b> " + who_(name, ig) + (score === "lesson-request" ? " — заявка на урок" : " — в тесте уровня") + dev);
   if (ev === "visit" && name) tg_("👋 <b>" + who_(name, ig) + "</b> зашёл(а) на сайт" + dev);
@@ -166,6 +190,13 @@ function dailyDigest() {
   m += "\n📖 <b>Истории</b>\nОткрыли историю: " + s.funnel.openers + " чел.\nНачали главу: " + s.funnel.starters + " чел.\nЗакончили главу: " + s.funnel.finishers + " чел.\n";
   m += "Всего: открытий " + s.views + ", начатых глав " + s.funnel.chapters + ", пройденных глав " + s.done + "\n";
   if (s.top.length) m += "Самые популярные: " + s.top.join(", ") + "\n";
+  const ss = rows.filter(r => r.ev === "sess"), md = rows.filter(r => r.ev === "medal");
+  if (ss.length) { const mn = ss.map(r => Number(r.ch) || 0), avg = Math.round(mn.reduce((a, b) => a + b, 0) / ss.length * 10) / 10, cl = {};
+    ss.forEach(r => { const part = String(r.text || "").split("Нажатия: ")[1] || ""; part.split(" | ")[0].split(" · ").forEach(x => { const m2 = x.match(/^(.*?)(?: ×(\d+))?$/); if (m2 && m2[1].trim()) cl[m2[1].trim()] = (cl[m2[1].trim()] || 0) + (Number(m2[2]) || 1); }); });
+    const top = Object.entries(cl).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    m += "\n⏱ <b>Время на сайте</b>\nВизитов: " + ss.length + " · в среднем " + avg + " мин · самый долгий " + Math.max.apply(null, mn) + " мин\n";
+    if (top.length) m += "Чаще всего нажимали: " + top.map(x => x[0] + " " + x[1]).join(" · ") + "\n"; }
+  if (md.length) m += "\n🏅 Медали за пройденные истории: " + md.map(r => who_(r.name, r.ig) + " — " + sname_(r.story)).join(", ") + "\n";
   if (s.pages.length) m += "\n🧭 <b>Разделы сайта</b>\n" + s.pages.map(x => x[0] + ": " + x[1]).join("\n") + "\n";
   if (s.ui.length) m += "\n🖱 <b>Действия</b>\n" + s.ui.map(x => (UI_NAMES[x[0]] || x[0]) + ": " + x[1]).join("\n") + "\n";
   if (s.levels.length || tests.length) m += "\n🎓 Прошли тест уровня: " + Math.max(s.levels.length, tests.length) + (s.levels.length ? " (" + s.levels.join(", ") + ")" : "") + "\n";
