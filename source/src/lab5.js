@@ -1,7 +1,6 @@
-/* ===== LAB 5 (test-only, ?lab=1): Baku Café from the inside — living chapter pages ===== */
+/* ===== LAB 5 (live since 14 Dec 2026): Baku Café from the inside — living chapter pages ===== */
 (() => {
-  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!ON || typeof VIEWS === "undefined" || typeof Router === "undefined") return;
+  if (typeof VIEWS === "undefined" || typeof Router === "undefined") return;
   const KEYS = ["cafe"];
   const T = { en: { mist: "Tap a word — wipe the mist and see what it means", all: "Show all" }, az: { mist: "Sözə toxun — dumanı sil və mənasını gör", all: "Hamısını göstər" }, ru: { mist: "Коснитесь слова — сотрите туман и увидите перевод", all: "Показать все" } };
   const t = k => (T[LANG] || T.en)[k];

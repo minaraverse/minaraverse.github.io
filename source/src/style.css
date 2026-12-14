@@ -3461,7 +3461,7 @@ img.kw-pop{transform-origin:50% 100%}
 .lab-pv{position:fixed;left:10px;bottom:42px;z-index:99999;font:700 10.5px "Bricolage Grotesque",sans-serif;letter-spacing:.1em;padding:6px 10px;border-radius:999px;border:1px solid rgba(232,201,138,.7);background:rgba(18,20,34,.9);color:#e8c98a;cursor:pointer}
 
 /* ===== LAB 7 (test-only): medal shelf and level certificate ===== */
-.mv-test .h-card-cert{display:none!important}
+.mv-lab .h-card-cert,.mv-lab .qz-cert{display:none!important}
 .lab-medals{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:54}
 .lab-md-b{display:grid;gap:8px;justify-items:center;padding:10px 7px;border-radius:999px;border:1px solid rgba(232,201,138,.3);background:rgba(18,20,34,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;transition:border-color .3s,box-shadow .3s}
 .lab-md-b:hover{border-color:rgba(232,201,138,.8);box-shadow:0 0 30px -8px rgba(232,201,138,.6)}
@@ -3531,3 +3531,5 @@ img.kw-pop{transform-origin:50% 100%}
 .lg-edit,.lg-skip{font:600 10.5px "Bricolage Grotesque",sans-serif;letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid rgba(232,201,138,.45);color:#e8c98a;border-radius:999px;padding:4px 10px;cursor:pointer;margin-left:6px}
 .lg-typed{display:flex;gap:8px;margin-top:10px}.lg-typed[hidden]{display:none}.lg-typed input{flex:1;min-width:0;font:400 17px Fraunces,Georgia,serif;padding:10px 14px;border-radius:12px;border:1px solid rgba(232,201,138,.5);background:#f9f1e1;color:#2a1a14;outline:none}
 .lg-res{margin:8px 0 0!important;font:italic 400 15px Fraunces,Georgia,serif!important;color:#f4e3bd;min-height:0}.lg-b.me.soft{box-shadow:none;background:rgba(232,201,138,.1)}
+
+.lab-in-v.still>*,.lab-in-bg>img,.lab-in-bg>.gw-svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lab-in-v.still>*{animation:lvKen 9s ease-out both}

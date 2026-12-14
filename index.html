@@ -3467,7 +3467,7 @@ img.kw-pop{transform-origin:50% 100%}
 .lab-pv{position:fixed;left:10px;bottom:42px;z-index:99999;font:700 10.5px "Bricolage Grotesque",sans-serif;letter-spacing:.1em;padding:6px 10px;border-radius:999px;border:1px solid rgba(232,201,138,.7);background:rgba(18,20,34,.9);color:#e8c98a;cursor:pointer}
 
 /* ===== LAB 7 (test-only): medal shelf and level certificate ===== */
-.mv-test .h-card-cert{display:none!important}
+.mv-lab .h-card-cert,.mv-lab .qz-cert{display:none!important}
 .lab-medals{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:54}
 .lab-md-b{display:grid;gap:8px;justify-items:center;padding:10px 7px;border-radius:999px;border:1px solid rgba(232,201,138,.3);background:rgba(18,20,34,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;transition:border-color .3s,box-shadow .3s}
 .lab-md-b:hover{border-color:rgba(232,201,138,.8);box-shadow:0 0 30px -8px rgba(232,201,138,.6)}
@@ -3537,6 +3537,8 @@ img.kw-pop{transform-origin:50% 100%}
 .lg-edit,.lg-skip{font:600 10.5px "Bricolage Grotesque",sans-serif;letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid rgba(232,201,138,.45);color:#e8c98a;border-radius:999px;padding:4px 10px;cursor:pointer;margin-left:6px}
 .lg-typed{display:flex;gap:8px;margin-top:10px}.lg-typed[hidden]{display:none}.lg-typed input{flex:1;min-width:0;font:400 17px Fraunces,Georgia,serif;padding:10px 14px;border-radius:12px;border:1px solid rgba(232,201,138,.5);background:#f9f1e1;color:#2a1a14;outline:none}
 .lg-res{margin:8px 0 0!important;font:italic 400 15px Fraunces,Georgia,serif!important;color:#f4e3bd;min-height:0}.lg-b.me.soft{box-shadow:none;background:rgba(232,201,138,.1)}
+
+.lab-in-v.still>*,.lab-in-bg>img,.lab-in-bg>.gw-svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lab-in-v.still>*{animation:lvKen 9s ease-out both}
 
 </style>
 <div id="view"></div>
@@ -18095,10 +18097,10 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   /* 3: live title card when a chapter opens */
   let shown = "";
   const intro = () => { const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)(?:\/.*)?$/); if (!m) { shown = ""; return; }
-    const k = m[1], ci = +m[2] - 1, S = STORIES[k]; if (!S || !S.units[ci] || !LIVE_SEG[lk(k)] || shown === k + "-" + ci) return;
+    const k = m[1], ci = +m[2] - 1, S = STORIES[k]; const live = !!LIVE_SEG[lk(k)], still = live ? "" : art(k); if (!S || !S.units[ci] || (!live && !still) || shown === k + "-" + ci) return;
     if (document.body.dataset.view !== k) return; shown = k + "-" + ci;
     const u = S.units[ci], ov = document.createElement("div"); ov.className = "lab-in"; ov.setAttribute("role", "presentation");
-    ov.innerHTML = `<div class="lab-in-bg">${livePoster(lk(k))}</div><div class="lab-in-c"><p class="lab-in-k">minara<i>verse</i></p><div class="lab-in-v lvc" data-lv="${lk(k)}">${livePoster(lk(k))}${liveVideo(lk(k))}</div><p class="lab-in-s">${esc(S.title)}</p><h2 class="lab-in-h"><small>${esc(S.unit || t("ch"))} ${ci + 1}</small>${esc(u.name || "")}</h2><span class="lab-in-line"><i></i></span><span class="lab-in-skip">${t("skip")}</span></div>`;
+    ov.innerHTML = `<div class="lab-in-bg">${live ? livePoster(lk(k)) : still}</div><div class="lab-in-c"><p class="lab-in-k">minara<i>verse</i></p>${live ? `<div class="lab-in-v lvc" data-lv="${lk(k)}">${livePoster(lk(k))}${liveVideo(lk(k))}</div>` : `<div class="lab-in-v still">${still}</div>`}<p class="lab-in-s">${esc(S.title)}</p><h2 class="lab-in-h"><small>${esc(S.unit || t("ch"))} ${ci + 1}</small>${esc(u.name || "")}</h2><span class="lab-in-line"><i></i></span><span class="lab-in-skip">${t("skip")}</span></div>`;
     const close = () => { if (ov.dataset.x) return; ov.dataset.x = "1"; ov.classList.add("out"); setTimeout(() => ov.remove(), 600); };
     ov.addEventListener("click", close); document.body.appendChild(ov); setTimeout(close, 4200);
     addEventListener("hashchange", () => ov.remove(), { once: true }); };
@@ -18106,7 +18108,7 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   Router.mount = function () { mount0.call(this); try { note(); intro(); } catch (e) {} };
   /* small badge so it is clear this is the test view */
   if (!TEST) return;
-  const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · 03.12 00:12 · ✕";
+  const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · 14.12 23:45 · ✕";
   (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => document.body.appendChild(b));
 })();
 
@@ -18134,18 +18136,16 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
       <text font-family="Bricolage Grotesque,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.1" fill="#5c3d12" fill-opacity=".9"><textPath href="#${id}p" textLength="404" lengthAdjust="spacing">${ring}</textPath></text>
       <text x="110" y="${mid.length > 3 ? 119 : 126}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="${mid.length > 3 ? 30 : 46}" fill="#5c3d12" fill-opacity=".92">${mid}</text></g></svg>`; };
   const ringText = s => ({ done: "MINARAVERSE ✦ CHAPTER COMPLETE ✦ ", full: "MINARAVERSE ✦ STORY COMPLETE ✦ ", part: "MINARAVERSE ✦ IN PROGRESS ✦ ✦ " })[s];
-  const ACC = { en: { more: (n, s) => `${n} more ${n === 1 ? "chapter" : "chapters"} — and the ${s} medal is yours`, ready: s => `Medal earned: ${s}`, of: "chapters", cert: (lv, d, n, p) => `Level ${lv} certificate: ${d} of ${n} stories · ${p}% — it opens at 80%`, certOk: lv => `Your Level ${lv} certificate is open` },
-    az: { more: (n, s) => `Daha ${n} fəsil — və ${s} medalı sənindir`, ready: s => `Medal qazanıldı: ${s}`, of: "fəsil", cert: (lv, d, n, p) => `${lv} səviyyə sertifikatı: ${n} hekayədən ${d} · ${p}% — 80%-də açılır`, certOk: lv => `${lv} səviyyə sertifikatın açıqdır` },
-    ru: { more: (n, s) => `Осталось глав: ${n} — и медаль «${s}» ваша`, ready: s => `Медаль получена: ${s}`, of: "глав", cert: (lv, d, n, p) => `Сертификат уровня ${lv}: ${d} из ${n} историй · ${p}% — открывается на 80%`, certOk: lv => `Ваш сертификат уровня ${lv} открыт` } };
+  const ACC = { en: { more: (n, s) => `${n} more ${n === 1 ? "chapter" : "chapters"} — and the ${s} medal is yours`, ready: s => `Medal earned: ${s}`, of: "chapters", cert: (lv, d, n, need) => `Level ${lv} certificate: ${d} of ${n} stories — it opens at ${need}`, certOk: lv => `Your Level ${lv} certificate is open` },
+    az: { more: (n, s) => `Daha ${n} fəsil — və ${s} medalı sənindir`, ready: s => `Medal qazanıldı: ${s}`, of: "fəsil", cert: (lv, d, n, need) => `${lv} səviyyə sertifikatı: ${n} hekayədən ${d} — ${need} hekayədə açılır`, certOk: lv => `${lv} səviyyə sertifikatın açıqdır` },
+    ru: { more: (n, s) => `Осталось глав: ${n} — и медаль «${s}» ваша`, ready: s => `Медаль получена: ${s}`, of: "глав", cert: (lv, d, n, need) => `Сертификат уровня ${lv}: ${d} из ${n} историй — откроется на ${need}`, certOk: lv => `Ваш сертификат уровня ${lv} открыт` } };
   const stamp = (key, ci, fake) => { const S = STORIES[key]; if (!S) return; let test = false; try { test = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
     document.querySelectorAll(".lab-stamp").forEach(o => o.remove()); const ov = document.createElement("div"); ov.className = "lab-stamp";
-    if (!test) { ov.innerHTML = `<div class="lab-stamp-s">${sealSVG(String(ci + 1), ringText("done"))}</div><p>${t("done")}</p><b>${esc(S.title)}</b>`;
-      document.body.appendChild(ov); setTimeout(() => ov.classList.add("out"), 2500); setTimeout(() => ov.remove(), 3300); return; }
-    /* test: an accomplishment card that counts the way to the certificate */
+    /* an accomplishment card that counts the way to the story medal */
     const n = S.units.length, d = Math.min(n, fake != null ? fake : doneCount(key)), a = ACC[LANG] || ACC.en, full = d >= n; ov.classList.add("acc"); if (full && fake != null) window.MV_FAKE_MEDAL = key; let lv = null; try { lv = typeof labLevel === "function" ? labLevel() : null; } catch (e) {}
     ov.innerHTML = `<div class="lab-acc"><div class="lab-stamp-s">${sealSVG(full ? "mv" : String(ci + 1), ringText(full ? "full" : "done"))}</div><p>${full ? ({ en: "Story complete", az: "Hekayə tamamlandı", ru: "История пройдена" })[LANG] || "Story complete" : t("done")}</p><b>${esc(S.title)}</b>
       <div class="lab-acc-path">${S.units.map((_, k) => `<i class="${k < d ? "on" : ""}" style="--i:${k}"></i>`).join("")}<span class="lab-acc-cert${full ? " on" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-2 7M16 3l2 7M7 3h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="15" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div>
-      <small>${d}/${n} ${a.of}</small><em>${esc(full ? a.ready(S.title) : a.more(n - d, S.title))}</em>${full && lv ? `<span class="lab-acc-lv">${esc(lv.pct >= 80 ? a.certOk(lv.lv) : a.cert(lv.lv, lv.done, lv.total, lv.pct))}</span>` : ""}</div>`;
+      <small>${d}/${n} ${a.of}</small><em>${esc(full ? a.ready(S.title) : a.more(n - d, S.title))}</em>${full && lv ? `<span class="lab-acc-lv">${esc(lv.open ? a.certOk(lv.lv) : a.cert(lv.lv, lv.done, lv.total, lv.need))}</span>` : ""}</div>`;
     document.body.appendChild(ov); const close = () => { ov.classList.add("out"); setTimeout(() => ov.remove(), 700); };
     ov.addEventListener("click", close); if (!full) setTimeout(close, 6500); if (typeof labShelf === "function") setTimeout(labShelf, 400); };
   let watch = null;
@@ -18340,10 +18340,9 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
     return r; };
 })();
 
-/* ===== LAB 5 (test-only, ?lab=1): Baku Café from the inside — living chapter pages ===== */
+/* ===== LAB 5 (live since 14 Dec 2026): Baku Café from the inside — living chapter pages ===== */
 (() => {
-  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!ON || typeof VIEWS === "undefined" || typeof Router === "undefined") return;
+  if (typeof VIEWS === "undefined" || typeof Router === "undefined") return;
   const KEYS = ["cafe"];
   const T = { en: { mist: "Tap a word — wipe the mist and see what it means", all: "Show all" }, az: { mist: "Sözə toxun — dumanı sil və mənasını gör", all: "Hamısını göstər" }, ru: { mist: "Коснитесь слова — сотрите туман и увидите перевод", all: "Показать все" } };
   const t = k => (T[LANG] || T.en)[k];
@@ -18382,11 +18381,11 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   Router.mount = function () { mount5.call(this); try { dress(); } catch (e) {} };
 })();
 
-/* ===== LAB 6 (test-only, ?lab=1): Baku Café — every step of every chapter has its own format; scene listening, longer speaking, writing at the end ===== */
+/* ===== LAB 6 (live since 14 Dec 2026): Baku Café — every step of every chapter has its own format; scene listening, longer speaking, writing at the end ===== */
 (() => {
-  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!ON || typeof VIEWS === "undefined" || typeof DEEP === "undefined" || !DEEP.cafe) return;
-  window.MV_OPEN_ALL = true;
+  let TEST = false; try { TEST = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
+  if (typeof VIEWS === "undefined" || typeof DEEP === "undefined" || !DEEP.cafe) return;
+  if (TEST) window.MV_OPEN_ALL = true; /* only the test view walks every chapter without passing tests */
   const KEY = "cafe", $ = (h, c) => { const d = document.createElement("div"); if (c) d.className = c; d.innerHTML = h; return d; };
   const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const sents = s => (String(s || "").match(/[^.!?…]+[.!?…]+["”’']*|[^.!?…]+$/g) || []).map(x => x.trim()).filter(Boolean);
@@ -18636,7 +18635,7 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   /* test helper: see the end-of-chapter card without passing the test */
   const pv = document.createElement("button"); pv.type = "button"; pv.className = "lab-pv"; pv.textContent = "▶ accomplishment";
   pv.onclick = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)/); if (m && typeof labStamp === "function") labStamp(KEY, +m[1] - 1, +m[1]); };
-  const dress6 = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)(?:\/s(\d))?$/); if (!m) { pv.remove(); return; } if (!pv.isConnected) document.body.appendChild(pv); const ci = +m[1] - 1; if (!DEEP[KEY][ci]) return;
+  const dress6 = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)(?:\/s(\d))?$/); if (!m) { pv.remove(); return; } if (TEST && !pv.isConnected) document.body.appendChild(pv); const ci = +m[1] - 1; if (!DEEP[KEY][ci]) return;
     const body = document.querySelector("#view .dp-body"); if (!body || body.dataset.lab6) return; body.dataset.lab6 = "1";
     const step = [...document.querySelectorAll("#view .dp-st")].findIndex(a => a.classList.contains("now")), q = body.querySelector(".dp-quiz");
     if (step === 0) words(body, KEY, ci);
@@ -18650,11 +18649,10 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   Router.mount = function () { mount6.call(this); try { dress6(); } catch (e) { console.warn("lab6", e); } };
 })();
 
-/* ===== LAB 7 (test-only, ?lab=1): a medal for every finished story, always on the side; the certificate opens at 80% of the stories of your level ===== */
+/* ===== LAB 7 (live since 14 Dec 2026): a medal for every finished story, always on the side; the certificate opens at 80% of the stories of your level ===== */
 (() => {
-  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!ON || typeof VIEWS === "undefined" || typeof labSeal !== "function") return;
-  const T = { en: { my: "My medals", none: "Finish a whole story — its medal stays here.", cert: "Certificate", lvl: "Level", st: "stories", need: "The certificate opens at 80%", more: n => `${n} more ${n === 1 ? "story" : "stories"} to go`, open: "Open my certificate", prog: "Level programme" },
+  if (typeof VIEWS === "undefined" || typeof labSeal !== "function") return;
+  const T = { en: { my: "My medals", none: "Finish a whole story — its medal stays here.", cert: "Certificate", lvl: "Level", st: "stories", need: "The certificate opens at 80% of the stories", more: n => `${n} more ${n === 1 ? "story" : "stories"} to go`, open: "Open my certificate", prog: "Level programme" },
     az: { my: "Medallarım", none: "Bütöv bir hekayəni bitir — medalı burada qalır.", cert: "Sertifikat", lvl: "Səviyyə", st: "hekayə", need: "Sertifikat 80%-də açılır", more: n => `Daha ${n} hekayə qalıb`, open: "Sertifikatımı aç", prog: "Səviyyə proqramı" },
     ru: { my: "Мои медали", none: "Пройдите историю целиком — её медаль останется здесь.", cert: "Сертификат", lvl: "Уровень", st: "историй", need: "Сертификат открывается на 80%", more: n => `Осталось историй: ${n}`, open: "Открыть мой сертификат", prog: "Программа уровня" } };
   const t = k => (T[LANG] || T.en)[k];
@@ -18664,19 +18662,19 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   const level = () => { const ks = all(); let lv = typeof myLevel === "function" ? myLevel() : null;
     if (!lv) { const f = medals()[0]; lv = f ? rangeOf(STORIES[f].level)[0] : "A1"; }
     const anyKid = ks.some(k => STORIES[k].kids && fin(k)), list = ks.filter(k => fitsLevel(STORIES[k].level, lv) && (anyKid || !STORIES[k].kids)), done = list.filter(fin);
-    return { lv, name: (typeof LVL_NAME !== "undefined" && LVL_NAME.en[lv]) || "", list, total: list.length, done: done.length, pct: list.length ? Math.round(done.length / list.length * 100) : 0, need: Math.ceil(list.length * .8), ch: done.reduce((a, k) => a + STORIES[k].units.length, 0) }; };
+    return { lv, name: (typeof LVL_NAME !== "undefined" && LVL_NAME.en[lv]) || "", list, total: list.length, done: done.length, pct: list.length ? Math.round(done.length / list.length * 100) : 0, need: list.length <= 4 ? Math.max(1, list.length - 1) : Math.ceil(list.length * .8), open: list.length > 0 && done.length >= (list.length <= 4 ? Math.max(1, list.length - 1) : Math.ceil(list.length * .8)), ch: done.reduce((a, k) => a + STORIES[k].units.length, 0) }; };
   window.labLevel = level;
   const ini = k => STORIES[k].title.replace(/^(The|A)\s+/i, "").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
   const rail = document.createElement("aside"); rail.className = "lab-medals"; rail.setAttribute("aria-label", "Medals");
   const panel = document.createElement("div"); panel.className = "lab-mp"; panel.hidden = true;
   const ring = p => `<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(232,201,138,.22)" stroke-width="3"/><circle cx="22" cy="22" r="18" fill="none" stroke="#e8c98a" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(113.1 * Math.min(100, p) / 100).toFixed(1)} 113.1" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle" font-family="Bricolage Grotesque,Arial,sans-serif" font-size="11" font-weight="700" fill="#f4e3bd">${p}%</text></svg>`;
   const shelf = () => { const ms = medals(), L7 = level();
-    rail.innerHTML = `<button type="button" class="lab-md-b" aria-label="${esc(t("my"))}">${ms.slice(0, 4).map(k => `<span class="lab-md" title="${esc(STORIES[k].title)}">${labSeal(ini(k), "MINARAVERSE ✦ STORY COMPLETE ✦ ")}</span>`).join("") || `<span class="lab-md empty"></span>`}${ms.length > 4 ? `<span class="lab-md-n">+${ms.length - 4}</span>` : ""}<span class="lab-md-c${L7.pct >= 80 ? " on" : ""}">${ring(L7.pct)}</span></button>`;
+    rail.innerHTML = `<button type="button" class="lab-md-b" aria-label="${esc(t("my"))}">${ms.slice(0, 4).map(k => `<span class="lab-md" title="${esc(STORIES[k].title)}">${labSeal(ini(k), "MINARAVERSE ✦ STORY COMPLETE ✦ ")}</span>`).join("") || `<span class="lab-md empty"></span>`}${ms.length > 4 ? `<span class="lab-md-n">+${ms.length - 4}</span>` : ""}<span class="lab-md-c${L7.open ? " on" : ""}">${ring(L7.pct)}</span></button>`;
     panel.innerHTML = `<div class="lab-mp-in"><button type="button" class="lab-mp-x" aria-label="Close">✕</button><p class="lab-mp-k">${esc(t("my"))} · ${ms.length}</p>
       ${ms.length ? `<ul class="lab-mp-m">${ms.map(k => `<li><span class="lab-md">${labSeal(ini(k), "MINARAVERSE ✦ STORY COMPLETE ✦ ")}</span><b>${esc(STORIES[k].title)}</b><small>${esc(STORIES[k].level)}</small></li>`).join("")}</ul>` : `<p class="lab-mp-e">${esc(t("none"))}</p>`}
-      <div class="lab-mp-c"><span class="lab-md-c big${L7.pct >= 80 ? " on" : ""}">${ring(L7.pct)}</span><div><p class="lab-mp-k">${esc(t("cert"))} · ${esc(t("lvl"))} ${L7.lv}</p><b>${L7.done}/${L7.total} ${esc(t("st"))} · ${L7.pct}%</b><small>${esc(L7.pct >= 80 ? "" : t("need") + " · " + t("more")(Math.max(0, L7.need - L7.done)))}</small></div></div>
+      <div class="lab-mp-c"><span class="lab-md-c big${L7.open ? " on" : ""}">${ring(L7.pct)}</span><div><p class="lab-mp-k">${esc(t("cert"))} · ${esc(t("lvl"))} ${L7.lv}</p><b>${L7.done}/${L7.total} ${esc(t("st"))} · ${L7.pct}%</b><small>${esc(L7.open ? "" : t("more")(Math.max(0, L7.need - L7.done)) + ` (${L7.need}/${L7.total})`)}</small></div></div>
       <ol class="lab-mp-l">${L7.list.map(k => `<li class="${fin(k) ? "on" : ""}"><i></i><a href="#${k}">${esc(STORIES[k].title)}</a><small>${doneCount(k)}/${STORIES[k].units.length}</small></li>`).join("")}</ol>
-      ${L7.pct >= 80 ? `<button type="button" class="lab-acc-btn lab-mp-open">${esc(t("open"))} →</button>` : ""}</div>`; };
+      ${L7.open ? `<button type="button" class="lab-acc-btn lab-mp-open">${esc(t("open"))} →</button>` : ""}</div>`; };
   window.labShelf = shelf;
   rail.addEventListener("click", () => { shelf(); panel.hidden = false; });
   panel.addEventListener("click", e => { if (e.target === panel || e.target.closest(".lab-mp-x") || e.target.closest("a")) panel.hidden = true;

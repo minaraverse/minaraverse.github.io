@@ -53,10 +53,10 @@
   /* 3: live title card when a chapter opens */
   let shown = "";
   const intro = () => { const m = location.hash.slice(1).match(/^([a-z0-9]+)-(\d+)(?:\/.*)?$/); if (!m) { shown = ""; return; }
-    const k = m[1], ci = +m[2] - 1, S = STORIES[k]; if (!S || !S.units[ci] || !LIVE_SEG[lk(k)] || shown === k + "-" + ci) return;
+    const k = m[1], ci = +m[2] - 1, S = STORIES[k]; const live = !!LIVE_SEG[lk(k)], still = live ? "" : art(k); if (!S || !S.units[ci] || (!live && !still) || shown === k + "-" + ci) return;
     if (document.body.dataset.view !== k) return; shown = k + "-" + ci;
     const u = S.units[ci], ov = document.createElement("div"); ov.className = "lab-in"; ov.setAttribute("role", "presentation");
-    ov.innerHTML = `<div class="lab-in-bg">${livePoster(lk(k))}</div><div class="lab-in-c"><p class="lab-in-k">minara<i>verse</i></p><div class="lab-in-v lvc" data-lv="${lk(k)}">${livePoster(lk(k))}${liveVideo(lk(k))}</div><p class="lab-in-s">${esc(S.title)}</p><h2 class="lab-in-h"><small>${esc(S.unit || t("ch"))} ${ci + 1}</small>${esc(u.name || "")}</h2><span class="lab-in-line"><i></i></span><span class="lab-in-skip">${t("skip")}</span></div>`;
+    ov.innerHTML = `<div class="lab-in-bg">${live ? livePoster(lk(k)) : still}</div><div class="lab-in-c"><p class="lab-in-k">minara<i>verse</i></p>${live ? `<div class="lab-in-v lvc" data-lv="${lk(k)}">${livePoster(lk(k))}${liveVideo(lk(k))}</div>` : `<div class="lab-in-v still">${still}</div>`}<p class="lab-in-s">${esc(S.title)}</p><h2 class="lab-in-h"><small>${esc(S.unit || t("ch"))} ${ci + 1}</small>${esc(u.name || "")}</h2><span class="lab-in-line"><i></i></span><span class="lab-in-skip">${t("skip")}</span></div>`;
     const close = () => { if (ov.dataset.x) return; ov.dataset.x = "1"; ov.classList.add("out"); setTimeout(() => ov.remove(), 600); };
     ov.addEventListener("click", close); document.body.appendChild(ov); setTimeout(close, 4200);
     addEventListener("hashchange", () => ov.remove(), { once: true }); };

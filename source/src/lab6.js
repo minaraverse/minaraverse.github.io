@@ -1,8 +1,8 @@
-/* ===== LAB 6 (test-only, ?lab=1): Baku Café — every step of every chapter has its own format; scene listening, longer speaking, writing at the end ===== */
+/* ===== LAB 6 (live since 14 Dec 2026): Baku Café — every step of every chapter has its own format; scene listening, longer speaking, writing at the end ===== */
 (() => {
-  let ON = false; try { ON = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!ON || typeof VIEWS === "undefined" || typeof DEEP === "undefined" || !DEEP.cafe) return;
-  window.MV_OPEN_ALL = true;
+  let TEST = false; try { TEST = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
+  if (typeof VIEWS === "undefined" || typeof DEEP === "undefined" || !DEEP.cafe) return;
+  if (TEST) window.MV_OPEN_ALL = true; /* only the test view walks every chapter without passing tests */
   const KEY = "cafe", $ = (h, c) => { const d = document.createElement("div"); if (c) d.className = c; d.innerHTML = h; return d; };
   const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const sents = s => (String(s || "").match(/[^.!?…]+[.!?…]+["”’']*|[^.!?…]+$/g) || []).map(x => x.trim()).filter(Boolean);
@@ -252,7 +252,7 @@
   /* test helper: see the end-of-chapter card without passing the test */
   const pv = document.createElement("button"); pv.type = "button"; pv.className = "lab-pv"; pv.textContent = "▶ accomplishment";
   pv.onclick = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)/); if (m && typeof labStamp === "function") labStamp(KEY, +m[1] - 1, +m[1]); };
-  const dress6 = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)(?:\/s(\d))?$/); if (!m) { pv.remove(); return; } if (!pv.isConnected) document.body.appendChild(pv); const ci = +m[1] - 1; if (!DEEP[KEY][ci]) return;
+  const dress6 = () => { const m = location.hash.slice(1).match(/^cafe-(\d+)(?:\/s(\d))?$/); if (!m) { pv.remove(); return; } if (TEST && !pv.isConnected) document.body.appendChild(pv); const ci = +m[1] - 1; if (!DEEP[KEY][ci]) return;
     const body = document.querySelector("#view .dp-body"); if (!body || body.dataset.lab6) return; body.dataset.lab6 = "1";
     const step = [...document.querySelectorAll("#view .dp-st")].findIndex(a => a.classList.contains("now")), q = body.querySelector(".dp-quiz");
     if (step === 0) words(body, KEY, ci);
