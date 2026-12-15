@@ -18266,7 +18266,7 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   Router.mount = function () { mount0.call(this); try { note(); intro(); } catch (e) {} };
   /* small badge so it is clear this is the test view */
   if (!TEST) return;
-  const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · 16.12 00:15 · ✕";
+  const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · 16.12 00:18 · ✕";
   (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => document.body.appendChild(b));
 })();
 
@@ -18875,10 +18875,9 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => { document.body.appendChild(rail); document.body.appendChild(panel); try { shelf(); } catch (e) {} });
 })();
 
-/* LAB 8 (TEST only): New Year — natural snowfall + a quiet greeting */
+/* LAB 8 (public): New Year — natural snowfall + a quiet greeting */
 (() => {
   let TEST = false; try { TEST = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!TEST) return;
   let calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   let off = false; try { off = localStorage.getItem("mv-snow") === "0"; } catch (e) {}
   document.documentElement.classList.add("mv-ny");

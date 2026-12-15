@@ -1,7 +1,6 @@
-/* LAB 8 (TEST only): New Year — natural snowfall + a quiet greeting */
+/* LAB 8 (public): New Year — natural snowfall + a quiet greeting */
 (() => {
   let TEST = false; try { TEST = localStorage.getItem("mv-lab") === "1"; } catch (e) {}
-  if (!TEST) return;
   let calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   let off = false; try { off = localStorage.getItem("mv-snow") === "0"; } catch (e) {}
   document.documentElement.classList.add("mv-ny");
