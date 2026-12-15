@@ -18266,7 +18266,7 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   Router.mount = function () { mount0.call(this); try { note(); intro(); } catch (e) {} };
   /* small badge so it is clear this is the test view */
   if (!TEST) return;
-  const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · 16.12 00:12 · ✕";
+  const b = document.createElement("a"); b.className = "lab-badge"; b.href = location.pathname + "?lab=0"; b.textContent = "TEST · 16.12 00:15 · ✕";
   (document.body ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", r))).then(() => document.body.appendChild(b));
 })();
 
@@ -18901,6 +18901,15 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   const sprite = (r, soft) => { const s = document.createElement("canvas"), n = Math.ceil(r * 2 + 4); s.width = s.height = n; const c = s.getContext("2d"), m = n / 2;
     const g = c.createRadialGradient(m, m, 0, m, m, r); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(soft, "rgba(248,250,255,.55)"); g.addColorStop(1, "rgba(240,245,255,0)");
     c.fillStyle = g; c.beginPath(); c.ellipse(m, m, r, r * .86, .5, 0, 7); c.fill(); return s; };
+  /* real six-armed crystals: thin arms with side branches, several shapes */
+  const crystal = v => { const n = 96, s = document.createElement("canvas"); s.width = s.height = n; const c = s.getContext("2d"), m = n / 2, L = m - 6;
+    c.translate(m, m); c.strokeStyle = "rgba(255,255,255,.96)"; c.lineCap = "round"; c.shadowColor = "rgba(210,225,255,.9)"; c.shadowBlur = 5;
+    const br = [[[.38, .2], [.62, .26], [.84, .14]], [[.3, .16], [.52, .3], [.74, .2], [.9, .1]], [[.45, .34], [.78, .18]], [[.26, .12], [.44, .2], [.62, .28], [.8, .16]]][v % 4];
+    for (let i = 0; i < 6; i++) { c.save(); c.rotate(i * Math.PI / 3); c.lineWidth = v % 2 ? 2.2 : 2.8; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -L); c.stroke();
+      c.lineWidth = v % 2 ? 1.7 : 2.1; br.forEach(b => { const y = -L * b[0], l = L * b[1]; c.beginPath(); c.moveTo(0, y); c.lineTo(l * .87, y - l * .5); c.moveTo(0, y); c.lineTo(-l * .87, y - l * .5); c.stroke(); });
+      if (v > 1) { c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, -L * .2); c.lineTo(L * .173, -L * .1); c.stroke(); } c.restore(); }
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, 2.4, 0, 7); c.fill(); return s; };
+  const CR = [0, 1, 2, 3].map(crystal);
   let SP = [];
   const size = () => { D = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D;
     SP = [sprite(2.2 * D, .35), sprite(3.6 * D, .3), sprite(6 * D, .22), sprite(13 * D, .12)]; };
@@ -18910,7 +18919,8 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
   const mk = (z, top) => ({ z, x: R() * (W + 200) - 100, y: top ? -20 - R() * 60 : R() * H,
     r: z === 0 ? 1 + R() * .9 : z === 1 ? 1.7 + R() * 1.6 : 2.6 + R() * 2.6,
     v: (z === 0 ? 22 : z === 1 ? 40 : 66) * (.75 + R() * .55), ph: R() * 6.28, sw: .5 + R() * 1.1, amp: (z + 1) * (5 + R() * 9),
-    a: z === 0 ? .5 + R() * .3 : z === 1 ? .7 + R() * .3 : .4 + R() * .25, sp: z === 2 ? (R() < .5 ? 3 : 2) : z === 1 ? (R() < .6 ? 1 : 0) : 0 });
+    a: z === 0 ? .5 + R() * .3 : z === 1 ? .7 + R() * .3 : .4 + R() * .25, sp: z === 2 ? (R() < .5 ? 3 : 2) : z === 1 ? (R() < .6 ? 1 : 0) : 0,
+    cr: z > 0 || R() < .35 ? (R() * 4 | 0) : -1, rot: R() * 6.28, rv: (R() - .5) * 1.1, cs: z === 0 ? 7 + R() * 4 : z === 1 ? 12 + R() * 9 : 24 + R() * 16 });
   const want = () => { const inLesson = /-\d/.test(location.hash); const base = Math.min(340, Math.round(W * H / 3800)); return Math.round(base * (inLesson ? .3 : 1)); };
   const fill = () => { const n = want(); while (flakes.length < n) { const k = R(); flakes.push(mk(k < .55 ? 0 : k < .9 ? 1 : 2, seeded)); } if (flakes.length > n) flakes.length = n; };
   let seeded = false; fill(); seeded = true; addEventListener("hashchange", fill);
@@ -18923,7 +18933,11 @@ if (typeof WART !== "undefined") LIVE_KEYS.forEach(k => { WART[k] = () => liveAr
       f.y += f.v * dt * (1 + .12 * Math.sin(T * f.sw + f.ph)); f.x += (wind * (.35 + f.z * .45) + Math.cos(T * f.sw + f.ph) * f.amp * .6) * dt;
       if (f.y > H + 30) { flakes[i] = mk(f.z, true); continue; } if (f.x < -120) f.x += W + 220; else if (f.x > W + 120) f.x -= W + 220;
       const s = SP[f.sp], k = f.r / (f.sp === 3 ? 4.2 : f.sp === 2 ? 2.6 : f.sp === 1 ? 1.9 : 1.3) * (f.z === 2 ? 1.6 : 1), w = s.width * k;
-      cx.globalAlpha = f.a * (.85 + .15 * Math.sin(T * 2.3 + f.ph)); cx.drawImage(s, f.x * D - w / 2, f.y * D - w / 2, w, w); }
+      cx.globalAlpha = f.a * (.85 + .15 * Math.sin(T * 2.3 + f.ph));
+      if (f.cr < 0) { cx.drawImage(s, f.x * D - w / 2, f.y * D - w / 2, w, w); continue; }
+      f.rot += f.rv * dt; const q = f.cs * D, tilt = .72 + .28 * Math.cos(T * f.sw * .8 + f.ph);
+      cx.setTransform(Math.cos(f.rot) * tilt, Math.sin(f.rot) * tilt, -Math.sin(f.rot), Math.cos(f.rot), f.x * D, f.y * D);
+      if (f.z === 2) cx.globalAlpha *= 1.25; cx.drawImage(CR[f.cr], -q / 2, -q / 2, q, q); cx.setTransform(1, 0, 0, 1, 0, 0); }
     raf = requestAnimationFrame(tick); };
   const go = () => { if (!raf && !off && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   document.addEventListener("visibilitychange", go); go();
